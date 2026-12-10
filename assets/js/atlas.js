@@ -126,13 +126,14 @@
     if (l) l.style.opacity = s.present ? 1 : .08;
     $('#stitle').innerHTML = sceneTitleHTML(sc, s, y);
     mini.setYear(y);
-    // il marcatore sulla mini-pianta
+    // il marcatore sulla mini-pianta (non nelle scene di dettagli esterni)
+    $('#minimap').hidden = !!sc.ext;
     placeMiniMarker(sc);
   }
   function sceneTitleHTML(sc, s, y) {
     const im = M.images[sc.image];
     let h = `<h2>${esc(sc.title)}</h2><p>${esc(sc.sub || '')}</p>`;
-    if (!s.present) h += `<span class="note">Nel ${y} questo mosaico non esiste ancora: compare nel ${s.y0}</span>`;
+    if (!s.present) h += `<span class="note">Nel ${y} ${/Cupola|Atrio|Volta|Parete|Abside/.test(s.it.k) ? 'questo mosaico' : 'questo elemento'} non esiste ancora: compare nel ${s.y0}</span>`;
     h += `<p><a href="#" data-credit="${esc(im.id)}">${esc(im.kind)} · ${esc(im.author)}, ${esc(im.date)} — crediti</a></p>`;
     return h;
   }
@@ -151,7 +152,7 @@
     const sc = M.scenes[key]; if (!sc) return;
     const run = () => {
       st.scene = key; st.epoch = null; st.pin = null;
-      if (!opts.keepFrom) st.from = opts.from || (st.view === 'plan' ? 'hub' : 'exterior');
+      if (!opts.keepFrom) st.from = sc.ext ? 'exterior' : (opts.from || (st.view === 'plan' ? 'hub' : 'exterior'));
       setView('scene'); setMode(st.from === 'exterior' ? 'esterno' : 'interno');
       buildScene(key); refreshSceneState(Clock.year);
       mini.setLayer('v'); mini.select(sc.item || null);
@@ -292,7 +293,8 @@
     o = o || {};
     const it = BY[id]; if (!it) return;
     closeSheets();
-    if (M.itemScene[id]) { await openScene(M.itemScene[id], { fade: st.view !== 'plan', from: st.view === 'plan' ? 'hub' : (st.from || 'exterior'), card: true }); select(id, { fly: false }); return; }
+    const sk = M.itemScene[id];
+    if (sk && (o.view || !M.scenes[sk].ext)) { await openScene(sk, { fade: st.view !== 'plan', from: st.view === 'plan' ? 'hub' : (st.from || 'exterior'), card: true }); select(id, { fly: false }); return; }
     const layers = Object.keys(it.g || {});
     // facciata: se un'epoca con immagini contiene un'area per questo elemento, vai lì
     if (layers.includes('fo') && !o.onplan) {
@@ -325,7 +327,7 @@
     renderLayers();
     setView('plan');
     showPlanView(layer || (mode === 'interno' ? 'v' : st.layer));
-    $('#hint').textContent = mode === 'interno' ? 'Tocca una cupola con il simbolo della fotocamera per guardare il mosaico' : 'Pianta di studio · cambia livello in alto, sposta l’anno in basso';
+    $('#hint').textContent = mode === 'interno' ? 'Tocca una cupola con il simbolo della fotocamera per guardare il mosaico · oppure apri «Vedute da vicino»' : 'Pianta di studio · cambia livello in alto, sposta l’anno in basso';
     flashHint();
   }
   let hintT = 0;
@@ -434,7 +436,7 @@
   cardIn.addEventListener('click', e => {
     const s2 = e.target.closest('[data-sel]'); if (s2) { go(s2.dataset.sel); return; }
     const y = e.target.closest('[data-year]'); if (y) { Clock.pause(); Clock.set(+y.dataset.year, { jump: true }); return; }
-    const v = e.target.closest('[data-view]'); if (v) { go(v.dataset.view); return; }
+    const v = e.target.closest('[data-view]'); if (v) { go(v.dataset.view, { view: true }); return; }
     const p = e.target.closest('[data-onplan]'); if (p) { const id = p.dataset.onplan; go(id, { onplan: true }); return; }
     const c = e.target.closest('[data-credit]'); if (c) { e.preventDefault(); openHelp('crediti', c.dataset.credit); }
   });
@@ -480,11 +482,30 @@
   /* clic sui tick: vai all'evento */
   $('#trackw').addEventListener('click', e => { const t = e.target.closest('#ticks i'); if (t) { Clock.pause(); Clock.set(+t.dataset.y, { jump: true }); } });
 
+  /* ——— vedute da vicino: elenco di tutte le scene ——— */
+  function visit(key) {
+    closeSheets(); closeCard();
+    openScene(key, { fade: st.view !== 'plan', from: st.view === 'plan' ? 'hub' : (st.from || 'exterior'), card: false });
+  }
+  function scenesHTML() {
+    return M.sceneGroups.map(g => `<h3 class="ft-h">${esc(g.n)} <small>${g.ids.length}</small></h3><div class="ft-grid">` + g.ids.map(k => {
+      const sc = M.scenes[k], im = M.images[sc.image];
+      return `<button class="ft" data-sc="${esc(k)}" title="${esc(sc.title)}"><img src="${esc(imgUrl({ src: im.thumb }))}" alt="" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"><span class="ft-t">${esc(sc.title)}</span><small>${esc(sc.sub || '')}</small></button>`;
+    }).join('') + '</div>').join('');
+  }
+  function openScenes() {
+    const l = $('#sc-list'); if (!l.firstChild) l.innerHTML = scenesHTML();
+    $('#sheet-scene').hidden = false; $('#sheet-scene .sheet-in').scrollTop = 0;
+  }
+  $('#sc-list').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) visit(b.dataset.sc); });
+  $('#b-vedute').addEventListener('click', openScenes);
+
   /* ——— pannelli ——— */
   function closeSheets() { $$('.sheet').forEach(s => (s.hidden = true)); }
   function openIndex() { $('#sheet-index').hidden = false; }
   function creditsHTML() {
-    return `<p class="lead">Tutte le immagini usate sono di pubblico dominio o CC0, scaricate da Wikimedia Commons. La licenza indicata è quella riportata dalla pagina del file: prima di un uso editoriale controlla la pagina d’origine.</p>` + Object.values(M.images).map(im => `<div class="cred" id="cr-${im.id}"><img src="${imgUrl(im)}" alt="" loading="lazy"><div><b>${esc(im.title)}</b><small>${esc(im.kind)} · ${esc(im.author)} · ${esc(im.date)}</small><small>${esc(im.license)} · ${esc(im.holder)}</small>${im.note ? `<small>${esc(im.note)}</small>` : ''}<a href="${esc(im.source)}" target="_blank" rel="noopener">Pagina del file su Wikimedia Commons</a></div></div>`).join('');
+    const t = im => `${im.kind} · ${im.author} · ${im.date}`;
+    return `<p class="lead">Tutte le ${Object.keys(M.images).length} immagini usate sono di pubblico dominio o CC0, scaricate da Wikimedia Commons e dall’Internet Archive. La licenza indicata è quella riportata dalla pagina d’origine: prima di un uso editoriale controlla quella pagina. Le tavole dell’Ongania non hanno didascalia: i soggetti li abbiamo identificati noi.</p>` + Object.values(M.images).map(im => `<div class="cred" id="cr-${im.id}"><img src="${imgUrl({ src: im.thumb })}" alt="" loading="lazy" decoding="async"><div><b>${esc(im.title)}</b><small>${esc(t(im))}</small><small>${esc(im.lic)}</small>${im.note ? `<small>${esc(im.note)}</small>` : ''}<a href="${esc(im.source)}" target="_blank" rel="noopener">${im.via === 'Internet Archive' ? 'Tavola sull’Internet Archive' : 'Pagina del file su Wikimedia Commons'}</a></div></div>`).join('');
   }
   function openHelp(tab, focusId) {
     $('#sheet-help').hidden = false; helpTab(tab || 'howto');
@@ -494,6 +515,7 @@
   $('#sheet-help').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) helpTab(b.dataset.tab); });
   document.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.classList.contains('sheet')) closeSheets(); });
   $('#b-index').addEventListener('click', openIndex); $('#b-help').addEventListener('click', () => openHelp('howto'));
+  $('#b-foto').addEventListener('click', () => V.Gallery.openFoto());
 
   /* ——— modi in alto ——— */
   $$('.modes button').forEach(b => b.addEventListener('click', () => {
@@ -506,7 +528,7 @@
   /* ——— tastiera ——— */
   document.addEventListener('keydown', e => {
     if (e.target.matches('input,textarea,select')) return;
-    if (e.key === 'Escape') { if (!$('#sheet-index').hidden || !$('#sheet-help').hidden) closeSheets(); else if (card.classList.contains('on')) closeCard(); else if (st.view === 'scene' && !st.busy) { if (st.pin) { clearPin(); vw.reset(true, 600); } else if (st.from === 'exterior') toExterior(); else { const r = stage.getBoundingClientRect(); iris(r.width / 2, r.height / 2, () => toPlan('interno', 'v')); } } }
+    if (e.key === 'Escape') { if ($$('.sheet').some(x => !x.hidden)) closeSheets(); else if (card.classList.contains('on')) closeCard(); else if (st.view === 'scene' && !st.busy) { if (st.pin) { clearPin(); vw.reset(true, 600); } else if (st.from === 'exterior') toExterior(); else { const r = stage.getBoundingClientRect(); iris(r.width / 2, r.height / 2, () => toPlan('interno', 'v')); } } }
     else if (e.key === ' ' && !e.target.closest('button,[role=button],a')) { e.preventDefault(); Clock.toggle(); }
     else if (e.key === '[') { Clock.pause(); Clock.step(-1); } else if (e.key === ']') { Clock.pause(); Clock.step(1); }
   });
@@ -530,5 +552,16 @@
   renderChrome(); flashHint();
   $('#hint').textContent = 'Tocca la basilica per entrare · sotto, la barra del tempo dall’828 a oggi';
   const h0 = location.hash.slice(1); if (BY[h0]) go(h0);
-  window.Atlas = { st, go, select, openScene, Clock, vw, plan };
+  V.Gallery.init({
+    onItem(id) { closeSheets(); go(id); },
+    onScene: visit,
+    onEpoch(epId) {
+      closeSheets(); closeCard();
+      const ep = M.exterior.find(e => e.id === epId); if (!ep) return;
+      Clock.pause(); Clock.set(ep.from, { jump: true });
+      if (st.view === 'exterior') { st.epoch = null; applyEpoch(ep, ep.from, true); } else toExterior();
+    },
+    onCredit(id) { closeSheets(); openHelp('crediti', id); }
+  });
+  window.Atlas = { st, go, select, openScene, Clock, vw, plan, toExterior, closeSheets, openHelp };
 })();

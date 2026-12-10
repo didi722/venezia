@@ -7,51 +7,231 @@
   'use strict';
   const IMG = 'assets/img/san-marco/';
   const COMMONS = t => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(t.replace(/ /g, '_'));
+  /* Commons: licenza di default + pagina del file */
+  const CM = (title, o) => Object.assign({ license: 'Pubblico dominio', source: COMMONS(title) }, o);
+  /* Ongania, «La basilica di San Marco in Venezia illustrata nella storia e nell’arte» (1881–93), copia digitalizzata della BYU su Internet Archive */
+  const ARCH = (vol, leaf) => 'https://archive.org/details/labasilicadisanm' + vol + 'onga/page/n' + leaf + '/mode/1up';
+  const ONGNOTE = 'Tavola senza didascalia: il soggetto è identificato da noi e può essere impreciso.';
+  const ONG = (vol, leaf, file, w, h, theme, title, note) => ({
+    file, w, h, year: 1886, kind: 'Eliotipia', theme, title, author: 'Ferdinando Ongania (ed.), eliotipia di C. Jacobi', date: '1881–1893',
+    license: 'Pubblico dominio', holder: 'Internet Archive · copia della Brigham Young University', source: ARCH(vol, leaf),
+    note: note ? note + ' ' + ONGNOTE : ONGNOTE
+  });
+  const ONGPAV = (leaf, file, w, h, title) => Object.assign(ONG('04', leaf, file, w, h, 'pav', title, 'Cromolitografia dal volume sui pavimenti.'), { kind: 'Cromolitografia', year: 1884 });
+  const MUSIVI = 'Maestranze musive (ignote)';
+
+  /* temi della Fototeca */
+  const themes = [
+    { id: 'fac', n: 'Facciata, piazza e campanile' },
+    { id: 'det', n: 'Scultura e dettagli esterni' },
+    { id: 'mos', n: 'Mosaici' },
+    { id: 'int', n: 'Interni, arredi e vedute' },
+    { id: 'pav', n: 'Pavimento' }
+  ];
 
   /* ——— immagini e crediti ——— */
   const images = {
-    facciata1496: { file: 'facciata-1496.jpg', w: 1967, h: 1043, year: 1496, kind: 'Dipinto',
+    facciata1496: { file: 'facciata-1496.jpg', w: 1967, h: 1043, year: 1496, kind: 'Dipinto', theme: 'fac',
       title: 'Processione in piazza San Marco (particolare della facciata)', author: 'Gentile Bellini', date: '1496', license: 'Pubblico dominio',
       holder: 'Gallerie dell’Accademia, Venezia', source: COMMONS('Accademia - Procession in piazza San Marco by Gentile Bellini.jpg'),
       note: 'Ritaglio della sola facciata. Mostra i mosaici medievali poi sostituiti, i cavalli sulla loggia e il coronamento gotico appena finito.' },
-    piazza1723: { file: 'piazza-1723.jpg', w: 1920, h: 1492, year: 1723, kind: 'Dipinto',
+    piazza1723: { file: 'piazza-1723.jpg', w: 1920, h: 1492, year: 1723, kind: 'Dipinto', theme: 'fac',
       title: 'Piazza San Marco guardando a est verso la basilica e il campanile', author: 'Canaletto (Giovanni Antonio Canal)', date: 'ca. 1723–24', license: 'Pubblico dominio',
       holder: 'Royal Collection (RCIN 405934)', source: COMMONS('Canaletto (Venice 1697-Venice 1768) - Piazza San Marco looking East towards the Basilica and the Campanile - RCIN 405934 - Royal Collection.jpg') },
-    piazza1895: { file: 'piazza-1895.jpg', w: 1800, h: 2455, year: 1895, kind: 'Fotocromia',
+    piazza1895: { file: 'piazza-1895.jpg', w: 1800, h: 2455, year: 1895, kind: 'Fotocromia', theme: 'fac',
       title: 'Concerto di domenica in piazza San Marco', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', license: 'Pubblico dominio',
       holder: 'Library of Congress (LCCN 2001701002)', source: COMMONS('Concert in St. Mark\'s Place, Venice, Italy-LCCN2001701002.jpg'),
-      note: 'Ritaglio dei bordi. È l’immagine fotografica libera più recente della basilica trovata: il campanile è quello poi crollato nel 1902.' },
-    genesi: { file: 'cupola-genesi.jpg', w: 850, h: 870, year: 1225, kind: 'Mosaico',
+      note: 'Ritaglio dei bordi. Il campanile è quello poi crollato nel 1902.' },
+    genesi: { file: 'cupola-genesi.jpg', w: 850, h: 870, year: 1225, kind: 'Mosaico', theme: 'mos',
       title: 'Cupola della Creazione (Genesi), atrio', author: 'Maestranze musive veneziane (ignote)', date: 'ca. 1210–1230', license: 'Pubblico dominio',
       holder: 'Web Gallery of Art (WGA 16274)', source: COMMONS('Unknown artist - Cupola of Genesis - WGA16274.jpg') },
-    ascensione: { file: 'cupola-ascensione.jpg', w: 1000, h: 942, year: 1180, kind: 'Mosaico',
+    ascensione: { file: 'cupola-ascensione.jpg', w: 1000, h: 942, year: 1180, kind: 'Mosaico', theme: 'mos',
       title: 'Cupola dell’Ascensione', author: 'Maestranze musive (ignote)', date: '1150–1200', license: 'Pubblico dominio',
       holder: 'Web Gallery of Art (WGA 16265)', source: COMMONS('Unknown artist - Dome of the Ascension - WGA16265.jpg') },
-    pentecoste: { file: 'cupola-pentecoste.jpg', w: 1592, h: 1190, year: 1130, kind: 'Mosaico · diapositiva',
+    pentecoste: { file: 'cupola-pentecoste.jpg', w: 1592, h: 1190, year: 1130, kind: 'Mosaico · diapositiva', theme: 'mos',
       title: 'Mosaico della cupola di San Marco (cupola della Pentecoste)', author: 'Henry A. Millon', date: 'prima del 1976', license: 'Pubblico dominio (secondo Wikimedia Commons)',
       holder: 'Archivio Accademia delle Scienze di Torino, Millon 48 13 252', source: COMMONS('Mosaico della cupola di San Marco, prima del 1976 - Archivio Accademia delle Scienze Torino, Millon 48 13 252.jpg'),
       note: 'Diapositiva ritagliata dalla cornice nera.' },
-    pentecosteDett: { file: 'cupola-pentecoste-dettaglio.jpg', w: 1920, h: 1625, year: 1130, kind: 'Mosaico · dettaglio',
+    pentecosteDett: { file: 'cupola-pentecoste-dettaglio.jpg', w: 1920, h: 1625, year: 1130, kind: 'Mosaico · dettaglio', theme: 'mos',
       title: 'Cupola della Pentecoste: Pietro e Paolo', author: 'Foto di Zairon, ritaglio e correzione colore di Venicescapes', date: '2021', license: 'Pubblico dominio (secondo Wikimedia Commons)',
       holder: '—', source: COMMONS('St Mark\'s Basilica-Dome of Pentecost-Peter and Paul.jpg') },
-    palaIncisione: { file: 'pala-d-oro-incisione.jpg', w: 3000, h: 2130, year: 1831, kind: 'Incisione',
+    palaIncisione: { file: 'pala-d-oro-incisione.jpg', w: 3000, h: 2130, year: 1831, kind: 'Incisione', theme: 'int',
       title: 'La Pala d’Oro, collocata sul Maggior Altare della Basilica di S. Marco (tavola XV)', author: 'Dionisio Moretti', date: '1831', license: 'Pubblico dominio',
       holder: 'da «Pianta, prospetti… di Piazza San Marco» (Quadri–Moretti)', source: COMMONS('Quadri-Moretti, Piazza San Marco (1831), 15.jpg') },
-    palaFoto: { file: 'pala-d-oro.jpg', w: 1920, h: 1633, year: 1343, kind: 'Fotografia',
+    palaFoto: { file: 'pala-d-oro.jpg', w: 1920, h: 1633, year: 1343, kind: 'Fotografia', theme: 'int',
       title: 'Pala d’Oro (particolare)', author: 'Autore ignoto', date: 'n. d.', license: 'Pubblico dominio (secondo Wikimedia Commons)',
       holder: '—', source: COMMONS('Pala d\'oro, GD018329.jpg') },
-    navata: { file: 'navata-stereoscopia-1900.jpg', w: 723, h: 742, year: 1900, kind: 'Stereoscopia colorata',
+    navata: { file: 'navata-stereoscopia-1900.jpg', w: 723, h: 742, year: 1900, kind: 'Stereoscopia colorata', theme: 'int',
       title: 'Interno di San Marco, navata, lato sinistro', author: 'Editore ignoto', date: 'ca. 1900–1940', license: 'CC0',
       holder: 'Rijksmuseum (RP-F-F07332)', source: COMMONS('Interieur van de Basiliek van San Marco te Venetië Interior of St. Marco, Nave, left hand, Venice (titel op object), RP-F-F07332.jpg'),
       note: 'Metà sinistra della carta stereoscopica. Bassa risoluzione.' },
-    traslazione: { file: 'lunetta-traslazione.jpg', w: 850, h: 934, year: 1265, kind: 'Mosaico',
-      title: 'Traslazione del corpo di san Marco nella basilica (particolare)', author: 'Maestranze musive (ignote)', date: 'ca. 1260', license: 'Pubblico dominio',
+    traslazione: { file: 'lunetta-traslazione.jpg', w: 850, h: 934, year: 1265, kind: 'Mosaico', theme: 'mos',
+      title: 'Traslazione del corpo di san Marco nella basilica (particolare)', author: MUSIVI, date: 'ca. 1260', license: 'Pubblico dominio',
       holder: 'Web Gallery of Art (WGA 16273)', source: COMMONS('Unknown artist - Translation of the Body of St Mark to the Basilica (detail) - WGA16273.jpg') },
-    campanile1902: { file: 'campanile-1902.jpg', w: 1772, h: 1306, year: 1902, kind: 'Fotografia',
+    campanile1902: { file: 'campanile-1902.jpg', w: 1772, h: 1306, year: 1902, kind: 'Fotografia', theme: 'fac',
       title: 'Le macerie del campanile di San Marco', author: 'Autore ignoto', date: '14 luglio 1902', license: 'Pubblico dominio',
-      holder: '—', source: COMMONS('Ruins of St Mark\'s Campanile.jpg') }
+      holder: '—', source: COMMONS('Ruins of St Mark\'s Campanile.jpg') },
+
+    /* — facciata, piazza e campanile (nuove) — */
+    hallwylBasilica: CM('Fotografi av Basilica S. Marco i Venedig - Hallwylska museet - 103010.tif', { file: 'basilica-1880.jpg', w: 1852, h: 1398, year: 1880, kind: 'Fotografia', theme: 'fac',
+      title: 'La basilica di San Marco', author: 'Autore ignoto', date: '1880–1881', holder: 'Hallwylska museet, Stoccolma (inv. 103010)',
+      note: 'Ritagliata dal cartoncino di montaggio. È la più antica fotografia d’insieme della facciata tra quelle raccolte qui: la lunetta centrale è già il Giudizio rifatto nel 1836.' }),
+    hallwylPiazza: CM('Fotografi över Markusplatsen, Venedig - Hallwylska museet - 107357.tif', { file: 'piazza-1883.jpg', w: 1808, h: 1422, year: 1883, kind: 'Fotografia', theme: 'fac',
+      title: 'Piazza San Marco', author: 'Autore ignoto', date: '1883', holder: 'Hallwylska museet, Stoccolma (inv. 107357)',
+      note: 'Ritagliata dal cartoncino di montaggio. Si vede il campanile prima del crollo del 1902.' }),
+    brutailsPiazza: CM('Basilique Saint-Marc de Venise - J-A Brutails - Université Bordeaux Montaigne - 1348.jpg', { file: 'brutails-piazza.jpg', w: 1173, h: 1609, year: 1900, kind: 'Fotografia', theme: 'fac',
+      title: 'La piazza con il campanile e la basilica sullo sfondo', author: 'Jean-Auguste Brutails', date: 'n. d. (prima del 1902)', holder: 'Université Bordeaux Montaigne (inv. 1348)',
+      note: 'Ritagliata dal cartoncino. Il campanile è quello crollato il 14 luglio 1902.' }),
+    ruskinPiazzetta: CM('Piazzetta and St Marks Venice Ruskin.jpg', { file: 'ruskin-1835.jpg', w: 1280, h: 974, year: 1835, kind: 'Disegno', theme: 'fac',
+      title: 'La Piazzetta e San Marco', author: 'John Ruskin', date: 'ca. 1835', holder: '—', note: 'Titolo su Commons: «Piazzetta and St Marks Venice». Disegno giovanile.' }),
+    ruskinAngolo: CM('North West Angle of the façade St Mark Ruskin.jpg', { file: 'ruskin-angolo-nord-ovest.jpg', w: 1163, h: 1800, year: 1851, kind: 'Disegno', theme: 'fac',
+      title: 'L’angolo nord-ovest della facciata', author: 'John Ruskin', date: 'metà XIX sec.', holder: '—', note: 'Titolo su Commons: «North West Angle of the façade St Mark».' }),
+    ruskinSud: CM('The South Side of St Mark Ruskin.jpg', { file: 'ruskin-fianco-sud.jpg', w: 867, h: 1800, year: 1877, kind: 'Disegno', theme: 'fac',
+      title: 'Il fianco sud', author: 'John Ruskin', date: 'XIX sec.', holder: '—', note: 'Titolo su Commons: «The South Side of St Mark».' }),
+    ruskinPart: CM('Part of St Mark Venice Ruskin.jpg', { file: 'ruskin-portale.jpg', w: 1220, h: 1800, year: 1877, kind: 'Disegno', theme: 'fac',
+      title: 'Una parte della facciata', author: 'John Ruskin', date: 'XIX sec.', holder: '—', note: 'Titolo su Commons: «Part of St Mark, Venice».' }),
+    ruskinPorch: CM('North West Porch of St Mark.jpg', { file: 'ruskin-portico-nord-ovest.jpg', w: 1280, h: 1069, year: 1851, kind: 'Disegno', theme: 'fac',
+      title: 'Il portale nord-ovest', author: 'John Ruskin', date: 'metà XIX sec.', holder: '—', note: 'Titolo su Commons: «North West Porch of St Mark».' }),
+    phcColonne: CM('Columns of St. Mark\'s Church, Venice, Italy-LCCN2001701001.jpg', { file: 'fotocromia-pilastri-tetrarchi.jpg', w: 1264, h: 935, year: 1895, kind: 'Fotocromia', theme: 'fac',
+      title: 'I pilastri acritani e i Tetrarchi', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', holder: 'Library of Congress (LCCN 2001701001)',
+      note: 'Titolo originale: «Columns of St. Mark’s Church». Al centro i pilastri acritani; in basso a destra, tagliati dal bordo, i Tetrarchi.' }),
+
+    /* — scultura e dettagli esterni — */
+    o_loggia: ONG('54', 42, 'ongania-loggia-cavalli.jpg', 1600, 1202, 'det', 'La loggia con due dei quattro cavalli', 'Nel 1881–93 sulla loggia c’erano ancora gli originali, oggi nel Museo di San Marco.'),
+    o_cavallo: ONG('54', 44, 'ongania-cavallo.jpg', 1600, 1342, 'det', 'Uno dei cavalli di San Marco, da vicino'),
+    o_iscr1: ONG('52', 64, 'ongania-iscrizione-cavalli-1.jpg', 1600, 1096, 'det', 'Iscrizione sotto i cavalli (1)', 'Nella tavola si legge in parte «…a Venetis Bysantio capta…» e «MCCIV»: ricorda la conquista di Costantinopoli (1204). Trascrizione parziale e nostra.'),
+    o_iscr2: ONG('52', 58, 'ongania-iscrizione-cavalli-2.jpg', 1600, 1185, 'det', 'Iscrizione sotto i cavalli (2)', 'Compare il nome di «Franc. I Imp.»: l’imperatore Francesco I d’Austria, sotto il cui governo i cavalli tornarono da Parigi nel 1815. Trascrizione parziale e nostra.'),
+    morettiCavallo: CM('Quadri-Moretti, Piazza San Marco (1831), horse.jpg', { file: 'moretti-cavallo-1831.jpg', w: 1280, h: 861, year: 1831, kind: 'Incisione', theme: 'det',
+      title: 'Un cavallo di San Marco', author: 'Dionisio Moretti', date: '1831', holder: 'da «Pianta, prospetti… di Piazza San Marco» (Quadri–Moretti)' }),
+    o_tetrarchi: ONG('53', 92, 'ongania-tetrarchi.jpg', 1093, 1600, 'det', 'I Tetrarchi all’angolo del Tesoro'),
+    o_pilastri1: ONG('53', 104, 'ongania-pilastro-acritano.jpg', 1212, 1600, 'det', 'Un pilastro acritano'),
+    o_pilastri2: ONG('53', 106, 'ongania-pilastri-acritani.jpg', 1218, 1600, 'det', 'I pilastri acritani'),
+    o_pietra: ONG('53', 108, 'ongania-tronco-porfido.jpg', 1188, 1600, 'det', 'Un tronco di colonna in porfido', 'L’identificazione con la Pietra del Bando è nostra e incerta.'),
+    o_cupole1: ONG('54', 6, 'ongania-cupole-1.jpg', 1600, 1243, 'det', 'Le cupole sopraelevate (1)'),
+    o_cupole2: ONG('54', 10, 'ongania-cupole-2.jpg', 1600, 1210, 'det', 'Le cupole sopraelevate (2)'),
+    o_lanterna: ONG('54', 12, 'ongania-lanterna.jpg', 867, 1600, 'det', 'La lanterna di una cupola'),
+    o_edicola: ONG('54', 40, 'ongania-edicola.jpg', 508, 1600, 'det', 'Un’edicola con statua'),
+    o_cuspide: ONG('54', 74, 'ongania-cuspide-leone.jpg', 1600, 1255, 'det', 'La cuspide con il leone di san Marco'),
+    o_lun1: ONG('54', 84, 'ongania-lunetta-deposizione.jpg', 1259, 1600, 'det', 'Lunetta della Deposizione'),
+    o_lun2: ONG('54', 80, 'ongania-lunetta-limbo.jpg', 1256, 1600, 'det', 'Lunetta della Discesa al Limbo'),
+    o_lun3: ONG('54', 38, 'ongania-lunetta-resurrezione.jpg', 1238, 1600, 'det', 'Lunetta della Resurrezione'),
+    o_lun4: ONG('54', 32, 'ongania-lunetta-ascensione.jpg', 1284, 1600, 'det', 'Lunetta dell’Ascensione'),
+    o_carmagnola: ONG('54', 54, 'ongania-balaustra-testa-porfido.jpg', 1204, 1600, 'det', 'La balaustra con la testa di porfido', 'L’identificazione con il «Carmagnola» è nostra.'),
+    o_rilievi: ONG('51', 16, 'ongania-rilievi-santo-arcangelo.jpg', 1600, 1009, 'det', 'Rilievi con un santo e un arcangelo'),
+    o_orante: ONG('52', 14, 'ongania-capitello-orante.jpg', 1600, 990, 'det', 'Rilievo con una figura orante', 'Forse la Vergine dei rilievi dell’Annunciazione: identificazione nostra.'),
+    o_archivolto: ONG('54', 48, 'ongania-archivolto-figure.jpg', 1131, 1600, 'det', 'Un archivolto con figure'),
+    o_tralci1: ONG('52', 100, 'ongania-archivolto-tralci-1.jpg', 1129, 1600, 'det', 'Un archivolto a tralci (1)'),
+    o_tralci2: ONG('52', 104, 'ongania-archivolto-tralci-2.jpg', 1295, 1600, 'det', 'Un archivolto a tralci (2)'),
+    o_trifora: ONG('53', 86, 'ongania-trifora-gotica.jpg', 1600, 1219, 'det', 'Una trifora gotica', 'L’identificazione con la trifora del fianco nord è nostra e incerta.'),
+    o_croce: ONG('53', 76, 'ongania-pannello-croce-leoni.jpg', 1600, 1332, 'det', 'Un pannello con croce e leoni'),
+    ruskinCapitello: CM('Basket and Lily Capital St Mark.jpg', { file: 'ruskin-capitello.jpg', w: 1183, h: 1800, year: 1851, kind: 'Disegno', theme: 'det',
+      title: 'Un capitello «a cesto e giglio»', author: 'John Ruskin', date: 'metà XIX sec.', holder: '—', note: 'Titolo su Commons: «Basket and Lily Capital St Mark».' }),
+
+    /* — mosaici — */
+    esodo: CM('Byzantinischer Mosaizist des 13. Jahrhunderts 001.jpg', { file: 'atrio-esodo.jpg', w: 1280, h: 877, year: 1260, kind: 'Mosaico', theme: 'mos',
+      title: 'Miracolo durante l’Esodo (atrio)', author: 'Mosaicista bizantino del XIII sec. (ignoto)', date: 'XIII sec.', holder: '—', note: 'Il soggetto è quello indicato su Commons; l’associazione al cupolino di Mosè è nostra.' }),
+    giuseppe: CM('Joseph Gathering Corn (San Marco).jpg', { file: 'atrio-giuseppe-grano.jpg', w: 1280, h: 899, year: 1260, kind: 'Mosaico', theme: 'mos',
+      title: 'Giuseppe raccoglie il grano (atrio)', author: MUSIVI, date: 'XIII sec.', holder: '—', note: 'Titolo su Commons: «Joseph Gathering Corn (San Marco)»; a quale dei cupolini di Giuseppe appartenga è da verificare.' }),
+    abramo: CM('Abraham meets Melchisedech (San Marco).jpg', { file: 'atrio-abramo-melchisedek.jpg', w: 1280, h: 1002, year: 1235, kind: 'Mosaico', theme: 'mos',
+      title: 'Abramo incontra Melchisedek (atrio)', author: MUSIVI, date: 'XIII sec.', holder: '—' }),
+    noeVolta: CM('Zuidelijke tongewelf van de westelijke narthex met scènes uit het leven van Noah De zondvloed, het lossen van de Ark, dankoffer van Noach, GD009740.jpg', { file: 'atrio-noe-diluvio-diapositiva.jpg', w: 746, h: 959, year: 1235, kind: 'Mosaico · diapositiva', theme: 'mos',
+      title: 'Volta del Diluvio (atrio)', author: 'Verlag Dr. Franz Stoedtner, Berlino (diapositiva); mosaico di maestranze ignote', date: 'XIII sec.', holder: 'Diapositiva su vetro (GD009740)',
+      note: 'Diapositiva ritagliata dal bordo. Titolo su Commons: volta sud del nartece occidentale con il Diluvio, lo sbarco dall’arca e il sacrificio di Noè.' }),
+    noeArcobaleno: CM('Unidentified artists - Stories of Noah - The Rainbow - WGA16279.jpg', { file: 'atrio-noe-arcobaleno.jpg', w: 760, h: 1000, year: 1235, kind: 'Mosaico', theme: 'mos',
+      title: 'Storie di Noè: l’arcobaleno', author: MUSIVI, date: 'XIII sec.', holder: 'Web Gallery of Art (WGA 16279)' }),
+    noeEbbrezza: CM('Unidentified artists - Stories of Noah - The Drunkenness of Noah - WGA16280.jpg', { file: 'atrio-noe-ebbrezza.jpg', w: 1083, h: 700, year: 1235, kind: 'Mosaico', theme: 'mos',
+      title: 'Storie di Noè: l’ebbrezza di Noè', author: MUSIVI, date: 'XIII sec.', holder: 'Web Gallery of Art (WGA 16280)' }),
+    noeArca: CM('Unidentified artists - Stories of Noah - Noah and the Ark - WGA16281.jpg', { file: 'atrio-noe-arca.jpg', w: 1010, h: 650, year: 1235, kind: 'Mosaico', theme: 'mos',
+      title: 'Storie di Noè: Noè e l’arca', author: MUSIVI, date: 'XIII sec.', holder: 'Web Gallery of Art (WGA 16281)' }),
+    adamoEva: CM('Unknown artist - Adam and Eve - WGA16278.jpg', { file: 'genesi-adamo-eva.jpg', w: 931, h: 700, year: 1225, kind: 'Mosaico', theme: 'mos',
+      title: 'Adamo ed Eva (atrio)', author: MUSIVI, date: 'XIII sec.', holder: 'Web Gallery of Art (WGA 16278)' }),
+    abacuc: CM('Dome of Immanuel in St Mark\'s Basilica-Habakkuk.jpg', { file: 'emmanuele-abacuc.jpg', w: 721, h: 1024, year: 1140, kind: 'Mosaico · dettaglio', theme: 'mos',
+      title: 'Cupola dell’Emmanuele: il profeta Abacuc', author: MUSIVI, date: 'inizio XII sec. (parti più antiche)', holder: '—' }),
+    osea: CM('Dome of Immanuel in St Mark\'s Basilica-Hosea.jpg', { file: 'emmanuele-osea.jpg', w: 722, h: 1024, year: 1140, kind: 'Mosaico · dettaglio', theme: 'mos',
+      title: 'Cupola dell’Emmanuele: il profeta Osea', author: MUSIVI, date: 'inizio XII sec. (parti più antiche)', holder: '—' }),
+    isaia: CM('Dome of Immanuel in St Mark\'s Basilica-Isaiah.jpg', { file: 'emmanuele-isaia.jpg', w: 719, h: 1024, year: 1170, kind: 'Mosaico · dettaglio', theme: 'mos',
+      title: 'Cupola dell’Emmanuele: il profeta Isaia', author: MUSIVI, date: 'XII sec.', holder: '—' }),
+    geremia: CM('Dome of Immanuel in St Mark\'s Basilica-Jeremiah.jpg', { file: 'emmanuele-geremia.jpg', w: 723, h: 1024, year: 1140, kind: 'Mosaico · dettaglio', theme: 'mos',
+      title: 'Cupola dell’Emmanuele: il profeta Geremia', author: MUSIVI, date: 'inizio XII sec. (parti più antiche)', holder: '—' }),
+    getsemani: CM('Unknown artist - Agony in the Garden - WGA16282.jpg', { file: 'passione-getsemani.jpg', w: 1280, h: 659, year: 1200, kind: 'Mosaico', theme: 'mos',
+      title: 'Agonia nel Getsemani', author: MUSIVI, date: 'ca. 1200', holder: 'Web Gallery of Art (WGA 16282)' }),
+    lavanda: CM('Unknown artist - Christ Washing the Feet of His Disciples - WGA16276.jpg', { file: 'passione-lavanda-piedi.jpg', w: 1101, h: 607, year: 1200, kind: 'Mosaico', theme: 'mos',
+      title: 'Cristo lava i piedi ai discepoli', author: MUSIVI, date: 'ca. 1200', holder: 'Web Gallery of Art (WGA 16276)' }),
+    crocifissione: CM('Unknown artist - Crucifixion - WGA16272.jpg', { file: 'passione-crocifissione.jpg', w: 668, h: 1000, year: 1200, kind: 'Mosaico', theme: 'mos',
+      title: 'Crocifissione', author: MUSIVI, date: 'ca. 1200', holder: 'Web Gallery of Art (WGA 16272)' }),
+    visitazione: CM('Unknown artist - The Visitation (detail) - WGA16266.jpg', { file: 'infanzia-visitazione.jpg', w: 799, h: 934, year: 1150, kind: 'Mosaico', theme: 'mos',
+      title: 'Visitazione (particolare)', author: MUSIVI, date: 'XII sec.', holder: 'Web Gallery of Art (WGA 16266)' }),
+    orante: CM('Unknown artist - Virgin Praying - WGA16277.jpg', { file: 'ascensione-vergine-orante.jpg', w: 517, h: 1300, year: 1180, kind: 'Mosaico', theme: 'mos',
+      title: 'La Vergine orante (cupola dell’Ascensione)', author: MUSIVI, date: 'XII sec.', holder: 'Web Gallery of Art (WGA 16277)' }),
+    battista: CM('Unknown artist - Martyrdom of St John the Baptist - WGA16286.jpg', { file: 'battistero-erode-salome.jpg', w: 1168, h: 700, year: 1345, kind: 'Mosaico', theme: 'mos',
+      title: 'Il banchetto di Erode e il martirio del Battista (battistero)', author: MUSIVI, date: '1343–1354', holder: 'Web Gallery of Art (WGA 16286)' }),
+
+    /* — interni, arredi e vedute — */
+    canNave: CM('Canaletto (Venice 1697-Venice 1768) - The Nave of San Marco looking East - RCIN 400575 - Royal Collection.jpg', { file: 'canaletto-navata.jpg', w: 1280, h: 1406, year: 1750, kind: 'Dipinto', theme: 'int',
+      title: 'La navata di San Marco guardando a est', author: 'Canaletto (Giovanni Antonio Canal)', date: 'anni 1750', holder: 'Royal Collection (RCIN 400575)',
+      note: 'L’interno nel Settecento: la cupola centrale, l’iconostasi con il crocifisso, i grandi lampadari.' }),
+    canCrociera: CM('Canaletto (Venice 1697-Venice 1768) - The Crossing of San Marco looking to the North Transept on Good Friday - RCIN 400567 - Royal Collection.jpg', { file: 'canaletto-crociera.jpg', w: 1096, h: 1650, year: 1725, kind: 'Dipinto', theme: 'int',
+      title: 'La crociera di San Marco verso il transetto nord, il Venerdì Santo', author: 'Canaletto (Giovanni Antonio Canal)', date: 'anni 1720 (secondo la scheda di Commons)', holder: 'Royal Collection (RCIN 400567)' }),
+    guardi: CM('Guardi st marks basil.jpg', { file: 'guardi-cerimonia.jpg', w: 1100, h: 721, year: 1776, kind: 'Dipinto', theme: 'int',
+      title: 'Cerimonia in San Marco', author: 'Francesco Guardi', date: '1775–1777 (secondo Wikimedia Commons)', holder: '—' }),
+    phcInterno: CM('Interior of St. Mark\'s, Venice, Italy-LCCN2001701006.jpg', { file: 'fotocromia-interno.jpg', w: 1264, h: 928, year: 1895, kind: 'Fotocromia', theme: 'int',
+      title: 'Interno della chiesa di San Marco', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', holder: 'Library of Congress (LCCN 2001701006)',
+      note: 'Ripresa da un punto sopraelevato, probabilmente dal matroneo.' }),
+    tupper: CM('Interior, San Marco Cathedral (view 2) by Boston Public Library.jpg', { file: 'tupper-navata.jpg', w: 1242, h: 1006, year: 1892, kind: 'Fotografia all’albumina, colorata a mano', theme: 'int',
+      title: 'La navata verso l’iconostasi', author: 'William Vaughn Tupper', date: '1891–1894', holder: 'Boston Public Library', note: 'Ritagliata dalla pagina d’album.' }),
+    brass: CM('Interior of the transept of San Marco during the Great War bombings, Venice (1915-16), by Italico Brass.jpg', { file: 'brass-1916.jpg', w: 1264, h: 1679, year: 1916, kind: 'Dipinto', theme: 'int',
+      title: 'L’interno del transetto durante i bombardamenti', author: 'Italico Brass', date: '1915–1916', holder: '—' }),
+    navarrete: CM('En la basílica de San Marcos de Venecia (Museo del Prado).jpg', { file: 'navarrete-ambone.jpg', w: 1262, h: 1800, year: 1881, kind: 'Dipinto', theme: 'int',
+      title: 'Nella basilica di San Marco', author: 'Ricardo María Navarrete Fos', date: '1881', holder: 'Museo del Prado',
+      note: 'Titolo originale: «En la basílica de San Marcos de Venecia». Riconosciamo il pulpito come l’Ambone doppio e, a destra, l’iconostasi.' }),
+    stuartSmith: CM('Thomas Stuart Smith-Interior of San Marco.jpg', { file: 'stuart-smith-battistero.jpg', w: 896, h: 1200, year: 1845, kind: 'Dipinto', theme: 'int',
+      title: 'Il battistero', author: 'Thomas Stuart Smith', date: '1845', holder: '—',
+      note: 'Titolo su Commons: «Interior of San Marco». Il soggetto è il battistero, con il fonte e, a destra, la tomba di Andrea Dandolo.' }),
+    schram: CM('Alois Hans Schram Taufkapelle von San Marco in Venedig.jpg', { file: 'schram-battistero.jpg', w: 1271, h: 1800, year: 1901, kind: 'Dipinto', theme: 'int',
+      title: 'La cappella battesimale', author: 'Alois Hans Schram', date: '1901', holder: '—', note: 'Titolo su Commons: «Taufkapelle von San Marco in Venedig».' }),
+    brandeis: CM('Antonietta Brandeis Battistero di San Marco.jpg', { file: 'brandeis-battistero.jpg', w: 1000, h: 1800, year: 1905, kind: 'Dipinto', theme: 'int',
+      title: 'Il fonte del battistero', author: 'Antonietta Brandeis', date: 'prima del 1910', holder: '—' }),
+    brutailsIconostasi: CM('Basilique Saint-Marc de Venise - J-A Brutails - Université Bordeaux Montaigne - 2496.jpg', { file: 'brutails-iconostasi.jpg', w: 1279, h: 1681, year: 1900, kind: 'Fotografia', theme: 'int',
+      title: 'L’iconostasi e i pulpiti', author: 'Jean-Auguste Brutails', date: 'n. d.', holder: 'Université Bordeaux Montaigne (inv. 2496)', note: 'Ritagliata dal bordo della lastra.' }),
+    ruskinDandolo: CM('John Ruskin Sketch of the tomb of Andrea Dandolo.jpg', { file: 'ruskin-tomba-dandolo.jpg', w: 1280, h: 1548, year: 1851, kind: 'Disegno', theme: 'int',
+      title: 'La tomba di Andrea Dandolo', author: 'John Ruskin', date: 'XIX sec.', holder: '—', note: 'Titolo su Commons: «Sketch of the tomb of Andrea Dandolo».' }),
+    o_altare: ONG('57', 68, 'ongania-altare-maggiore-ciborio.jpg', 1149, 1600, 'int', 'L’altare maggiore con il ciborio'),
+    o_ciborio: ONG('57', 48, 'ongania-colonne-ciborio.jpg', 1600, 1336, 'int', 'Le colonne del ciborio'),
+    o_fonte: ONG('55', 46, 'ongania-fonte-battesimale.jpg', 1156, 1600, 'int', 'Il fonte battesimale del battistero'),
+    o_ambone1: ONG('56', 98, 'ongania-ambone-doppio.jpg', 1105, 1600, 'int', 'L’ambone doppio'),
+    o_ambone2: ONG('58', 44, 'ongania-ambone-cupolino.jpg', 1117, 1600, 'int', 'Il cupolino dell’ambone'),
+    o_pulpito: ONG('57', 28, 'ongania-pulpito-baldacchino.jpg', 1175, 1600, 'int', 'Il pulpito con il baldacchino'),
+    o_apostoli: ONG('58', 50, 'ongania-statue-apostoli.jpg', 1442, 1147, 'int', 'Statue di apostoli', 'Forse dall’iconostasi: identificazione nostra e incerta.'),
+    o_vergine: ONG('57', 76, 'ongania-statue-vergine-santa.jpg', 1481, 1139, 'int', 'Statue della Vergine e di un santo'),
+    o_portasacr: ONG('57', 98, 'ongania-porta-bronzea.jpg', 872, 1600, 'int', 'La porta di bronzo della sacrestia', 'La porta di Sansovino, con la Deposizione e la Resurrezione.'),
+    o_tomba1: ONG('55', 68, 'ongania-tomba-bronzo.jpg', 1600, 1318, 'int', 'Una tomba di bronzo con figure', 'Forse il monumento del cardinale Zen nella Cappella Zen: identificazione nostra e incerta.'),
+    o_tomba2: ONG('55', 42, 'ongania-tomba-parete.jpg', 1153, 1600, 'int', 'Un monumento funebre a parete'),
+    o_tomba3: ONG('56', 72, 'ongania-tomba-arca.jpg', 1600, 1101, 'int', 'Un’arca sepolcrale'),
+    o_altgot: ONG('56', 22, 'ongania-altare-gotico.jpg', 1078, 1600, 'int', 'Un altare gotico'),
+    o_pieta: ONG('55', 26, 'ongania-pieta.jpg', 1200, 1600, 'int', 'Una Pietà'),
+    o_bronzo1: ONG('58', 24, 'ongania-rilievo-bronzo-1.jpg', 1600, 1210, 'int', 'Un rilievo in bronzo (1)'),
+    o_bronzo2: ONG('58', 32, 'ongania-rilievo-bronzo-2.jpg', 1600, 1189, 'int', 'Un rilievo in bronzo (2)'),
+    o_galleria: ONG('53', 72, 'ongania-matroneo.jpg', 999, 1600, 'int', 'Il matroneo'),
+
+    /* — pavimento — */
+    sargent: CM('Sargent - Pavement of St Mark\'s, Venice, c. 1880-82, nr. 812.jpg', { file: 'sargent-pavimento.jpg', w: 1000, h: 738, year: 1881, kind: 'Dipinto', theme: 'pav',
+      title: 'Il pavimento di San Marco', author: 'John Singer Sargent', date: 'ca. 1880–1882', holder: '—', note: 'Titolo su Commons: «Pavement of St Mark’s, Venice».' }),
+    o_pav1: ONGPAV(10, 'ongania-pavimento-tondo.jpg', 1334, 1800, 'Pavimento: motivo a tondo'),
+    o_pav2: ONGPAV(22, 'ongania-pavimento-nastri.jpg', 1235, 1800, 'Pavimento: motivo a nastri'),
+    o_pav3: ONGPAV(24, 'ongania-pavimento-rosoni.jpg', 1351, 1800, 'Pavimento: motivo a rosoni'),
+    o_pav4: ONGPAV(26, 'ongania-pavimento-spirale.jpg', 1359, 1800, 'Pavimento: motivo a spirale'),
+    o_pav5: ONGPAV(46, 'ongania-pavimento-scacchiera.jpg', 1388, 1800, 'Pavimento: motivo a scacchiera'),
+    o_pav6: ONGPAV(118, 'ongania-pavimento-stella.jpg', 1356, 1800, 'Pavimento: motivo a stella'),
+    o_pav7: ONGPAV(6, 'ongania-pavimento-croce.jpg', 1396, 1800, 'Pavimento: motivo a croce'),
+    o_pav8: ONGPAV(38, 'ongania-pavimento-reticolo.jpg', 1209, 1800, 'Pavimento: motivo a reticolo'),
+    o_pav9: ONGPAV(14, 'ongania-pavimento-fasce.jpg', 1314, 1800, 'Pavimento: motivo a fasce')
   };
-  for (const k in images) { images[k].id = k; images[k].src = IMG + images[k].file; }
+  for (const k in images) {
+    const im = images[k];
+    im.id = k; im.src = IMG + im.file; im.thumb = IMG + 't/' + im.file;
+    im.via = /archive\.org/.test(im.source) ? 'Internet Archive' : 'Wikimedia Commons';
+    im.lic = [im.license, im.holder].filter(x => x && x !== '—').join(' · '); // licenza · detentore (senza trattini)
+  }
 
   /* ——— helper di disegno delle aree ——— */
   const px = (img, pts) => pts.map(p => [p[0] / img.w, p[1] / img.h]);
@@ -105,16 +285,60 @@
     { key: 'p-camp', item: 'campanile', label: 'Il campanile (crollato nel 1902)', poly: px(P, [[1160, 1600], [1200, 560], [1270, 520], [1330, 40], [1360, 40], [1390, 520], [1420, 560], [1440, 1600]]) }
   ];
 
+  /* ——— facciata nel 1880–81 (fotografia Hallwyl): la lunetta centrale è il Giudizio del 1836 ——— */
+  const H = images.hallwylBasilica;
+  const hallwyl = [
+    { key: 'h-cup1', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(H, 750, 340, 1078, 520), cls: 'soft' },
+    { key: 'h-cup2', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(H, 410, 430, 620, 600), cls: 'soft' },
+    { key: 'h-cup3', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(H, 1215, 430, 1440, 600), cls: 'soft' },
+    { key: 'h-fin', item: 'f-finestra', label: 'Il grande arco con il leone di san Marco', poly: px(H, [[772, 718], [775, 660], [800, 610], [850, 572], [900, 545], [912, 500], [925, 545], [975, 572], [1025, 610], [1062, 660], [1092, 718]]) },
+    { key: 'h-arconi', item: 'f-arco2', label: 'Portale maggiore: gli arconi', poly: arch(H, 840, 1045, 1030, 945) },
+    { key: 'h-alipio', item: 'f-alipio', label: 'Lunetta di Sant’Alipio', poly: arch(H, 305, 488, 962, 872) },
+    { key: 'h-ricci', item: 'f-ricci', label: 'Lunetta della Venerazione del corpo', poly: arch(H, 540, 712, 962, 880) },
+    { key: 'h-giud', item: 'f-giudizio', label: 'Lunetta centrale: il Giudizio del 1836', poly: arch(H, 812, 1052, 952, 835) },
+    { key: 'h-arrivo', item: 'f-arrivo', label: 'Lunetta dell’arrivo del corpo', poly: arch(H, 1160, 1322, 962, 880) },
+    { key: 'h-traf', item: 'f-trafugamento', label: 'Lunetta del trafugamento', poly: arch(H, 1362, 1528, 958, 878) },
+    { key: 'h-cavalli', item: 'f-cavalli', label: 'I cavalli di San Marco', poly: rect(H, 800, 720, 1100, 800) },
+    { key: 'h-loggia', item: 'f-loggia', label: 'La loggia', poly: rect(H, 160, 808, 805, 842) },
+    { key: 'h-loggia2', item: 'f-loggia', label: 'La loggia', poly: rect(H, 1058, 808, 1718, 842) },
+    { key: 'h-up1', item: 'f-up1', label: 'Lunetta superiore (sinistra)', poly: arch(H, 335, 498, 742, 650) },
+    { key: 'h-up2', item: 'f-up2', label: 'Lunetta superiore', poly: arch(H, 548, 728, 742, 648) },
+    { key: 'h-up3', item: 'f-up3', label: 'Lunetta superiore', poly: arch(H, 1122, 1300, 742, 648) },
+    { key: 'h-up4', item: 'f-up4', label: 'Lunetta superiore (destra)', poly: arch(H, 1348, 1510, 742, 655) },
+    { key: 'h-sm', item: 'f-sanmarco', label: 'Statua di san Marco', poly: rect(H, 898, 322, 942, 405) },
+    { key: 'h-ed1', item: 'f-edicole', label: 'Edicole con statue', poly: rect(H, 262, 560, 316, 655) },
+    { key: 'h-ed2', item: 'f-edicole', label: 'Edicole con statue', poly: rect(H, 498, 560, 545, 655) },
+    { key: 'h-ed3', item: 'f-edicole', label: 'Edicole con statue', poly: rect(H, 715, 560, 765, 655) },
+    { key: 'h-ed4', item: 'f-edicole', label: 'Edicole con statue', poly: rect(H, 1085, 560, 1132, 655) },
+    { key: 'h-ed5', item: 'f-edicole', label: 'Edicole con statue', poly: rect(H, 1300, 560, 1345, 655) },
+    { key: 'h-ed6', item: 'f-edicole', label: 'Edicole con statue', poly: rect(H, 1520, 560, 1580, 655) },
+    { key: 'h-gue1', item: 'f-guerrieri', label: 'Statue sui colmi degli archi', poly: rect(H, 392, 500, 422, 562) },
+    { key: 'h-gue2', item: 'f-guerrieri', label: 'Statue sui colmi degli archi', poly: rect(H, 615, 495, 645, 560) },
+    { key: 'h-gue3', item: 'f-guerrieri', label: 'Statue sui colmi degli archi', poly: rect(H, 1195, 492, 1225, 552) },
+    { key: 'h-santi', item: 'f-santi', label: 'Rilievi: san Demetrio e san Giorgio', poly: rect(H, 728, 862, 766, 918) },
+    { key: 'h-santi2', item: 'f-santi', label: 'Rilievi: san Demetrio e san Giorgio', poly: rect(H, 1096, 862, 1132, 918) },
+    { key: 'h-annunc', item: 'f-annunc', label: 'Rilievi: la Vergine e l’arcangelo Gabriele', poly: rect(H, 497, 862, 525, 905) },
+    { key: 'h-annunc2', item: 'f-annunc', label: 'Rilievi: la Vergine e l’arcangelo Gabriele', poly: rect(H, 1326, 865, 1356, 908) },
+    { key: 'h-ercole', item: 'f-ercole', label: 'Rilievi di Ercole', poly: rect(H, 255, 868, 287, 922) },
+    { key: 'h-ercole2', item: 'f-ercole', label: 'Rilievi di Ercole', poly: rect(H, 1565, 868, 1595, 915) },
+    { key: 'h-pili1', item: 'pili', label: 'Pili portastendardo', poly: rect(H, 425, 1090, 480, 1170) },
+    { key: 'h-pili2', item: 'pili', label: 'Pili portastendardo', poly: rect(H, 962, 1040, 1004, 1172) },
+    { key: 'h-pili3', item: 'pili', label: 'Pili portastendardo', poly: rect(H, 1440, 1085, 1500, 1165) },
+    { key: 'h-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'atrio-genesi', poly: arch(H, 866, 960, 1162, 990) }
+  ];
+
   /* ——— scene esterne in ordine di epoca: la prima valida per l'anno vince ——— */
   const exterior = [
     { id: 'recon', from: 800, to: 1495, kind: 'recon', title: 'Ricostruzione schematica', caption: 'Prima del 1496 non resta nessuna immagine della facciata: questo è un disegno schematico ricostruito sui dati dell’atlante.' },
     { id: 'e1496', from: 1496, to: 1722, kind: 'img', image: 'facciata1496', hot: bellini, caption: 'Gentile Bellini, 1496: la facciata con i mosaici medievali, i cavalli sulla loggia e il coronamento gotico.' },
-    { id: 'e1723', from: 1723, to: 1894, kind: 'img', image: 'piazza1723', hot: canaletto, caption: 'Canaletto, ca. 1723: la basilica vista dalla piazza, con il campanile e le Procuratie.' },
+    { id: 'e1723', from: 1723, to: 1835, kind: 'img', image: 'piazza1723', hot: canaletto, caption: 'Canaletto, ca. 1723: la basilica vista dalla piazza, con il campanile e le Procuratie.' },
+    { id: 'e1836', from: 1836, to: 1894, kind: 'img', image: 'hallwylBasilica', hot: hallwyl, caption: 'Fotografia, 1880–81: la facciata con la lunetta centrale rifatta nel 1836. È la più antica immagine fotografica d’insieme raccolta qui.' },
     { id: 'e1895', from: 1895, to: 2026, kind: 'img', image: 'piazza1895', hot: photochrom, view: [.5, .56, 2.1], caption: 'Fotocromia, 1890–1900: l’immagine fotografica libera più recente. Il campanile qui è ancora quello crollato nel 1902.' }
   ];
 
-  /* ——— scene fotografiche interne ———
-     item: scheda collegata · pin: [x,y] normalizzati · t: testo breve mostrato nella barra */
+  /* ——— scene fotografiche ———
+     item: scheda collegata · pin: [x,y] normalizzati · t: testo breve mostrato nella barra · to: salta a un'altra scena
+     ext: scena di un dettaglio esterno (si esce in piazza) · plan: segno sulla mini-pianta (null = nessuno) */
   const A = images.ascensione, G = images.genesi, PE = images.pentecoste, PI = images.palaIncisione;
   const scenes = {
     'atrio-genesi': {
@@ -150,7 +374,7 @@
         { key: 'd3', pin: [.16, .93], r: .05, label: 'Iscrizione', t: 'In basso, a sinistra, parte dell’iscrizione dei popoli della terra («…MIA»).' }
       ] },
     ascensione: {
-      title: 'Cupola dell’Ascensione', sub: 'Crociera · seconda metà del XII sec.', item: 'ascensione', image: 'ascensione', kmax: 6, plan: [34, 36.5], prev: 'pentecoste', next: 'pala',
+      title: 'Cupola dell’Ascensione', sub: 'Crociera · seconda metà del XII sec.', item: 'ascensione', image: 'ascensione', kmax: 6, plan: [34, 36.5], prev: 'pentecoste', next: 'ciborio',
       hot: [
         { key: 'a1', pin: [.50, .50], r: .08, label: 'Cristo sull’arcobaleno', t: 'Al vertice Cristo seduto sull’arcobaleno, in un cerchio di stelle sorretto da quattro angeli.' },
         { key: 'a2', pin: [.235, .50], r: .06, label: 'La Vergine', t: 'La Vergine, tra due angeli, in veste blu.' },
@@ -161,8 +385,17 @@
         { key: 'a7', pin: [.09, .90], r: .07, label: 'Un evangelista', t: 'Nei pennacchi i quattro evangelisti che scrivono, seduti sopra le personificazioni dei quattro fiumi del Paradiso.' },
         { key: 'a8', pin: [.86, .88], r: .07, label: 'Un evangelista', t: 'Nei pennacchi i quattro evangelisti che scrivono, seduti sopra le personificazioni dei quattro fiumi del Paradiso.' }
       ] },
+    ciborio: {
+      title: 'L’altare maggiore e il ciborio', sub: 'Presbiterio · eliotipia, 1881–93', item: 'altare', image: 'o_altare', kmax: 5, plan: [34, 14.6], prev: 'ascensione', next: 'pala',
+      hot: [
+        { key: 'o1', pin: [.74, .70], r: .1, label: 'Una colonna del ciborio', t: 'Le colonne d’alabastro sono scolpite a fasce sovrapposte con piccole storie di Cristo e della Vergine. Sono tra i problemi più discussi: paleocristiane o veneziane del Duecento.' },
+        { key: 'o2', pin: [.16, .68], r: .1, label: 'La colonna di sinistra', t: 'La colonna a sinistra, con gli stessi riquadri scolpiti. I fusti sono quattro: due si vedono qui, due restano dietro l’altare.' },
+        { key: 'o3', pin: [.50, .82], r: .1, label: 'La mensa dell’altare', t: 'L’altare è una mensa di marmo a pannelli. Sotto riposano le reliquie dell’evangelista: dal 1094 al 1835 il corpo era nella cripta.' },
+        { key: 'o4', pin: [.57, .62], r: .1, label: 'Croce e candelieri', t: 'Sull’altare il crocifisso e i candelieri; dietro, una grata metallica a rete.' },
+        { key: 'o5', pin: [.45, .26], r: .12, label: 'L’arco del ciborio', t: 'In alto l’arco con la cornice scolpita a girali; più su, nella penombra, i mosaici a fondo oro.' }
+      ] },
     pala: {
-      title: 'La Pala d’Oro', sub: 'Altare maggiore · incisione del 1831', item: 'pala', image: 'palaIncisione', kmax: 7, plan: [34, 12.3], prev: 'ascensione',
+      title: 'La Pala d’Oro', sub: 'Altare maggiore · incisione del 1831', item: 'pala', image: 'palaIncisione', kmax: 7, plan: [34, 12.3], prev: 'ciborio',
       hot: [
         { key: 'l1', pin: [.529, .607], r: .1, label: 'Cristo in trono con i quattro evangelisti', t: 'Al centro Cristo in trono nella mandorla, con i quattro evangelisti nei tondi agli angoli.' },
         { key: 'l2', pin: [.474, .19], r: .06, label: 'L’arcangelo Michele', t: 'Nel registro superiore, al centro, l’arcangelo entro un quadrilobo.' },
@@ -172,15 +405,122 @@
         { key: 'l6', pin: [.27, .50], r: .08, label: 'Gli angeli', t: 'Sotto il registro superiore, due file di angeli ai lati del Cristo.' },
         { key: 'l7', pin: [.17, .67], r: .09, label: 'Santi sotto archi gotici', t: 'Figure di santi in nicchie sormontate da archi gotici: la cornice gotica è del 1343–45.' }
       ] },
+
+    /* — viste storiche dell'interno — */
+    'navata-canaletto': {
+      title: 'La navata nel Settecento', sub: 'Interno · Canaletto, anni 1750', item: 'sp-navata', image: 'canNave', kmax: 5, plan: [34, 52], next: 'navata-tupper',
+      hot: [
+        { key: 'c1', pin: [.52, .17], r: .12, label: 'La cupola centrale · apri il mosaico', t: 'In alto la cupola dell’Ascensione, vista dal basso, con gli apostoli tra le finestre.', to: 'ascensione' },
+        { key: 'c2', pin: [.68, .47], r: .08, label: 'La cupola dell’Emmanuele', t: 'Più in fondo, sopra il presbiterio, la cupola dell’Emmanuele con i profeti tra le finestre.' },
+        { key: 'c3', pin: [.60, .72], r: .1, label: 'L’iconostasi', t: 'Il tramezzo con le statue e, al centro, il grande crocifisso: separa la navata dal presbiterio.' },
+        { key: 'c4', pin: [.47, .71], r: .05, label: 'Il cupolino dell’ambone', t: 'A sinistra dell’iconostasi il cupolino dorato dell’Ambone doppio, sul pilastro nord-est.' },
+        { key: 'c5', pin: [.28, .55], r: .1, label: 'I lampadari', t: 'Grandi lampadari dorati, carichi di ornamenti e di scudi, pendono dalle volte: fanno parte dell’allestimento che Canaletto vedeva.' },
+        { key: 'c6', pin: [.50, .90], r: .1, label: 'I fedeli', t: 'In basso, inginocchiati sulle panche, i fedeli: le figure sono minuscole rispetto alle arcate e danno la scala dell’edificio.' }
+      ] },
+    'navata-tupper': {
+      title: 'La navata verso l’iconostasi', sub: 'Interno · fotografia, 1891–94', item: 'sp-navata', image: 'tupper', kmax: 5, plan: [34, 52], prev: 'navata-canaletto', next: 'crociera-canaletto',
+      hot: [
+        { key: 't1', pin: [.65, .08], r: .12, label: 'La cupola centrale · apri il mosaico', t: 'In alto, attraverso l’arco, il tamburo con le finestre della cupola dell’Ascensione.', to: 'ascensione' },
+        { key: 't2', pin: [.64, .34], r: .09, label: 'La cupola dell’Emmanuele', t: 'Più in fondo, sopra il presbiterio, le finestre della cupola dell’Emmanuele.' },
+        { key: 't3', pin: [.52, .47], r: .08, label: 'Cristo nell’abside', t: 'Nel catino dell’abside si distingue Cristo in trono.' },
+        { key: 't4', pin: [.70, .66], r: .12, label: 'L’iconostasi', t: 'La trave con le statue e il crocifisso, sostenuta da colonne: il confine tra navata e presbiterio.' },
+        { key: 't5', pin: [.83, .56], r: .1, label: 'Un lampadario di ferro', t: 'A destra, nella navata sud, un grande lampadario di ferro con una sfera traforata.' },
+        { key: 't6', pin: [.20, .55], r: .12, label: 'Le colonne della navata', t: 'In primo piano le colonne delle arcate, con capitelli corinzi: molte sono di spoglio.' }
+      ] },
+    'crociera-canaletto': {
+      title: 'La crociera il Venerdì Santo', sub: 'Interno · Canaletto', item: 'sp-crocera', image: 'canCrociera', kmax: 5, plan: [34, 36.5], prev: 'navata-tupper', next: 'galleria-fotocromia',
+      hot: [
+        { key: 'x1', pin: [.47, .68], r: .09, label: 'L’ambone, vestito a festa', t: 'A sinistra dell’iconostasi l’ambone con il cupolino dorato, coperto da drappi per la cerimonia: lo riconosciamo come l’Ambone doppio del pilastro nord-est.' },
+        { key: 'x2', pin: [.76, .64], r: .1, label: 'L’iconostasi, di scorcio', t: 'A destra la balaustra con le statue, coperta in basso da ricchi tendaggi.' },
+        { key: 'x3', pin: [.73, .50], r: .06, label: 'Il crocifisso', t: 'Il grande crocifisso al centro dell’iconostasi, visto di scorcio.' },
+        { key: 'x4', pin: [.30, .78], r: .07, label: 'Una lampada sospesa', t: 'Una lampada pende sopra la folla dei partecipanti alla cerimonia.' }
+      ] },
+    'galleria-fotocromia': {
+      title: 'L’interno dalla galleria', sub: 'Interno · fotocromia, 1890–1900', item: 'sp-navata', image: 'phcInterno', kmax: 5, plan: null, prev: 'crociera-canaletto', next: 'pulpito-navarrete',
+      hot: [
+        { key: 'f1', pin: [.30, .22], r: .12, label: 'I mosaici della Passione', t: 'A sinistra, su due registri, mosaici a fondo oro con episodi della Passione: in alto si riconosce la Crocifissione.' },
+        { key: 'f2', pin: [.30, .57], r: .1, label: 'La balaustra del matroneo', t: 'Sotto i mosaici la balaustra di marmo scolpita a pannelli con croci e rosette: appartiene alla galleria che gira attorno alle navate.' },
+        { key: 'f3', pin: [.80, .58], r: .1, label: 'L’iconostasi e l’ambone', t: 'In fondo a destra l’iconostasi con le statue e la croce; a sinistra di essa il cupolino dorato dell’ambone.' },
+        { key: 'f4', pin: [.40, .80], r: .1, label: 'Colonne e capitelli', t: 'Le colonne di marmo rosato con i capitelli dorati, sotto la galleria.' },
+        { key: 'f5', pin: [.78, .90], r: .1, label: 'Il pavimento', t: 'In basso a destra il pavimento musivo a disegni geometrici.' }
+      ] },
+    'pulpito-navarrete': {
+      title: 'L’ambone e l’iconostasi nel 1881', sub: 'Interno · dipinto di Navarrete', item: 'ambone-nord', image: 'navarrete', kmax: 5, plan: [25.8, 31.2], prev: 'galleria-fotocromia', next: 'battistero',
+      hot: [
+        { key: 'v1', pin: [.44, .24], r: .07, label: 'Il cupolino dorato', t: 'Il pulpito è coronato da un piccolo tempietto con cupola dorata, retto da colonnine.' },
+        { key: 'v2', pin: [.44, .52], r: .09, label: 'Il corpo del pulpito', t: 'Il parapetto poligonale di marmi scuri e, in una nicchia, una statuetta dorata; il pulpito poggia su colonne.' },
+        { key: 'v3', pin: [.78, .20], r: .1, label: 'Le statue sull’architrave', t: 'A destra, sopra le colonne di marmo scuro, le statue allineate sull’architrave: sono quelle dell’iconostasi.' },
+        { key: 'v4', pin: [.70, .70], r: .1, label: 'Una donna e una bambina', t: 'Sui gradini una donna vestita di nero con una bambina: la scena di genere che dà vita al quadro e la scala dell’ambiente.' },
+        { key: 'v5', pin: [.50, .90], r: .12, label: 'Il pavimento', t: 'In basso il pavimento: lastre di marmo e disegni geometrici a tessere, con grandi dischi scuri.' }
+      ] },
+    battistero: {
+      title: 'Il battistero', sub: 'Battistero · dipinto di Stuart Smith, 1845', item: 'batt-fonte', image: 'stuartSmith', kmax: 5, plan: [52.75, 58.5], prev: 'pulpito-navarrete',
+      hot: [
+        { key: 'b1', pin: [.47, .70], r: .1, label: 'Il fonte battesimale', t: 'Al centro il fonte di Jacopo Sansovino (1545); sul coperchio la statua del Battista.' },
+        { key: 'b2', pin: [.40, .22], r: .12, label: 'La cupola degli apostoli', t: 'In alto la cupola: Cristo invia gli apostoli, e ciascuno battezza un popolo diverso.' },
+        { key: 'b3', pin: [.74, .62], r: .08, label: 'La tomba di Andrea Dandolo', t: 'A destra del fonte il sarcofago sotto un baldacchino: la tomba del doge Andrea Dandolo, che volle i mosaici del battistero.' },
+        { key: 'b4', pin: [.40, .55], r: .08, label: 'L’altare con la Crocifissione', t: 'Sul fondo l’abside dell’altare con la Crocifissione a mosaico: il battistero ha due campate, quella del fonte e quella dell’altare.' },
+        { key: 'b5', pin: [.865, .50], r: .05, label: 'La finestra gotica', t: 'A destra una finestra con trafori gotici.' }
+      ] },
+
+    /* — dettagli esterni — */
+    cavalli: {
+      title: 'I cavalli sulla loggia', sub: 'Facciata · eliotipia, 1881–93', item: 'f-cavalli', image: 'o_loggia', kmax: 5, plan: null, ext: true, next: 'angolo-tesoro',
+      hot: [
+        { key: 'k1', pin: [.37, .62], r: .1, label: 'Il cavallo di sinistra', t: 'Il cavallo con una zampa anteriore sollevata. Nel 1881–93 sulla loggia erano ancora gli originali: dal 1982 sono nel Museo di San Marco e qui stanno copie.' },
+        { key: 'k2', pin: [.64, .50], r: .1, label: 'Il secondo cavallo', t: 'Un altro cavallo della quadriga (nella tavola se ne vedono due). Vengono da Costantinopoli e arrivarono a Venezia con il bottino del 1204.' },
+        { key: 'k3', pin: [.80, .30], r: .12, label: 'La grande vetrata', t: 'Dietro i cavalli la vetrata a dischi di vetro legati a piombo: il finestrone centrale, aperto dopo l’incendio del 1419.' },
+        { key: 'k4', pin: [.08, .66], r: .07, label: 'L’iscrizione', t: 'In basso a sinistra una fascia con un’iscrizione in maiuscole, qui leggibile solo in parte: due altre tavole la mostrano da vicino.' }
+      ] },
+    'angolo-tesoro': {
+      title: 'Pilastri acritani e Tetrarchi', sub: 'Fianco sud · fotocromia, 1890–1900', item: 'pilastri', image: 'phcColonne', kmax: 5, plan: null, ext: true, prev: 'cavalli',
+      hot: [
+        { key: 'z1', pin: [.40, .55], r: .1, label: 'Il primo pilastro acritano', t: 'Pilastro quadrato scolpito a vasi, tralci e palmette. Viene dalla chiesa di San Polieucto a Costantinopoli (VI sec.); il nome «acritani» nasce da una leggenda sulla vittoria di Acri (1258).' },
+        { key: 'z2', pin: [.60, .50], r: .1, label: 'Il secondo pilastro', t: 'Il secondo pilastro, più vicino a chi guarda: sulla faccia in luce un vaso da cui escono i tralci.' },
+        { key: 'z3', pin: [.95, .72], r: .08, label: 'I Tetrarchi', t: 'In basso a destra, tagliato dal bordo, il gruppo in porfido dei Tetrarchi, murato all’angolo del Tesoro: quattro figure abbracciate a coppie, portate da Costantinopoli dopo il 1204.' }
+      ] }
   };
   for (const k in scenes) { scenes[k].id = k; }
 
   /* ——— quale scena si apre per ogni scheda ——— */
-  const itemScene = { 'atrio-genesi': 'atrio-genesi', 'navata-nord': 'navata', pentecoste: 'pentecoste', ascensione: 'ascensione', pala: 'pala', altare: 'pala' };
-  /* immagini mostrate in testa alla scheda */
+  const itemScene = {
+    'atrio-genesi': 'atrio-genesi', 'navata-nord': 'navata', pentecoste: 'pentecoste', ascensione: 'ascensione', pala: 'pala', altare: 'ciborio',
+    'sp-navata': 'navata-canaletto', 'sp-crocera': 'crociera-canaletto', 'ambone-nord': 'pulpito-navarrete', 'batt-fonte': 'battistero',
+    'f-cavalli': 'cavalli', tetrarchi: 'angolo-tesoro', pilastri: 'angolo-tesoro', 's-tetrarchi': 'angolo-tesoro', 's-pilastri': 'angolo-tesoro'
+  };
+  /* immagini mostrate nella scheda (la prima è quella grande) */
   const itemImages = {
-    'f-alipio': ['traslazione'], campanile: ['campanile1902'], pala: ['palaFoto'], pentecoste: ['pentecosteDett'], 'f-giudizio': [], 'f-cavalli': []
+    'f-alipio': ['traslazione'], 'f-giudizio': ['hallwylBasilica'], 'f-cavalli': ['o_loggia', 'o_cavallo', 'o_iscr1', 'o_iscr2', 'morettiCavallo'],
+    'f-up1': ['o_lun1'], 'f-up2': ['o_lun2'], 'f-up3': ['o_lun3'], 'f-up4': ['o_lun4'],
+    'f-cupole': ['o_cupole1', 'o_cupole2', 'o_lanterna'], 'f-edicole': ['o_edicola'], 'f-finestra': ['o_cuspide'], 'f-sanmarco': ['o_cuspide'],
+    'f-santi': ['o_rilievi'], 'f-annunc': ['o_orante', 'o_rilievi'],
+    tetrarchi: ['o_tetrarchi', 'phcColonne'], 's-tetrarchi': ['o_tetrarchi', 'phcColonne'], pilastri: ['o_pilastri1', 'o_pilastri2', 'phcColonne'], 's-pilastri': ['o_pilastri1', 'o_pilastri2', 'phcColonne'],
+    'pietra-bando': ['o_pietra'], 's-bando': ['o_pietra'], 's-carmagnola': ['o_carmagnola'], 'n-trifora': ['o_trifora'], zen: ['o_tomba1'],
+    campanile: ['campanile1902', 'hallwylPiazza', 'brutailsPiazza'],
+    'atrio-genesi': ['adamoEva'], 'atrio-noe1': ['noeVolta', 'noeArcobaleno', 'noeArca'], 'atrio-noe2': ['noeEbbrezza'], 'atrio-abramo': ['abramo'],
+    'atrio-giuseppe3': ['giuseppe'], 'atrio-mose': ['esodo'],
+    pentecoste: ['pentecosteDett'], ascensione: ['orante'], emmanuele: ['abacuc', 'osea', 'isaia', 'geremia'],
+    'arco-ovest': ['getsemani', 'lavanda', 'crocifissione'], 'arco-est': ['visitazione'],
+    'sp-navata': ['canNave', 'tupper', 'phcInterno'], 'sp-crocera': ['canCrociera', 'brass', 'guardi'],
+    iconostasi: ['brutailsIconostasi', 'navarrete', 'o_apostoli'], 'ambone-nord': ['navarrete', 'o_ambone1', 'o_ambone2'], 'ambone-sud': ['o_pulpito'],
+    altare: ['o_altare', 'o_ciborio'], pala: ['palaFoto', 'palaIncisione'], sacrestia: ['o_portasacr'],
+    'batt-fonte': ['stuartSmith', 'brandeis', 'schram', 'o_fonte', 'battista'], 'tomba-dandolo': ['ruskinDandolo'],
+    pavimento: ['sargent', 'o_pav1', 'o_pav2', 'o_pav3', 'o_pav4', 'o_pav5', 'o_pav6', 'o_pav7', 'o_pav8', 'o_pav9']
   };
 
-  window.SM_MEDIA = { images, exterior, scenes, itemScene, itemImages, home: 'e1895' };
+  /* indici inversi: da immagine a schede, scene ed epoche esterne */
+  const imageItems = {}, imageScene = {}, imageEpoch = {};
+  for (const id in itemImages) for (const k of itemImages[id]) (imageItems[k] = imageItems[k] || []).push(id);
+  for (const k in scenes) (imageScene[scenes[k].image] = imageScene[scenes[k].image] || []).push(k);
+  for (const e of exterior) if (e.image) (imageEpoch[e.image] = imageEpoch[e.image] || []).push(e.id);
+
+  /* elenco «Vedute da vicino»: le scene raggruppate (la scena di dettaglio con parent resta fuori) */
+  const sceneGroups = [
+    { n: 'Mosaici', ids: ['atrio-genesi', 'navata', 'pentecoste', 'ascensione'] },
+    { n: 'Presbiterio', ids: ['ciborio', 'pala'] },
+    { n: 'Viste storiche dell’interno', ids: ['navata-canaletto', 'navata-tupper', 'crociera-canaletto', 'galleria-fotocromia', 'pulpito-navarrete', 'battistero'] },
+    { n: 'Dettagli all’esterno', ids: ['cavalli', 'angolo-tesoro'] }
+  ];
+
+  window.SM_MEDIA = { images, themes, exterior, scenes, sceneGroups, itemScene, itemImages, imageItems, imageScene, imageEpoch, home: 'e1895' };
 })();

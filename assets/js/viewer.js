@@ -172,7 +172,14 @@
       if (g && g._h) fire(g._h); else if (cb.onBlank) cb.onBlank(e, t);
     }
     function fire(h) { if (cb.onHot) cb.onHot(h); }
-    hs.addEventListener('focusin', e => { const h = hotAt(e); if (h) { tip.textContent = h.label || ''; tip.style.opacity = 1; } });
+    hs.addEventListener('focusin', e => { // suggerimento solo per il fuoco da tastiera, vicino all'elemento (non con tocco o clic)
+      const el = e.target.closest && e.target.closest('.vw-h'), h = el && el._h; if (!h) return;
+      let kb = true; try { kb = el.matches(':focus-visible'); } catch (x) { }
+      if (!kb) return;
+      const r = frame.getBoundingClientRect(), b = el.getBoundingClientRect();
+      tip.textContent = h.label || ''; tip.style.opacity = h.label ? 1 : 0;
+      tip.style.left = clamp(b.left - r.left + b.width / 2 + 14, 6, r.width - 230) + 'px'; tip.style.top = clamp(b.top - r.top + b.height / 2 + 18, 6, r.height - 40) + 'px';
+    });
     hs.addEventListener('focusout', hideTip);
     new ResizeObserver(() => { if (host.offsetParent !== null) layout(); }).observe(frame);
 

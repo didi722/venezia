@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Basilica di San Marco · Venezia, atlante interattivo</title>
-<meta name="description" content="Esplora la Basilica di San Marco a Venezia: facciata, atrio, cupole e mosaici, con una barra del tempo dall’828 a oggi che mostra la basilica mentre cresce. Immagini di pubblico dominio.">
+<meta name="description" content="Esplora la Basilica di San Marco a Venezia: facciata, atrio, cupole e mosaici, con una barra del tempo dall’828 a oggi che mostra la basilica mentre cresce. Oltre cento immagini di pubblico dominio.">
 <meta name="theme-color" content="#090b10">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
@@ -26,6 +26,7 @@
       <ul id="qlist" role="listbox" hidden></ul>
     </div>
     <button class="btn sm" id="b-index" aria-haspopup="dialog">Indice</button>
+    <button class="btn sm" id="b-foto" aria-haspopup="dialog" aria-label="Fototeca: tutte le immagini"><span class="lg">Fototeca</span><span class="sh">Foto</span></button>
     <button class="btn sm ghost" id="b-help" aria-haspopup="dialog" aria-label="Come si usa">?</button>
   </div>
 </header>
@@ -41,6 +42,7 @@
       <label class="chk" id="w-ghost"><input type="checkbox" id="c-ghost" checked> Anticipa ciò che verrà</label>
       <label class="chk" id="w-col"><input type="checkbox" id="c-col" checked> Colora per secolo</label>
       <button class="btn sm" id="quiz">Mettiti alla prova</button>
+      <button class="btn sm primary" id="b-vedute">Vedute da vicino</button>
     </div>
     <div class="plan-fig" id="planfig"><svg id="plansvg" role="img" aria-label="Pianta della basilica"></svg><svg id="elsvg" class="el" role="img" aria-label="Prospetto" hidden></svg><div class="tip" id="tip"></div></div>
     <div class="quizbar" id="qbar"><span id="qtxt"></span><span class="grow"></span><span id="qsc"></span><button class="btn sm" id="qskip">Salta</button><button class="btn sm" id="qend">Esci</button></div>
@@ -91,6 +93,24 @@
 <div class="sheet" id="sheet-index" role="dialog" aria-modal="true" aria-label="Indice degli elementi" hidden>
   <div class="sheet-in"><button class="sheet-x" data-close aria-label="Chiudi">×</button><h2>Indice degli elementi</h2><p class="lead">Tutte le parti, per zona. Il quadratino colorato indica il secolo dell’opera oggi visibile.</p><div class="idx" id="idx"></div></div>
 </div>
+<div class="sheet" id="sheet-foto" role="dialog" aria-modal="true" aria-label="Fototeca" hidden>
+  <div class="sheet-in"><button class="sheet-x" data-close aria-label="Chiudi">×</button><h2>Fototeca</h2>
+    <p class="lead">Tutte le immagini dell’atlante: facciata, scultura, mosaici, interni e pavimento. Tocca una miniatura per ingrandirla e zoomare; da lì puoi aprire la scheda o la scena interattiva collegata.</p>
+    <div class="ft-bar">
+      <div class="ft-chips" id="ft-chips" role="group" aria-label="Tema"></div>
+      <input id="ft-q" type="search" placeholder="Filtra: cavalli, Canaletto, 1881…" autocomplete="off" aria-label="Filtra le immagini">
+      <div class="seg" id="ft-sort" role="group" aria-label="Ordine"><button data-sort="tema" aria-pressed="true">Per tema</button><button data-sort="data" aria-pressed="false">Per data</button></div>
+    </div>
+    <p class="ft-count" id="ft-count" aria-live="polite"></p>
+    <div id="ft-grid"></div>
+  </div>
+</div>
+<div class="sheet" id="sheet-scene" role="dialog" aria-modal="true" aria-label="Vedute da vicino" hidden>
+  <div class="sheet-in"><button class="sheet-x" data-close aria-label="Chiudi">×</button><h2>Vedute da vicino</h2>
+    <p class="lead">Immagini da esplorare: ingrandisci, tocca i punti numerati per leggere cosa si vede e passa alla veduta successiva.</p>
+    <div id="sc-list"></div>
+  </div>
+</div>
 <div class="sheet" id="sheet-help" role="dialog" aria-modal="true" aria-label="Fonti, crediti e limiti" hidden>
   <div class="sheet-in narrow"><button class="sheet-x" data-close aria-label="Chiudi">×</button>
     <div class="tabs" role="tablist"><button role="tab" data-tab="howto" aria-selected="true">Come si usa</button><button role="tab" data-tab="fonti" aria-selected="false">Fonti e limiti</button><button role="tab" data-tab="crediti" aria-selected="false">Crediti immagini</button><button role="tab" data-tab="cron" aria-selected="false">Cronologia</button></div>
@@ -105,6 +125,7 @@
 <script src="../assets/js/elevation.js"></script>
 <script src="../assets/js/viewer.js"></script>
 <script src="../assets/js/ui.js"></script>
+<script src="../assets/js/gallery.js"></script>
 <script src="../assets/js/atlas.js"></script>
 </body>
 </html>

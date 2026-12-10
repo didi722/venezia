@@ -18,8 +18,9 @@
   V.cardIntro = function () {
     const D = V.data;
     return `<p class="kicker">Come si usa</p><h2>Leggere San Marco dall’esterno, dall’interno e nel tempo</h2>
-<ol class="how"><li><b>Esterno</b>: la facciata ovest com’è oggi. Tocca una parte per la scheda; premi <em>Entra</em> sul portale maggiore per attraversare l’atrio.</li>
-<li><b>Interno</b>: scegli un luogo sulla pianta o sulla fotografia; «Guarda in alto» porta dentro la cupola o il mosaico, da esplorare con zoom.</li>
+<ol class="how"><li><b>Esterno</b>: la facciata ovest in immagini d’epoca, dal 1496 alle fotografie dell’Ottocento. Tocca una parte per la scheda; premi <em>Entra</em> sul portale maggiore per attraversare l’atrio.</li>
+<li><b>Interno</b>: tocca una cupola con la fotocamera, oppure apri <em>Vedute da vicino</em>: ogni scena si esplora con zoom e punti numerati.</li>
+<li><b>Fototeca</b>: tutte le immagini per tema o per data; toccane una per ingrandirla e passare alla scheda o alla scena collegata.</li>
 <li><b>Barra del tempo</b>: dall’828 a oggi. Premi <em>Riproduci</em> e guarda crescere la basilica: muri, cupole, mosaici e cappelle compaiono e cambiano colore insieme all’anno.</li>
 <li><b>Pianta</b>: la vista di studio, con mosaici colorati per secolo, pianta a terra, esterno in pianta e prospetti. Lì c’è anche il quiz.</li></ol>
 <div class="facts"><div><b>76,5 × 62,6 m</b>lunghezza e larghezza</div><div><b>43 / 28 m</b>cupola centrale fuori e dentro</div><div><b>oltre 8.000 m²</b>di superficie a mosaico</div><div><b>circa 1/3</b>dei mosaici è originale</div></div>
@@ -34,7 +35,7 @@
     if (it.c && it.c.includes('d')) flags.push('datazione discussa');
     let h = '';
     const pics = media && media.itemImages ? media.itemImages(id) : [];
-    for (const p of pics) h += `<figure class="cfig"><img src="${esc(p.src)}" alt="${esc(p.alt || it.n)}" loading="lazy"><figcaption>${esc(p.caption || '')} <a href="#" data-credit="${esc(p.id)}">crediti</a></figcaption></figure>`;
+    if (pics.length && V.galleryHTML) h += V.galleryHTML(it, pics.map(p => p.id));
     h += `<p class="kicker">${esc(it.k)}${flags.length ? ' · <span class="flag">' + flags.join(' · ') + '</span>' : ''}</p><h2>${esc(it.n)}</h2><dl>${it.w ? `<dt>Dove</dt><dd>${esc(it.w)}</dd>` : ''}${it.d ? `<dt>Data</dt><dd>${esc(it.d)}</dd>` : ''}${V.numbers[it.id] && (it.g.t && it.g.t.m || it.g.x && it.g.x.m) ? `<dt>N. in pianta</dt><dd>${V.numbers[it.id]}</dd>` : ''}</dl>`;
     if (it.ph && it.ph.length > 1) h += `<div class="ph">${it.ph.map(p => `<span><i style="background:${D.per[p[1]].c}"></i>${p[0]}${p[2] ? ' · ' + esc(p[2]) : ''}</span>`).join('<span class="arr">→</span>')}</div>`;
     for (const [k, v] of Object.entries(it.t || {})) h += `<h3>${esc(k)}</h3><p>${esc(v)}</p>`;

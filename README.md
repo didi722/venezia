@@ -13,11 +13,20 @@ python3 -m http.server 8000
 
 ## Cosa c'è in San Marco
 
-- **Esterno**: la facciata come immagini d'epoca di pubblico dominio (Bellini 1496, Canaletto 1723, fotocromia 1895) con aree cliccabili. Prima del 1496 resta uno schema ricostruttivo. Dal portale si **entra** con un'animazione.
-- **Interno**: atrio e cupole come immagini esplorabili (zoom, pan, punti numerati). La pianta mostra una fotocamera sulle cupole che hanno un'immagine.
+- **Esterno**: la facciata come immagini d'epoca di pubblico dominio con aree cliccabili: Bellini 1496, Canaletto 1723, fotografia Hallwyl 1880–81 (con 37 aree: lunette, cavalli, edicole, statue, pili…), fotocromia 1895. Prima del 1496 resta uno schema ricostruttivo. Dal portale si **entra** con un'animazione.
+- **Interno**: 13 scene esplorabili (zoom, pan, punti numerati che spiegano cosa si vede): le cupole dell'atrio, della navata e della crociera, l'altare con il ciborio, la Pala d'Oro e sei viste storiche dell'interno (Canaletto, Tupper, fotocromia, Navarrete, il battistero di Stuart Smith). Si arriva dalla pianta (fotocamera sulle cupole, pulsante **Vedute da vicino**), dal portale, dalle schede e dalla ricerca.
+- **Dettagli all'esterno**: i cavalli sulla loggia, i pilastri acritani e i Tetrarchi come scene a parte.
+- **Fototeca**: tutte le **105 immagini**, per tema o per data, con filtro testuale. Ogni immagine si apre in un lightbox con zoom, scorrimento (frecce, trascinamento, swipe) e collegamenti alla scheda, alla scena o all'epoca della facciata in cui compare.
+- **Schede** con fonti e galleria di miniature (45 elementi hanno immagini), ricerca, indice, crediti per ogni immagine.
 - **Pianta**: la pianta di studio completa (volte, pianta a terra, esterno, tre prospetti), con quiz.
 - **Barra del tempo** continua dall'828 a oggi: pianta, facciata e mosaici cambiano in tempo reale; i muri si disegnano progressivamente. `Spazio` riproduce, `[` e `]` saltano tra gli eventi, `Esc` esce.
-- Schede con fonti, ricerca, indice, crediti immagini.
+
+## Da dove vengono le immagini
+
+Tutte di pubblico dominio (o CC0), con autore, data, licenza e link alla pagina d'origine in [`CREDITS.md`](CREDITS.md) e nel pannello «Crediti» del sito.
+
+- **Wikimedia Commons** (54): dipinti (Bellini, Canaletto, Guardi, Navarrete, Stuart Smith…), fotografie d'epoca (Hallwyl, Tupper, fotocromie della Library of Congress, Brass), disegni di Ruskin, mosaici da Web Gallery of Art e Commons.
+- **Internet Archive** (51): le eliotipie di C. Jacobi (1881–93) e le cromolitografie del pavimento da Ferdinando Ongania (a cura di), *La Basilica di San Marco in Venezia* (copia della Brigham Young University). Le tavole **non hanno didascalia**: il soggetto di ciascuna è identificato da noi e la nota dell'immagine lo dice.
 
 ## Struttura
 
@@ -30,28 +39,33 @@ assets/js/plan.js           pianta SVG animata dall'anno
 assets/js/elevation.js      prospetti schematici
 assets/js/viewer.js         viewer con camera, aree e puntatori (riusabile)
 assets/js/ui.js             schede, indice, ricerca, fonti
+assets/js/gallery.js        galleria nelle schede, lightbox con zoom, Fototeca
 assets/js/atlas.js          regia: modi, transizioni, barra del tempo
 data/san-marco/data.js      contenuti (elementi, eventi, fonti, geometrie)
 data/san-marco/media.js     immagini, epoche della facciata, scene interne, aree cliccabili
-assets/img/san-marco/       immagini di pubblico dominio
-tools/                      fetch-fonts.sh, make-credits.js
+assets/img/san-marco/       immagini di pubblico dominio (t/ = miniature)
+CREDITS.md                  crediti di ogni immagine (generato)
+tools/                      fetch-fonts.sh, make-credits.js, optimize-image.py
 ```
 
-Gli script sono classici (niente moduli ES) e condividono `window.Venezia`.
+Gli script sono classici (niente moduli ES) e condividono `window.Venezia`. `gallery.js` non conosce l'atlante: gli spostamenti (scheda, scena, facciata, crediti) arrivano dai callback passati a `V.Gallery.init()`.
 
 ## Aggiungere un'immagine o una scena
 
-1. Metti il file in `assets/img/<luogo>/` e descrivilo in `images` di `data/<luogo>/media.js` (autore, data, licenza, link a Commons).
-2. Per una scena interna aggiungi una voce in `scenes` con i punti `hot` (coordinate 0–1 sull'immagine; `px()`, `rect()`, `arch()` convertono da pixel) e collega l'elemento in `itemScene`.
-3. Per una nuova epoca della facciata aggiungi una voce in `exterior` con `from`/`to` (anni) e le aree.
-4. `node tools/make-credits.js` rigenera `CREDITS.md`.
+1. Prepara il file e la miniatura: `python3 tools/optimize-image.py originale.jpg assets/img/san-marco/nome.jpg [--crop x0,y0,x1,y1]` (serve Pillow). Stampa `w` e `h`.
+2. Descrivila in `images` di `data/<luogo>/media.js` (autore, data, licenza, link alla pagina d'origine; `theme` per la Fototeca). Per collegarla a una scheda aggiungi la chiave in `itemImages`.
+3. Per una scena aggiungi una voce in `scenes` con i punti `hot` (coordinate 0–1 sull'immagine; `px()`, `rect()`, `arch()` convertono da pixel; `to:` porta a un'altra scena), collega l'elemento in `itemScene` e inserisci la scena in `sceneGroups` (elenco «Vedute da vicino»). Le scene con `ext: true` sono dettagli esterni, senza pianta.
+4. Per una nuova epoca della facciata aggiungi una voce in `exterior` con `from`/`to` (anni contigui) e le aree.
+5. `node tools/make-credits.js` rigenera `CREDITS.md`.
 
 ## Nuovo luogo
 
-Copia `san-marco/` e `data/san-marco/`, sostituisci i dati. `viewer.js` e `core.js` non cambiano; `plan.js` e `elevation.js` sono specifici dell'edificio.
+Copia `san-marco/` e `data/san-marco/`, sostituisci i dati. `viewer.js`, `gallery.js` e `core.js` non cambiano; `plan.js` e `elevation.js` sono specifici dell'edificio.
 
 ## Limiti da sapere
 
-- Pianta e prospetti sono **schemi ricostruttivi**, non rilievi. Le aree sulle immagini sono posizionate a mano e approssimate.
-- Solo immagini di pubblico dominio: non c'è una fotografia moderna della facciata (quelle su Commons sono CC BY-SA). Mancano immagini per molte cupole e volte: hanno solo la scheda.
+- Pianta e prospetti sono **schemi ricostruttivi**, non rilievi. Le aree e i punti sulle immagini sono posizionati a mano e approssimati.
+- Solo immagini di pubblico dominio: non c'è una fotografia moderna della facciata (le più recenti libere sono la fotografia Hallwyl del 1880–81 e la fotocromia del 1890–1900; quelle su Commons sono CC BY-SA). Molte cupole e volte hanno solo la scheda.
+- Le date di alcuni dipinti e mosaici sono quelle della scheda d'origine, a volte approssimate al secolo. Per tre immagini la licenza è «secondo Wikimedia Commons»: controlla la pagina d'origine prima di un uso editoriale.
+- 18 immagini (disegni di Ruskin e dettagli scultorei dell'Ongania) non sono collegate a una scheda o a una scena: si trovano solo nella Fototeca.
 - I contenuti testuali vengono dal prototipo iniziale (`data.js`) e vanno verificati sulle fonti citate prima di una pubblicazione.
