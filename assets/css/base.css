@@ -1,0 +1,49 @@
+/* Venezia · base: variabili, tipografia, componenti comuni */
+:root {
+  color-scheme: dark;
+  --bg: #090b10;
+  --bg2: #0e1117;
+  --panel: #12151c;
+  --panel2: #181c25;
+  --ink: #efe8d8;
+  --ink2: #cfc8b8;
+  --mute: #9a9486;
+  --line: #262b36;
+  --line2: #343a47;
+  --gold: #d9b25a;
+  --gold2: #f1d78e;
+  --lapis: #86a6ee;
+  --porf: #d0566a;
+  --ok: #4fb37a;
+  --paper: #f4ecd9;
+  --ctx: #151922;
+  --floor: #1b212c;
+  --wall: #d8d1c1;
+  --marble: #2b303a;
+  --serif: "Cormorant Garamond", "Cardo", Georgia, "Times New Roman", serif;
+  --sans: "Alegreya Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 14px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, .5);
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; margin: 0; letter-spacing: .005em; text-wrap: balance; }
+a { color: var(--gold2); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+button, [role=button] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; border-radius: 4px; }
+::selection { background: color-mix(in srgb, var(--gold) 45%, transparent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); background: var(--panel2); color: var(--ink); border-radius: 999px; padding: 8px 16px; min-height: 40px; transition: background .15s, border-color .15s, color .15s; }
+.btn:hover { border-color: var(--gold); color: var(--gold2); }
+.btn.primary { background: var(--gold); color: #1b1407; border-color: var(--gold); font-weight: 700; }
+.btn.primary:hover { background: var(--gold2); color: #1b1407; }
+.btn.ghost { background: transparent; }
+.btn.sm { min-height: 34px; padding: 5px 12px; font-size: 15px; }
+.btn[aria-pressed=true] { background: color-mix(in srgb, var(--gold) 22%, var(--panel2)); border-color: var(--gold); color: var(--gold2); }
+
+.kicker { font: 600 12.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; scroll-behavior: auto !important; } }
