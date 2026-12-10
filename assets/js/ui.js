@@ -16,16 +16,11 @@
   V.ROUTE = ROUTE;
 
   V.cardIntro = function () {
-    const D = V.data;
-    return `<p class="kicker">Come si usa</p><h2>Leggere San Marco dall’esterno, dall’interno e nel tempo</h2>
-<ol class="how"><li><b>Esterno</b>: la facciata ovest in immagini d’epoca, dal 1496 alle fotografie dell’Ottocento. Tocca una parte per la scheda; premi <em>Entra</em> sul portale maggiore per attraversare l’atrio.</li>
-<li><b>Interno</b>: tocca una cupola con la fotocamera, oppure apri <em>Vedute da vicino</em>: ogni scena si esplora con zoom e punti numerati.</li>
-<li><b>Fototeca</b>: tutte le immagini per tema o per data; toccane una per ingrandirla e passare alla scheda o alla scena collegata.</li>
-<li><b>Barra del tempo</b>: dall’828 a oggi. Premi <em>Riproduci</em> e guarda crescere la basilica: muri, cupole, mosaici e cappelle compaiono e cambiano colore insieme all’anno.</li>
-<li><b>Pianta</b>: la vista di studio, con mosaici colorati per secolo, pianta a terra, esterno in pianta e prospetti. Lì c’è anche il quiz.</li></ol>
+    return `<p class="kicker">Basilica di San Marco</p><h2>Dall’828 a oggi, dentro e fuori</h2>
+<p>Nata nell’828 come cappella del palazzo ducale per custodire il corpo di san Marco, la basilica ha raggiunto la forma attuale attraverso incendi, ricostruzioni e secoli di mosaici. Questo atlante la segue per fasi: la facciata sulla piazza, l’atrio, le cupole e i mosaici dell’interno, la pianta.</p>
 <div class="facts"><div><b>76,5 × 62,6 m</b>lunghezza e larghezza</div><div><b>43 / 28 m</b>cupola centrale fuori e dentro</div><div><b>oltre 8.000 m²</b>di superficie a mosaico</div><div><b>circa 1/3</b>dei mosaici è originale</div></div>
-<h3>Un ordine di lettura</h3><ol class="route">${ROUTE.map(([id, t]) => `<li><button class="lk" data-sel="${id}">${esc(V.byId[id].n)}</button> ${esc(t)}</li>`).join('')}</ol>
-<p class="fine">Pianta e prospetti sono schemi ricostruttivi, non rilievi. Vedi «Fonti e limiti» nel menu.</p>`;
+<h3>Un itinerario</h3><ol class="route">${ROUTE.map(([id, t]) => `<li><button class="lk" data-sel="${id}">${esc(V.byId[id].n)}</button> ${esc(t)}</li>`).join('')}</ol>
+<p class="fine">Pianta e prospetti sono schemi ricostruttivi, non rilievi (vedi «Fonti e limiti»).</p>`;
   };
 
   V.cardItem = function (id, media) {
@@ -74,9 +69,9 @@
   V.buildSources = function (host, creditsHtml) {
     const D = V.data;
     host.innerHTML = `<h2>Fonti e limiti</h2>
-<p class="warn">La pianta e i prospetti sono <b>schemi ricostruttivi</b> disegnati sulle proporzioni reali (76,5 × 62,6 m), non rilievi misurati: le posizioni relative sono verificate sulle fonti, gli ingombri sono indicativi. Gli elementi con la dicitura «posizione schematica» o «datazione discussa» vanno controllati sui testi di riferimento prima di una visita guidata. Le aree cliccabili sulle fotografie sono tracciate a mano e approssimative.</p>
+<p class="warn">La pianta e i prospetti sono <b>schemi ricostruttivi</b> disegnati sulle proporzioni reali (76,5 × 62,6 m), non rilievi misurati: le posizioni relative sono verificate sulle fonti, gli ingombri sono indicativi. Gli elementi con la dicitura «posizione schematica» o «datazione discussa» vanno controllati sui testi di riferimento. Le aree cliccabili sulle fotografie sono tracciate a mano e approssimative.</p>
 <h3>Fonti dei testi</h3><ul>${Object.values(D.src).map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
-<p>Da tenere sul tavolo: O. Demus, <i>The Mosaics of San Marco in Venice</i> (1984); E. Vio (a cura di), <i>San Marco. La basilica di Venezia</i> (Marsilio 2019); M. Andaloro et al., <i>San Marco. Basilica patriarcale in Venezia: i mosaici, le iscrizioni, la Pala d’Oro</i> (1991); F. Ongania, <i>La basilica di San Marco in Venezia</i> (1881–93).</p>
+<p>Testi di riferimento: O. Demus, <i>The Mosaics of San Marco in Venice</i> (1984); E. Vio (a cura di), <i>San Marco. La basilica di Venezia</i> (Marsilio 2019); M. Andaloro et al., <i>San Marco. Basilica patriarcale in Venezia: i mosaici, le iscrizioni, la Pala d’Oro</i> (1991); F. Ongania, <i>La basilica di San Marco in Venezia</i> (1881–93).</p>
 ${creditsHtml || ''}`;
   };
 

@@ -69,7 +69,11 @@
       holder: 'da «Pianta, prospetti… di Piazza San Marco» (Quadri–Moretti)', source: COMMONS('Quadri-Moretti, Piazza San Marco (1831), 15.jpg') },
     palaFoto: { file: 'pala-d-oro.jpg', w: 1920, h: 1633, year: 1343, kind: 'Fotografia', theme: 'int',
       title: 'Pala d’Oro (particolare)', author: 'Autore ignoto', date: 'n. d.', license: 'Pubblico dominio (secondo Wikimedia Commons)',
-      holder: '—', source: COMMONS('Pala d\'oro, GD018329.jpg') },
+      holder: '—', source: COMMONS('Pala d\'oro, GD018329.jpg'), note: 'Diapositiva in bianco e nero.' },
+    palaColore: { file: 'pala-d-oro-colore.jpg', w: 2000, h: 1500, year: 2005, kind: 'Fotografia a colori', theme: 'int',
+      title: 'La Pala d’Oro (parte centrale)', author: 'Ptyx', date: '2005', license: 'Pubblico dominio',
+      holder: '—', source: COMMONS('Pala D\'OroII.jpg'),
+      note: 'Veduta obliqua: non mostra tutta la pala. Il riquadro chiaro a reticolo è il riflesso di una finestra sul metallo lucido.' },
     navata: { file: 'navata-stereoscopia-1900.jpg', w: 723, h: 742, year: 1900, kind: 'Stereoscopia colorata', theme: 'int',
       title: 'Interno di San Marco, navata, lato sinistro', author: 'Editore ignoto', date: 'ca. 1900–1940', license: 'CC0',
       holder: 'Rijksmuseum (RP-F-F07332)', source: COMMONS('Interieur van de Basiliek van San Marco te Venetië Interior of St. Marco, Nave, left hand, Venice (titel op object), RP-F-F07332.jpg'),
@@ -281,17 +285,17 @@
     { key: 'b-annunc', item: 'f-annunc', label: 'Rilievi: la Vergine e l’arcangelo Gabriele', poly: rect(B, 450, 560, 492, 625) },
     { key: 'b-annunc2', item: 'f-annunc', label: 'Rilievi: la Vergine e l’arcangelo Gabriele', poly: rect(B, 1416, 560, 1458, 622) },
     { key: 'b-santi', item: 'f-santi', label: 'Rilievi: san Demetrio e san Giorgio', poly: rect(B, 716, 575, 760, 630) },
-    { key: 'b-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'atrio-genesi', poly: arch(B, 862, 1070, 935, 790) }
+    { key: 'b-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'ingresso', poly: arch(B, 862, 1070, 935, 790) }
   ];
 
   /* ——— piazza nel 1723 (Canaletto) e nel 1895 (fotocromia) ——— */
   const C = images.piazza1723, P = images.piazza1895;
   const canaletto = [
-    { key: 'c-bas', label: 'Basilica di San Marco · entra', enter: 'atrio-genesi', poly: px(C, [[628, 1105], [740, 800], [960, 790], [980, 770], [1100, 790], [1260, 800], [1345, 1090], [1330, 1260], [660, 1260]]) },
+    { key: 'c-bas', label: 'Basilica di San Marco · entra', enter: 'ingresso', poly: px(C, [[628, 1105], [740, 800], [960, 790], [980, 770], [1100, 790], [1260, 800], [1345, 1090], [1330, 1260], [660, 1260]]) },
     { key: 'c-camp', item: 'campanile', label: 'Il campanile', poly: px(C, [[1330, 700], [1370, 280], [1400, 25], [1415, 25], [1470, 620], [1490, 1010], [1500, 1280], [1300, 1280]]) }
   ];
   const photochrom = [
-    { key: 'p-bas', label: 'Basilica di San Marco · entra', enter: 'atrio-genesi', poly: px(P, [[560, 1250], [700, 1090], [820, 1070], [1000, 1070], [1100, 1180], [1185, 1300], [1185, 1560], [565, 1560]]) },
+    { key: 'p-bas', label: 'Basilica di San Marco · entra', enter: 'ingresso', poly: px(P, [[560, 1250], [700, 1090], [820, 1070], [1000, 1070], [1100, 1180], [1185, 1300], [1185, 1560], [565, 1560]]) },
     { key: 'p-camp', item: 'campanile', label: 'Il campanile (crollato nel 1902)', poly: px(P, [[1160, 1600], [1200, 560], [1270, 520], [1330, 40], [1360, 40], [1390, 520], [1420, 560], [1440, 1600]]) }
   ];
 
@@ -334,7 +338,7 @@
     { key: 'h-pili1', item: 'pili', label: 'Pili portastendardo', poly: rect(H, 425, 1090, 480, 1170) },
     { key: 'h-pili2', item: 'pili', label: 'Pili portastendardo', poly: rect(H, 962, 1040, 1004, 1172) },
     { key: 'h-pili3', item: 'pili', label: 'Pili portastendardo', poly: rect(H, 1440, 1085, 1500, 1165) },
-    { key: 'h-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'atrio-genesi', poly: arch(H, 866, 960, 1162, 990) }
+    { key: 'h-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'ingresso', poly: arch(H, 866, 960, 1162, 990) }
   ];
 
   /* ——— facciata oggi (foto dell'autore, 29 agosto 2026) ——— */
@@ -366,7 +370,7 @@
     { key: 't-pili1', item: 'pili', label: 'Pili portastendardo', poly: rect(T, 398, 1090, 440, 1190) },
     { key: 't-pili2', item: 'pili', label: 'Pili portastendardo', poly: rect(T, 858, 1090, 895, 1195) },
     { key: 't-pili3', item: 'pili', label: 'Pili portastendardo', poly: rect(T, 1316, 1095, 1356, 1198) },
-    { key: 't-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'atrio-genesi', poly: arch(T, 985, 1095, 1190, 1045) }
+    { key: 't-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'ingresso', poly: arch(T, 985, 1095, 1190, 1045) }
   ];
 
   /* ——— scene esterne in ordine di epoca: la prima valida per l'anno vince ——— */
@@ -376,7 +380,7 @@
     { id: 'e1723', from: 1723, to: 1835, kind: 'img', image: 'piazza1723', hot: canaletto, caption: 'Canaletto, ca. 1723: la basilica vista dalla piazza, con il campanile e le Procuratie.' },
     { id: 'e1836', from: 1836, to: 1894, kind: 'img', image: 'hallwylBasilica', hot: hallwyl, caption: 'Fotografia, 1880–81: la facciata con la lunetta centrale rifatta nel 1836. È la più antica immagine fotografica d’insieme raccolta qui.' },
     { id: 'e1895', from: 1895, to: 1981, kind: 'img', image: 'piazza1895', hot: photochrom, view: [.5, .56, 2.1], caption: 'Fotocromia, 1890–1900: la piazza prima del crollo del campanile (1902), che qui è ancora quello antico.' },
-    { id: 'e1982', from: 1982, to: 2026, kind: 'img', image: 'facciata2026', hot: oggi, caption: 'Fotografia di Davide Tomio, 29 agosto 2026: la facciata oggi. I cavalli sulla loggia sono le copie del 1982.' }
+    { id: 'e1982', from: 1982, to: 2026, kind: 'img', image: 'facciata2026', hot: oggi, caption: 'La facciata oggi. I cavalli sulla loggia sono le copie del 1982.' }
   ];
 
   /* ——— scene fotografiche ———
@@ -385,7 +389,8 @@
   const A = images.ascensione, G = images.genesi, PE = images.pentecoste, PI = images.palaIncisione;
   const scenes = {
     'atrio-genesi': {
-      title: 'Cupola della Creazione', sub: 'Atrio · ca. 1220–1230', item: 'atrio-genesi', image: 'genesi', kmax: 7, plan: [44.5, 70.25], next: 'navata',
+      title: 'Cupola della Creazione', sub: 'Atrio · ca. 1220–1230', item: 'atrio-genesi', image: 'genesi', kmax: 7, plan: [44.5, 70.25],
+      nav: [{ dir: 'left', to: 'atrio-noe1', label: 'Volta del Diluvio' }, { dir: 'fwd', to: 'ingresso', label: 'Entra in basilica' }],
       hot: [
         { key: 'g1', pin: [.50, .50], r: .08, label: 'Il disco centrale', t: 'Al centro un grande disco d’oro: da qui le tre fasce concentriche si leggono verso l’esterno.' },
         { key: 'g2', pin: [.27, .54], r: .1, label: 'Lo Spirito sulle acque', t: 'Sulla sinistra, sopra le acque, una colomba: l’inizio del racconto della creazione.' },
@@ -394,14 +399,31 @@
         { key: 'g5', pin: [.56, .86], r: .1, label: 'Il Creatore con gli angeli', t: 'Il Creatore ha il volto di Cristo giovane, il Logos. Il gruppo di angeli ricorda la rara benedizione del settimo giorno: sei angeli, uno per ogni giorno della creazione.' },
         { key: 'g6', pin: [.93, .88], r: .08, label: 'Adamo ed Eva', t: 'In basso a destra le ultime scene, fino alla cacciata dal Paradiso.' }
       ] },
+    'atrio-noe1': {
+      title: 'Volta del Diluvio', sub: 'Atrio · mosaico, XIII sec.', item: 'atrio-noe1', image: 'noeVolta', kmax: 6, plan: [39.8, 70.25],
+      nav: [{ dir: 'right', to: 'atrio-genesi', label: 'Cupola della Creazione' }, { dir: 'left', to: 'atrio-noe2', label: 'Noè e la Torre di Babele' }, { dir: 'fwd', to: 'ingresso', label: 'Entra in basilica' }], hot: [] },
+    'atrio-noe2': {
+      title: 'Volta di Noè II e Torre di Babele', sub: 'Atrio · l’ebbrezza di Noè, XIII sec.', item: 'atrio-noe2', image: 'noeEbbrezza', kmax: 6, plan: [28.25, 70.25],
+      nav: [{ dir: 'right', to: 'atrio-noe1', label: 'Volta del Diluvio' }, { dir: 'left', to: 'atrio-abramo', label: 'Cupola di Abramo' }, { dir: 'fwd', to: 'ingresso', label: 'Entra in basilica' }], hot: [] },
+    'atrio-abramo': {
+      title: 'Cupola di Abramo', sub: 'Atrio · Abramo incontra Melchisedek, XIII sec.', item: 'atrio-abramo', image: 'abramo', kmax: 6, plan: [23.5, 70.3],
+      nav: [{ dir: 'right', to: 'atrio-noe2', label: 'Noè e la Torre di Babele' }, { dir: 'left', to: 'atrio-giuseppe3', label: 'Cupolini di Giuseppe' }, { dir: 'fwd', to: 'ingresso', label: 'Entra in basilica' }], hot: [] },
+    'atrio-giuseppe3': {
+      title: 'Cupolini di Giuseppe', sub: 'Atrio · Giuseppe raccoglie il grano, XIII sec.', item: 'atrio-giuseppe3', image: 'giuseppe', kmax: 6, plan: [15.3, 59],
+      nav: [{ dir: 'right', to: 'atrio-abramo', label: 'Cupola di Abramo' }, { dir: 'left', to: 'atrio-mose', label: 'Cupolino di Mosè' }], hot: [] },
+    'atrio-mose': {
+      title: 'Cupolino di Mosè', sub: 'Atrio · un miracolo durante l’Esodo, XIII sec.', item: 'atrio-mose', image: 'esodo', kmax: 6, plan: [15.3, 53.7],
+      nav: [{ dir: 'back', to: 'atrio-giuseppe3', label: 'Cupolini di Giuseppe' }], hot: [] },
     navata: {
-      title: 'La navata sinistra', sub: 'Interno · stereoscopia di inizio Novecento', item: 'navata-nord', image: 'navata', kmax: 5, plan: [24.25, 57.5], prev: 'atrio-genesi', next: 'pentecoste',
+      title: 'La navata sinistra', sub: 'Interno · stereoscopia di inizio Novecento', item: 'navata-nord', image: 'navata', kmax: 5, plan: [24.25, 57.5],
+      nav: [{ dir: 'right', to: 'ingresso', label: 'Verso la navata centrale' }, { dir: 'fwd', to: 'pentecoste', label: 'Cupola della Pentecoste' }, { dir: 'back', to: 'atrio-genesi', label: 'Atrio' }],
       hot: [
         { key: 'n1', pin: [.50, .40], r: .1, label: 'Le arcate', t: 'Archi a tutto sesto su colonne di marmo: la navata è scandita da grandi pilastri e da colonne di spoglio.' },
         { key: 'n2', pin: [.74, .30], r: .1, label: 'Le gallerie', t: 'In alto si intravede la balaustra del matroneo, che gira attorno alle navate.' }
       ] },
     pentecoste: {
-      title: 'Cupola della Pentecoste', sub: 'Navata · prima metà del XII sec.', item: 'pentecoste', image: 'pentecoste', kmax: 6, plan: [34, 56], prev: 'navata', next: 'ascensione',
+      title: 'Cupola della Pentecoste', sub: 'Navata · prima metà del XII sec.', item: 'pentecoste', image: 'pentecoste', kmax: 6, plan: [34, 56],
+      nav: [{ dir: 'fwd', to: 'ascensione', label: 'Cupola dell’Ascensione' }, { dir: 'back', to: 'ingresso', label: 'La basilica dall’ingresso' }, { dir: 'left', to: 'navata', label: 'Navata sinistra' }],
       hot: [
         { key: 'p1', pin: [.40, .53], r: .07, label: 'L’etimasia e la colomba', t: 'Al centro il trono preparato con la colomba dello Spirito Santo: da qui scendono dodici raggi.' },
         { key: 'p2', pin: [.63, .42], r: .09, label: 'Gli apostoli', t: 'Dodici apostoli seduti in trono, ognuno sotto un raggio, con le lingue di fuoco sul capo.' },
@@ -417,7 +439,8 @@
         { key: 'd3', pin: [.16, .93], r: .05, label: 'Iscrizione', t: 'In basso, a sinistra, parte dell’iscrizione dei popoli della terra («…MIA»).' }
       ] },
     ascensione: {
-      title: 'Cupola dell’Ascensione', sub: 'Crociera · seconda metà del XII sec.', item: 'ascensione', image: 'ascensione', kmax: 6, plan: [34, 36.5], prev: 'pentecoste', next: 'ciborio',
+      title: 'Cupola dell’Ascensione', sub: 'Crociera · seconda metà del XII sec.', item: 'ascensione', image: 'ascensione', kmax: 6, plan: [34, 36.5],
+      nav: [{ dir: 'fwd', to: 'ciborio', label: 'Altare maggiore' }, { dir: 'back', to: 'pentecoste', label: 'Cupola della Pentecoste' }, { dir: 'left', to: 'pulpito-navarrete', label: 'Ambone nord' }],
       hot: [
         { key: 'a1', pin: [.50, .50], r: .08, label: 'Cristo sull’arcobaleno', t: 'Al vertice Cristo seduto sull’arcobaleno, in un cerchio di stelle sorretto da quattro angeli.' },
         { key: 'a2', pin: [.235, .50], r: .06, label: 'La Vergine', t: 'La Vergine, tra due angeli, in veste blu.' },
@@ -429,7 +452,8 @@
         { key: 'a8', pin: [.86, .88], r: .07, label: 'Un evangelista', t: 'Nei pennacchi i quattro evangelisti che scrivono, seduti sopra le personificazioni dei quattro fiumi del Paradiso.' }
       ] },
     ciborio: {
-      title: 'L’altare maggiore e il ciborio', sub: 'Presbiterio · eliotipia, 1881–93', item: 'altare', image: 'o_altare', kmax: 5, plan: [34, 14.6], prev: 'ascensione', next: 'pala',
+      title: 'L’altare maggiore e il ciborio', sub: 'Presbiterio · eliotipia, 1881–93', item: 'altare', image: 'o_altare', kmax: 5, plan: [34, 14.6],
+      nav: [{ dir: 'fwd', to: 'pala', label: 'Pala d’Oro' }, { dir: 'back', to: 'ascensione', label: 'La crociera' }],
       hot: [
         { key: 'o1', pin: [.74, .70], r: .1, label: 'Una colonna del ciborio', t: 'Le colonne d’alabastro sono scolpite a fasce sovrapposte con piccole storie di Cristo e della Vergine. Sono tra i problemi più discussi: paleocristiane o veneziane del Duecento.' },
         { key: 'o2', pin: [.16, .68], r: .1, label: 'La colonna di sinistra', t: 'La colonna a sinistra, con gli stessi riquadri scolpiti. I fusti sono quattro: due si vedono qui, due restano dietro l’altare.' },
@@ -438,7 +462,19 @@
         { key: 'o5', pin: [.45, .26], r: .12, label: 'L’arco del ciborio', t: 'In alto l’arco con la cornice scolpita a girali; più su, nella penombra, i mosaici a fondo oro.' }
       ] },
     pala: {
-      title: 'La Pala d’Oro', sub: 'Altare maggiore · incisione del 1831', item: 'pala', image: 'palaIncisione', kmax: 7, plan: [34, 12.3], prev: 'ciborio',
+      title: 'La Pala d’Oro', sub: 'Altare maggiore · fotografia, 2005', item: 'pala', image: 'palaColore', kmax: 6, plan: [34, 12.3],
+      nav: [{ dir: 'back', to: 'ciborio', label: 'L’altare maggiore' }, { dir: 'right', to: 'pala-incisione', label: 'La pala intera, in un’incisione' }],
+      hot: [
+        { key: 'l1', pin: [.455, .52], r: .12, label: 'Cristo in trono', t: 'Al centro Cristo benedicente, seduto in trono dentro una mandorla fatta di gemme, perle e smalti.' },
+        { key: 'l2', pin: [.325, .63], r: .06, label: 'Un evangelista nel tondo', t: 'Ai quattro angoli della mandorla c’è un evangelista in un tondo: qui, in basso a sinistra, uno dei quattro.' },
+        { key: 'l3', pin: [.485, .135], r: .06, label: 'Il ciclo delle feste', t: 'In alto, in una fascia di piccole placche di smalto, le feste di Cristo: al centro la Crocifissione.' },
+        { key: 'l4', pin: [.47, .255], r: .06, label: 'Il registro sopra la mandorla', t: 'Sopra la mandorla un secondo registro con tondi e riquadri: figure di angeli e di apostoli in smalto.' },
+        { key: 'l5', pin: [.79, .56], r: .1, label: 'Santi sotto archi gotici', t: 'Figure di santi in nicchie sormontate da archi gotici: la cornice gotica è del 1343–45.' },
+        { key: 'l6', pin: [.28, .8], r: .07, label: 'Una targa con iscrizione', t: 'In basso una targa con un’iscrizione in maiuscole; un’altra, quasi uguale, sta a destra del centro.' },
+        { key: 'l7', pin: [.64, .375], r: .08, label: 'Il riflesso di una finestra', t: 'Il riquadro chiaro a reticolo non fa parte della pala: è il riflesso di una finestra sul metallo lucido.' }
+      ] },
+    'pala-incisione': {
+      title: 'La Pala d’Oro intera', sub: 'Altare maggiore · incisione, 1831', item: 'pala', image: 'palaIncisione', kmax: 7, plan: [34, 12.3], parent: 'pala', parentLabel: 'Torna alla fotografia',
       hot: [
         { key: 'l1', pin: [.529, .607], r: .1, label: 'Cristo in trono con i quattro evangelisti', t: 'Al centro Cristo in trono nella mandorla, con i quattro evangelisti nei tondi agli angoli.' },
         { key: 'l2', pin: [.474, .19], r: .06, label: 'L’arcangelo Michele', t: 'Nel registro superiore, al centro, l’arcangelo entro un quadrilobo.' },
@@ -451,27 +487,30 @@
 
     /* — viste storiche dell'interno — */
     'navata-canaletto': {
-      title: 'La navata nel Settecento', sub: 'Interno · Canaletto, anni 1750', item: 'sp-navata', image: 'canNave', kmax: 5, plan: [34, 52], next: 'navata-tupper',
+      title: 'La navata nel Settecento', sub: 'Interno · Canaletto, anni 1750', item: 'sp-navata', image: 'canNave', kmax: 5, plan: [34, 52],
+      nav: [{ dir: 'fwd', to: 'crociera-canaletto', label: 'La crociera' }, { dir: 'back', to: 'ingresso', label: 'La basilica dall’ingresso' }],
       hot: [
-        { key: 'c1', pin: [.52, .17], r: .12, label: 'La cupola centrale · apri il mosaico', t: 'In alto la cupola dell’Ascensione, vista dal basso, con gli apostoli tra le finestre.', to: 'ascensione' },
+        { key: 'c1', pin: [.52, .17], r: .12, label: 'La cupola dell’Ascensione', t: 'In alto la cupola dell’Ascensione, vista dal basso, con gli apostoli tra le finestre.', to: 'ascensione' },
         { key: 'c2', pin: [.68, .47], r: .08, label: 'La cupola dell’Emmanuele', t: 'Più in fondo, sopra il presbiterio, la cupola dell’Emmanuele con i profeti tra le finestre.' },
         { key: 'c3', pin: [.60, .72], r: .1, label: 'L’iconostasi', t: 'Il tramezzo con le statue e, al centro, il grande crocifisso: separa la navata dal presbiterio.' },
         { key: 'c4', pin: [.47, .71], r: .05, label: 'Il cupolino dell’ambone', t: 'A sinistra dell’iconostasi il cupolino dorato dell’Ambone doppio, sul pilastro nord-est.' },
         { key: 'c5', pin: [.28, .55], r: .1, label: 'I lampadari', t: 'Grandi lampadari dorati, carichi di ornamenti e di scudi, pendono dalle volte: fanno parte dell’allestimento che Canaletto vedeva.' },
         { key: 'c6', pin: [.50, .90], r: .1, label: 'I fedeli', t: 'In basso, inginocchiati sulle panche, i fedeli: le figure sono minuscole rispetto alle arcate e danno la scala dell’edificio.' }
       ] },
-    'navata-tupper': {
-      title: 'La navata verso l’iconostasi', sub: 'Interno · fotografia, 1891–94', item: 'sp-navata', image: 'tupper', kmax: 5, plan: [34, 52], prev: 'navata-canaletto', next: 'crociera-canaletto',
+    ingresso: {
+      title: 'La basilica dall’ingresso', sub: 'Interno · fotografia, 1891–94', item: 'sp-navata', image: 'tupper', kmax: 5, plan: [34, 64.5],
+      nav: [{ dir: 'fwd', to: 'navata-canaletto', label: 'Navata centrale' }, { dir: 'left', to: 'navata', label: 'Navata sinistra' }, { dir: 'right', to: 'battistero', label: 'Navata destra e battistero' }, { dir: 'back', to: 'atrio-genesi', label: 'Atrio' }, { dir: 'up', to: 'galleria-fotocromia', label: 'Sali alla galleria' }],
       hot: [
-        { key: 't1', pin: [.65, .08], r: .12, label: 'La cupola centrale · apri il mosaico', t: 'In alto, attraverso l’arco, il tamburo con le finestre della cupola dell’Ascensione.', to: 'ascensione' },
-        { key: 't2', pin: [.64, .34], r: .09, label: 'La cupola dell’Emmanuele', t: 'Più in fondo, sopra il presbiterio, le finestre della cupola dell’Emmanuele.' },
-        { key: 't3', pin: [.52, .47], r: .08, label: 'Cristo nell’abside', t: 'Nel catino dell’abside si distingue Cristo in trono.' },
-        { key: 't4', pin: [.70, .66], r: .12, label: 'L’iconostasi', t: 'La trave con le statue e il crocifisso, sostenuta da colonne: il confine tra navata e presbiterio.' },
+        { key: 't1', pin: [.65, .08], r: .12, label: 'La cupola dell’Ascensione', t: 'In alto, attraverso l’arco, il tamburo con le finestre della cupola dell’Ascensione.', to: 'ascensione' },
+        { key: 't2', pin: [.64, .34], r: .09, label: 'La cupola dell’Emmanuele', t: 'Più in fondo, sopra il presbiterio, le finestre della cupola dell’Emmanuele.', to: 'emmanuele' },
+        { key: 't3', pin: [.52, .47], r: .08, label: 'L’abside e l’altare maggiore', t: 'In fondo, nel catino dell’abside, si distingue Cristo in trono; più in basso l’altare maggiore con il ciborio.', to: 'ciborio' },
+        { key: 't4', pin: [.70, .66], r: .12, label: 'L’iconostasi', t: 'La trave con le statue e il crocifisso, sostenuta da colonne: il confine tra navata e presbiterio.', to: 'iconostasi' },
         { key: 't5', pin: [.83, .56], r: .1, label: 'Un lampadario di ferro', t: 'A destra, nella navata sud, un grande lampadario di ferro con una sfera traforata.' },
         { key: 't6', pin: [.20, .55], r: .12, label: 'Le colonne della navata', t: 'In primo piano le colonne delle arcate, con capitelli corinzi: molte sono di spoglio.' }
       ] },
     'crociera-canaletto': {
-      title: 'La crociera il Venerdì Santo', sub: 'Interno · Canaletto', item: 'sp-crocera', image: 'canCrociera', kmax: 5, plan: [34, 36.5], prev: 'navata-tupper', next: 'galleria-fotocromia',
+      title: 'La crociera il Venerdì Santo', sub: 'Interno · Canaletto', item: 'sp-crocera', image: 'canCrociera', kmax: 5, plan: [34, 36.5],
+      nav: [{ dir: 'fwd', to: 'ciborio', label: 'Altare maggiore' }, { dir: 'back', to: 'navata-canaletto', label: 'La navata' }, { dir: 'left', to: 'pulpito-navarrete', label: 'Ambone nord' }],
       hot: [
         { key: 'x1', pin: [.47, .68], r: .09, label: 'L’ambone, vestito a festa', t: 'A sinistra dell’iconostasi l’ambone con il cupolino dorato, coperto da drappi per la cerimonia: lo riconosciamo come l’Ambone doppio del pilastro nord-est.' },
         { key: 'x2', pin: [.76, .64], r: .1, label: 'L’iconostasi, di scorcio', t: 'A destra la balaustra con le statue, coperta in basso da ricchi tendaggi.' },
@@ -479,7 +518,8 @@
         { key: 'x4', pin: [.30, .78], r: .07, label: 'Una lampada sospesa', t: 'Una lampada pende sopra la folla dei partecipanti alla cerimonia.' }
       ] },
     'galleria-fotocromia': {
-      title: 'L’interno dalla galleria', sub: 'Interno · fotocromia, 1890–1900', item: 'sp-navata', image: 'phcInterno', kmax: 5, plan: null, prev: 'crociera-canaletto', next: 'pulpito-navarrete',
+      title: 'L’interno dalla galleria', sub: 'Interno · fotocromia, 1890–1900', item: 'sp-navata', image: 'phcInterno', kmax: 5, plan: null,
+      nav: [{ dir: 'down', to: 'ingresso', label: 'Scendi in navata' }],
       hot: [
         { key: 'f1', pin: [.30, .22], r: .12, label: 'I mosaici della Passione', t: 'A sinistra, su due registri, mosaici a fondo oro con episodi della Passione: in alto si riconosce la Crocifissione.' },
         { key: 'f2', pin: [.30, .57], r: .1, label: 'La balaustra del matroneo', t: 'Sotto i mosaici la balaustra di marmo scolpita a pannelli con croci e rosette: appartiene alla galleria che gira attorno alle navate.' },
@@ -488,7 +528,8 @@
         { key: 'f5', pin: [.78, .90], r: .1, label: 'Il pavimento', t: 'In basso a destra il pavimento musivo a disegni geometrici.' }
       ] },
     'pulpito-navarrete': {
-      title: 'L’ambone e l’iconostasi nel 1881', sub: 'Interno · dipinto di Navarrete', item: 'ambone-nord', image: 'navarrete', kmax: 5, plan: [25.8, 31.2], prev: 'galleria-fotocromia', next: 'battistero',
+      title: 'L’ambone e l’iconostasi nel 1881', sub: 'Interno · dipinto di Navarrete', item: 'ambone-nord', image: 'navarrete', kmax: 5, plan: [25.8, 31.2],
+      nav: [{ dir: 'right', to: 'crociera-canaletto', label: 'La crociera' }],
       hot: [
         { key: 'v1', pin: [.44, .24], r: .07, label: 'Il cupolino dorato', t: 'Il pulpito è coronato da un piccolo tempietto con cupola dorata, retto da colonnine.' },
         { key: 'v2', pin: [.44, .52], r: .09, label: 'Il corpo del pulpito', t: 'Il parapetto poligonale di marmi scuri e, in una nicchia, una statuetta dorata; il pulpito poggia su colonne.' },
@@ -497,7 +538,8 @@
         { key: 'v5', pin: [.50, .90], r: .12, label: 'Il pavimento', t: 'In basso il pavimento: lastre di marmo e disegni geometrici a tessere, con grandi dischi scuri.' }
       ] },
     battistero: {
-      title: 'Il battistero', sub: 'Battistero · dipinto di Stuart Smith, 1845', item: 'batt-fonte', image: 'stuartSmith', kmax: 5, plan: [52.75, 58.5], prev: 'pulpito-navarrete',
+      title: 'Il battistero', sub: 'Battistero · dipinto di Stuart Smith, 1845', item: 'batt-fonte', image: 'stuartSmith', kmax: 5, plan: [52.75, 58.5],
+      nav: [{ dir: 'left', to: 'ingresso', label: 'Navata centrale' }],
       hot: [
         { key: 'b1', pin: [.47, .70], r: .1, label: 'Il fonte battesimale', t: 'Al centro il fonte di Jacopo Sansovino (1545); sul coperchio la statua del Battista.' },
         { key: 'b2', pin: [.40, .22], r: .12, label: 'La cupola degli apostoli', t: 'In alto la cupola: Cristo invia gli apostoli, e ciascuno battezza un popolo diverso.' },
@@ -527,8 +569,9 @@
 
   /* ——— quale scena si apre per ogni scheda ——— */
   const itemScene = {
-    'atrio-genesi': 'atrio-genesi', 'navata-nord': 'navata', pentecoste: 'pentecoste', ascensione: 'ascensione', pala: 'pala', altare: 'ciborio',
-    'sp-navata': 'navata-canaletto', 'sp-crocera': 'crociera-canaletto', 'ambone-nord': 'pulpito-navarrete', 'batt-fonte': 'battistero',
+    'atrio-genesi': 'atrio-genesi', 'atrio-noe1': 'atrio-noe1', 'atrio-noe2': 'atrio-noe2', 'atrio-abramo': 'atrio-abramo', 'atrio-giuseppe3': 'atrio-giuseppe3', 'atrio-mose': 'atrio-mose',
+    'navata-nord': 'navata', pentecoste: 'pentecoste', ascensione: 'ascensione', pala: 'pala', altare: 'ciborio',
+    'sp-navata': 'ingresso', 'sp-crocera': 'crociera-canaletto', 'ambone-nord': 'pulpito-navarrete', 'batt-fonte': 'battistero',
     'f-cavalli': 'cavalli', tetrarchi: 'angolo-tesoro', pilastri: 'angolo-tesoro', 's-tetrarchi': 'angolo-tesoro', 's-pilastri': 'angolo-tesoro'
   };
   /* immagini mostrate nella scheda (la prima è quella grande) */
@@ -546,10 +589,30 @@
     'arco-ovest': ['getsemani', 'lavanda', 'crocifissione'], 'arco-est': ['visitazione'],
     'sp-navata': ['canNave', 'tupper', 'phcInterno'], 'sp-crocera': ['canCrociera', 'brass', 'guardi'],
     iconostasi: ['brutailsIconostasi', 'navarrete', 'o_apostoli'], 'ambone-nord': ['navarrete', 'o_ambone1', 'o_ambone2'], 'ambone-sud': ['o_pulpito'],
-    altare: ['o_altare', 'o_ciborio'], pala: ['palaFoto', 'palaIncisione'], sacrestia: ['o_portasacr'],
+    altare: ['o_altare', 'o_ciborio'], pala: ['palaColore', 'palaFoto', 'palaIncisione'], sacrestia: ['o_portasacr'],
     'batt-fonte': ['stuartSmith', 'brandeis', 'schram', 'o_fonte', 'battista'], 'tomba-dandolo': ['ruskinDandolo'],
     pavimento: ['sargent', 'o_pav1', 'o_pav2', 'o_pav3', 'o_pav4', 'o_pav5', 'o_pav6', 'o_pav7', 'o_pav8', 'o_pav9']
   };
+
+  /* ogni elemento dell'interno che ha immagini ma nessuna scena scritta a mano riceve una scena con la prima immagine:
+     compare così sulla pianta con la fotocamera e si apre come le altre (le immagini restanti stanno nella scheda) */
+  (function () {
+    const SM = window.SM; if (!SM || !SM.it) return;
+    const bbox = g => {
+      if (g.m && g.m[0]) return [g.m[0][0], g.m[0][1], g.m[0][0], g.m[0][1]];
+      if (g.c) return [g.c[0] - g.c[2], g.c[1] - g.c[2], g.c[0] + g.c[2], g.c[1] + g.c[2]];
+      if (g.r) { const r = Array.isArray(g.r[0]) ? g.r[0] : g.r; return [r[0], r[1], r[0] + r[2], r[1] + r[3]]; }
+      if (g.p) { const n = (g.p.match(/-?\d+\.?\d*/g) || []).map(Number), xs = [], ys = []; for (let i = 0; i + 1 < n.length; i += 2) { xs.push(n[i]); ys.push(n[i + 1]); } return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+      return null;
+    };
+    for (const it of SM.it) {
+      if (itemScene[it.id] || !itemImages[it.id] || !it.g) continue;
+      const g = it.g.v || it.g.t; if (!g || it.g.fo || it.g.fs || it.g.fn || it.g.x) continue;
+      const b = bbox(g), im = images[itemImages[it.id][0]]; if (!im) continue;
+      scenes[it.id] = { id: it.id, title: it.n, sub: im.title + ' · ' + im.date, item: it.id, image: itemImages[it.id][0], kmax: 6, plan: b ? [+((b[0] + b[2]) / 2).toFixed(2), +((b[1] + b[3]) / 2).toFixed(2)] : null, hot: [], implicit: true };
+      itemScene[it.id] = it.id;
+    }
+  })();
 
   /* indici inversi: da immagine a schede, scene ed epoche esterne */
   const imageItems = {}, imageScene = {}, imageEpoch = {};
@@ -559,11 +622,15 @@
 
   /* elenco «Vedute da vicino»: le scene raggruppate (la scena di dettaglio con parent resta fuori) */
   const sceneGroups = [
-    { n: 'Mosaici', ids: ['atrio-genesi', 'navata', 'pentecoste', 'ascensione'] },
-    { n: 'Presbiterio', ids: ['ciborio', 'pala'] },
-    { n: 'Viste storiche dell’interno', ids: ['navata-canaletto', 'navata-tupper', 'crociera-canaletto', 'galleria-fotocromia', 'pulpito-navarrete', 'battistero'] },
+    { n: 'Atrio', ids: ['atrio-genesi', 'atrio-noe1', 'atrio-noe2', 'atrio-abramo', 'atrio-giuseppe3', 'atrio-mose'] },
+    { n: 'Navate e cupole', ids: ['ingresso', 'navata', 'pentecoste', 'ascensione'] },
+    { n: 'Presbiterio', ids: ['ciborio', 'pala', 'pala-incisione'] },
+    { n: 'Viste storiche dell’interno', ids: ['navata-canaletto', 'crociera-canaletto', 'galleria-fotocromia', 'pulpito-navarrete', 'battistero'] },
     { n: 'Dettagli all’esterno', ids: ['cavalli', 'angolo-tesoro'] }
   ];
+  /* le scene create dal generatore finiscono in un gruppo a parte */
+  { const known = new Set(sceneGroups.flatMap(g => g.ids)), more = Object.keys(scenes).filter(k => !known.has(k) && !scenes[k].parent);
+    if (more.length) sceneGroups.splice(sceneGroups.length - 1, 0, { n: 'Altri mosaici e dettagli dell’interno', ids: more }); }
 
   window.SM_MEDIA = { images, themes, exterior, scenes, sceneGroups, itemScene, itemImages, imageItems, imageScene, imageEpoch, home: 'e1982' };
 })();

@@ -1,6 +1,6 @@
 # Crediti delle immagini
 
-Le 107 immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: 54 da Wikimedia Commons, 51 dall’Internet Archive, 2 foto originali dell’autore del progetto (CC0).
+Le 108 immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: 55 da Wikimedia Commons, 51 dall’Internet Archive, 2 foto originali dell’autore del progetto (CC0).
 Le pagine d’origine restano il riferimento: verifica la licenza prima di un uso editoriale.
 
 - **Tavole dell’Ongania** (eliotipie di C. Jacobi, 1881–1893, da «La Basilica di San Marco in Venezia», copia della Brigham Young University sull’Internet Archive): le tavole non hanno didascalia. Il soggetto di ogni tavola è stato identificato da noi e può essere impreciso: la nota dell’immagine lo segnala.
@@ -369,7 +369,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/emmanuele-abacuc.jpg`
 - Tipo: Mosaico · dettaglio · Maestranze musive (ignote) · inizio XII sec. (parti più antiche)
 - Licenza: Pubblico dominio
-- Usata in: scheda «Cupola dell’Emmanuele (dei Profeti)»
+- Usata in: scheda «Cupola dell’Emmanuele (dei Profeti)»; scena «Cupola dell’Emmanuele (dei Profeti)»
 - Fonte: https://commons.wikimedia.org/wiki/File:Dome_of_Immanuel_in_St_Mark's_Basilica-Habakkuk.jpg
 
 #### Cupola dell’Emmanuele: il profeta Geremia
@@ -390,7 +390,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/infanzia-visitazione.jpg`
 - Tipo: Mosaico · Maestranze musive (ignote) · XII sec.
 - Licenza: Pubblico dominio · Web Gallery of Art (WGA 16266)
-- Usata in: scheda «Volta est: infanzia e manifestazioni di Cristo»
+- Usata in: scheda «Volta est: infanzia e manifestazioni di Cristo»; scena «Volta est: infanzia e manifestazioni di Cristo»
 - Fonte: https://commons.wikimedia.org/wiki/File:Unknown_artist_-_The_Visitation_(detail)_-_WGA16266.jpg
 
 #### Cupola dell’Emmanuele: il profeta Isaia
@@ -418,7 +418,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/passione-getsemani.jpg`
 - Tipo: Mosaico · Maestranze musive (ignote) · ca. 1200
 - Licenza: Pubblico dominio · Web Gallery of Art (WGA 16282)
-- Usata in: scheda «Volta ovest: Passione e Resurrezione»
+- Usata in: scheda «Volta ovest: Passione e Resurrezione»; scena «Volta ovest: Passione e Resurrezione»
 - Fonte: https://commons.wikimedia.org/wiki/File:Unknown_artist_-_Agony_in_the_Garden_-_WGA16282.jpg
 
 #### Cristo lava i piedi ai discepoli
@@ -453,7 +453,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/atrio-abramo-melchisedek.jpg`
 - Tipo: Mosaico · Maestranze musive (ignote) · XIII sec.
 - Licenza: Pubblico dominio
-- Usata in: scheda «Cupola di Abramo»
+- Usata in: scheda «Cupola di Abramo»; scena «Cupola di Abramo»
 - Fonte: https://commons.wikimedia.org/wiki/File:Abraham_meets_Melchisedech_(San_Marco).jpg
 
 #### Storie di Noè: l’arcobaleno
@@ -467,7 +467,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/atrio-noe-ebbrezza.jpg`
 - Tipo: Mosaico · Maestranze musive (ignote) · XIII sec.
 - Licenza: Pubblico dominio · Web Gallery of Art (WGA 16280)
-- Usata in: scheda «Volta di Noè II e Torre di Babele»
+- Usata in: scheda «Volta di Noè II e Torre di Babele»; scena «Volta di Noè II e Torre di Babele»
 - Fonte: https://commons.wikimedia.org/wiki/File:Unidentified_artists_-_Stories_of_Noah_-_The_Drunkenness_of_Noah_-_WGA16280.jpg
 
 #### Storie di Noè: Noè e l’arca
@@ -482,7 +482,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Mosaico · diapositiva · Verlag Dr. Franz Stoedtner, Berlino (diapositiva); mosaico di maestranze ignote · XIII sec.
 - Licenza: Pubblico dominio · Diapositiva su vetro (GD009740)
 - Nota: Diapositiva ritagliata dal bordo. Titolo su Commons: volta sud del nartece occidentale con il Diluvio, lo sbarco dall’arca e il sacrificio di Noè.
-- Usata in: scheda «Volta del Diluvio (Noè I)»
+- Usata in: scheda «Volta del Diluvio (Noè I)»; scena «Volta del Diluvio»
 - Fonte: https://commons.wikimedia.org/wiki/File:Zuidelijke_tongewelf_van_de_westelijke_narthex_met_sc%C3%A8nes_uit_het_leven_van_Noah_De_zondvloed%2C_het_lossen_van_de_Ark%2C_dankoffer_van_Noach%2C_GD009740.jpg
 
 #### Giuseppe raccoglie il grano (atrio)
@@ -490,7 +490,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Mosaico · Maestranze musive (ignote) · XIII sec.
 - Licenza: Pubblico dominio
 - Nota: Titolo su Commons: «Joseph Gathering Corn (San Marco)»; a quale dei cupolini di Giuseppe appartenga è da verificare.
-- Usata in: scheda «Terzo cupolino di Giuseppe»
+- Usata in: scheda «Terzo cupolino di Giuseppe»; scena «Cupolini di Giuseppe»
 - Fonte: https://commons.wikimedia.org/wiki/File:Joseph_Gathering_Corn_(San_Marco).jpg
 
 #### Miracolo durante l’Esodo (atrio)
@@ -498,7 +498,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Mosaico · Mosaicista bizantino del XIII sec. (ignoto) · XIII sec.
 - Licenza: Pubblico dominio
 - Nota: Il soggetto è quello indicato su Commons; l’associazione al cupolino di Mosè è nostra.
-- Usata in: scheda «Cupolino di Mosè»
+- Usata in: scheda «Cupolino di Mosè»; scena «Cupolino di Mosè»
 - Fonte: https://commons.wikimedia.org/wiki/File:Byzantinischer_Mosaizist_des_13._Jahrhunderts_001.jpg
 
 #### Traslazione del corpo di san Marco nella basilica (particolare)
@@ -521,6 +521,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/pala-d-oro.jpg`
 - Tipo: Fotografia · Autore ignoto · n. d.
 - Licenza: Pubblico dominio (secondo Wikimedia Commons)
+- Nota: Diapositiva in bianco e nero.
 - Usata in: scheda «Pala d’Oro»
 - Fonte: https://commons.wikimedia.org/wiki/File:Pala_d'oro%2C_GD018329.jpg
 
@@ -550,7 +551,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/pala-d-oro-incisione.jpg`
 - Tipo: Incisione · Dionisio Moretti · 1831
 - Licenza: Pubblico dominio · da «Pianta, prospetti… di Piazza San Marco» (Quadri–Moretti)
-- Usata in: scheda «Pala d’Oro»; scena «La Pala d’Oro»
+- Usata in: scheda «Pala d’Oro»; scena «La Pala d’Oro intera»
 - Fonte: https://commons.wikimedia.org/wiki/File:Quadri-Moretti%2C_Piazza_San_Marco_(1831)%2C_15.jpg
 
 #### Il battistero
@@ -566,7 +567,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Disegno · John Ruskin · XIX sec.
 - Licenza: Pubblico dominio
 - Nota: Titolo su Commons: «Sketch of the tomb of Andrea Dandolo».
-- Usata in: scheda «Tomba del doge Andrea Dandolo»
+- Usata in: scheda «Tomba del doge Andrea Dandolo»; scena «Tomba del doge Andrea Dandolo»
 - Fonte: https://commons.wikimedia.org/wiki/File:John_Ruskin_Sketch_of_the_tomb_of_Andrea_Dandolo.jpg
 
 #### Nella basilica di San Marco
@@ -606,7 +607,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Eliotipia · Ferdinando Ongania (ed.), eliotipia di C. Jacobi · 1881–1893
 - Licenza: Pubblico dominio · Internet Archive · copia della Brigham Young University
 - Nota: Tavola senza didascalia: il soggetto è identificato da noi e può essere impreciso.
-- Usata in: scheda «Pulpito delle reliquie»
+- Usata in: scheda «Pulpito delle reliquie»; scena «Pulpito delle reliquie»
 - Fonte: https://archive.org/details/labasilicadisanm57onga/page/n28/mode/1up
 
 #### L’altare maggiore con il ciborio
@@ -630,7 +631,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Eliotipia · Ferdinando Ongania (ed.), eliotipia di C. Jacobi · 1881–1893
 - Licenza: Pubblico dominio · Internet Archive · copia della Brigham Young University
 - Nota: La porta di Sansovino, con la Deposizione e la Resurrezione. Tavola senza didascalia: il soggetto è identificato da noi e può essere impreciso.
-- Usata in: scheda «Sacrestia»
+- Usata in: scheda «Sacrestia»; scena «Sacrestia»
 - Fonte: https://archive.org/details/labasilicadisanm57onga/page/n98/mode/1up
 
 #### Le colonne del ciborio
@@ -710,7 +711,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Eliotipia · Ferdinando Ongania (ed.), eliotipia di C. Jacobi · 1881–1893
 - Licenza: Pubblico dominio · Internet Archive · copia della Brigham Young University
 - Nota: Forse il monumento del cardinale Zen nella Cappella Zen: identificazione nostra e incerta. Tavola senza didascalia: il soggetto è identificato da noi e può essere impreciso.
-- Usata in: scheda «Cappella Zen (antica Porta da Mar)»
+- Usata in: scheda «Cappella Zen (antica Porta da Mar)»; scena «Cappella Zen (antica Porta da Mar)»
 - Fonte: https://archive.org/details/labasilicadisanm55onga/page/n68/mode/1up
 
 #### La navata verso l’iconostasi
@@ -718,7 +719,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Fotografia all’albumina, colorata a mano · William Vaughn Tupper · 1891–1894
 - Licenza: Pubblico dominio · Boston Public Library
 - Nota: Ritagliata dalla pagina d’album.
-- Usata in: scheda «Navata (braccio ovest)»; scena «La navata verso l’iconostasi»
+- Usata in: scheda «Navata (braccio ovest)»; scena «La basilica dall’ingresso»
 - Fonte: https://commons.wikimedia.org/wiki/File:Interior%2C_San_Marco_Cathedral_(view_2)_by_Boston_Public_Library.jpg
 
 #### Interno della chiesa di San Marco
@@ -742,7 +743,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Fotografia · Jean-Auguste Brutails · n. d.
 - Licenza: Pubblico dominio · Université Bordeaux Montaigne (inv. 2496)
 - Nota: Ritagliata dal bordo della lastra.
-- Usata in: scheda «Iconostasi»
+- Usata in: scheda «Iconostasi»; scena «Iconostasi»
 - Fonte: https://commons.wikimedia.org/wiki/File:Basilique_Saint-Marc_de_Venise_-_J-A_Brutails_-_Universit%C3%A9_Bordeaux_Montaigne_-_2496.jpg
 
 #### La cappella battesimale
@@ -767,6 +768,14 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Usata in: scheda «Crociera»
 - Fonte: https://commons.wikimedia.org/wiki/File:Interior_of_the_transept_of_San_Marco_during_the_Great_War_bombings%2C_Venice_(1915-16)%2C_by_Italico_Brass.jpg
 
+#### La Pala d’Oro (parte centrale)
+- File: `assets/img/san-marco/pala-d-oro-colore.jpg`
+- Tipo: Fotografia a colori · Ptyx · 2005
+- Licenza: Pubblico dominio
+- Nota: Veduta obliqua: non mostra tutta la pala. Il riquadro chiaro a reticolo è il riflesso di una finestra sul metallo lucido.
+- Usata in: scheda «Pala d’Oro»; scena «La Pala d’Oro»
+- Fonte: https://commons.wikimedia.org/wiki/File:Pala_D'OroII.jpg
+
 ### Pavimento
 
 #### Il pavimento di San Marco
@@ -774,7 +783,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Dipinto · John Singer Sargent · ca. 1880–1882
 - Licenza: Pubblico dominio
 - Nota: Titolo su Commons: «Pavement of St Mark’s, Venice».
-- Usata in: scheda «Pavimento musivo»
+- Usata in: scheda «Pavimento musivo»; scena «Pavimento musivo»
 - Fonte: https://commons.wikimedia.org/wiki/File:Sargent_-_Pavement_of_St_Mark's%2C_Venice%2C_c._1880-82%2C_nr._812.jpg
 
 #### Pavimento: motivo a croce

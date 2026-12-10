@@ -20,7 +20,7 @@
 
   /* ——— elementi ——— */
   const stage = $('#stage'), veil = $('#veil'), card = $('#card'), cardIn = $('#card-in');
-  const vwHost = $('#vw'), pincap = $('#pincap');
+  const vwHost = $('#vw'), pincap = $('#pincap'), navEl = $('#nav');
   const plan = V.Plan($('#plansvg')), mini = V.Plan($('#minisvg'));
   const elsvg = $('#elsvg'), tip = $('#tip');
   $('#minisvg').style.pointerEvents = 'none';
@@ -44,7 +44,8 @@
     $('#sc-photo').classList.toggle('on', v === 'exterior' || v === 'scene');
     $('#sc-plan').classList.toggle('on', v === 'plan');
     $('#minimap').hidden = v !== 'scene';
-    if (v !== 'scene') hidePin();
+    $('#gtl').hidden = v === 'scene'; $('#etl').hidden = v !== 'scene';
+    if (v !== 'scene') { hidePin(); navEl.innerHTML = ''; stage.classList.remove('has-nav'); }
     renderChrome();
   }
   function setMode(m) {
@@ -73,7 +74,7 @@
     for (const it of [...IT.filter(i => i.bg), ...IT.filter(i => !i.bg)]) {
       const g = it.g && it.g[layer]; if (!g || !V.present(it, y)) continue;
       const p = V.phase(it, y), col = p ? D.per[p[1]].c : null;
-      const style = it.bg ? '' : ` style="fill:${st.color && col ? col : 'var(--gold)'};fill-opacity:${st.color ? .55 : .18}"`;
+      const style = it.bg ? '' : ` style="fill:${st.color && col ? col : 'var(--acc)'};fill-opacity:${st.color ? .55 : .18}"`;
       const shp = (g.c ? `<circle class="hs"${style} cx="${g.c[0]}" cy="${g.c[1]}" r="${g.c[2]}"/>` : '') +
         (g.r ? (Array.isArray(g.r[0]) ? g.r : [g.r]).map(r => `<rect class="hs"${style} x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}"/>`).join('') : '') +
         (g.p ? `<path class="hs"${style} d="${g.p}"/>` : '');
@@ -108,42 +109,80 @@
   }
 
   /* ——— SCENE FOTOGRAFICHE INTERNE ——— */
-  function sceneItemState(sc, y) {
-    const it = sc.item && BY[sc.item]; if (!it) return { present: true };
-    return { present: V.present(it, y), y0: V.y0(it), it };
-  }
   function buildScene(key) {
     const sc = M.scenes[key], im = M.images[sc.image];
     vw.setContent({
       layers: [{ type: 'img', src: imgUrl(im), alt: sc.title }], W: im.w, H: im.h, fit: 'contain', pad: .02, kmax: sc.kmax || 6,
-      hot: sc.hot.map((h, i) => Object.assign({}, h, { num: i + 1, cls: h.to ? 'go' : '' }))
+      hot: sc.hot.map((h, i) => Object.assign({}, h, { num: i + 1, cls: h.to ? 'go' : '', label: h.to ? h.label + ' →' : h.label }))
     });
     vwHost.classList.add('hints');
   }
-  function refreshSceneState(y) {
+  function refreshScene() {
     const sc = M.scenes[st.scene]; if (!sc) return;
-    const s = sceneItemState(sc, y), l = vw.layer(0);
-    if (l) l.style.opacity = s.present ? 1 : .08;
-    $('#stitle').innerHTML = sceneTitleHTML(sc, s, y);
-    mini.setYear(y);
-    // il marcatore sulla mini-pianta (non nelle scene di dettagli esterni)
-    $('#minimap').hidden = !!sc.ext;
+    $('#stitle').innerHTML = sceneTitleHTML(sc);
+    mini.setYear(2026);
+    $('#minimap').hidden = !!sc.ext;   // niente mini-pianta per i dettagli esterni
     placeMiniMarker(sc);
+    renderNav(sc); renderElemTime(sc);
+    stage.classList.toggle('has-nav', !!(sc.nav && sc.nav.length));
   }
-  function sceneTitleHTML(sc, s, y) {
+  function sceneTitleHTML(sc) {
     const im = M.images[sc.image];
-    let h = `<h2>${esc(sc.title)}</h2><p>${esc(sc.sub || '')}</p>`;
-    if (!s.present) h += `<span class="note">Nel ${y} ${/Cupola|Atrio|Volta|Parete|Abside/.test(s.it.k) ? 'questo mosaico' : 'questo elemento'} non esiste ancora: compare nel ${s.y0}</span>`;
-    h += `<p><a href="#" data-credit="${esc(im.id)}">${esc(im.kind)} · ${esc(im.author)}, ${esc(im.date)} — crediti</a></p>`;
-    return h;
+    return `<h2>${esc(sc.title)}</h2><p>${esc(sc.sub || '')}</p><p><a href="#" data-credit="${esc(im.id)}">${esc(im.kind)} · ${esc(im.author)}, ${esc(im.date)} — crediti</a></p>`;
   }
+
+  /* frecce per muoversi tra le viste (avanti, indietro, sinistra, destra, su, giù) */
+  const ARROW = {
+    fwd: 'M5 15 L12 8 L19 15', back: 'M5 9 L12 16 L19 9', left: 'M15 5 L8 12 L15 19', right: 'M9 5 L16 12 L9 19',
+    up: 'M5 11 L12 4 L19 11 M5 19 L12 12 L19 19', down: 'M5 5 L12 12 L19 5 M5 13 L12 20 L19 13'
+  };
+  function renderNav(sc) {
+    navEl.innerHTML = (sc.nav || []).map(n => `<button class="nav-b nav-${n.dir}" data-to="${esc(n.to)}" data-dir="${n.dir}" title="${esc(n.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ARROW[n.dir]}"/></svg><span>${esc(n.label)}</span></button>`).join('');
+  }
+  navEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-to]'); if (!b || st.busy) return;
+    openScene(b.dataset.to, { keepFrom: true, fade: true, dir: b.dataset.dir });
+  });
+
+  /* barra del tempo dell'elemento: le date della sola opera mostrata (anche una sola) */
+  const ET = { pts: [], i: 0, it: null };
+  function elemPoints(it) {
+    const pts = [];
+    if (it.y && !(it.ph && it.ph[0][0] === it.y)) pts.push({ y: it.y, per: null, note: '' });
+    for (const p of it.ph || []) pts.push({ y: p[0], per: p[1], note: p[2] || '' });
+    if (!pts.length && V.y0(it) > 0) pts.push({ y: V.y0(it), per: null, note: '' });
+    if (it.e) pts.push({ y: it.e, end: true, per: null, note: 'Oggi non esiste più' });
+    return pts;
+  }
+  function renderElemTime(sc) {
+    const it = sc.item && BY[sc.item]; ET.it = it; ET.pts = it ? elemPoints(it) : []; ET.i = 0;
+    const span = Clock.MAX - Clock.MIN, pos = y => ((clamp(y, Clock.MIN, Clock.MAX) - Clock.MIN) / span * 100).toFixed(3);
+    const first = ET.pts.length ? ET.pts[0].y : Clock.MAX;
+    $('#etl-bands').innerHTML = ERAS.map(([a, b, n, c]) => `<div data-n="${n}" style="width:${((b - a) / span * 100).toFixed(3)}%;background:${c}"></div>`).join('') + `<div class="dim" style="width:${pos(first)}%;left:0;right:auto"></div>`;
+    $('#etl-pts').innerHTML = ET.pts.map((p, i) => `<button class="etl-pt${p.end ? ' end' : ''}" data-i="${i}" style="left:${pos(p.y)}%;--c:${p.per ? D.per[p.per].c : 'var(--ink2)'}" aria-label="${esc(p.y + (p.note ? ': ' + p.note : ''))}"><i></i></button>`).join('');
+    $('#etl-nav').hidden = ET.pts.length < 2;
+    setElemPoint(0);
+  }
+  function setElemPoint(i) {
+    const pts = ET.pts, it = ET.it; ET.i = clamp(i, 0, Math.max(0, pts.length - 1));
+    const p = pts[ET.i];
+    $('#etl-yr').textContent = p ? p.y : '';
+    const perName = p && p.per && D.per[p.per] ? D.per[p.per].n : '';
+    const text = !p ? '' : pts.length > 1 ? (p.note || perName || (it && it.d) || '') : ((it && it.d) || p.note || perName);
+    $('#etl-txt').innerHTML = p ? `<b>${esc(it && it.n || '')}</b>${text ? ' — ' + esc(text) : ''}` : '';
+    $$('#etl-pts .etl-pt').forEach(b => b.classList.toggle('cur', +b.dataset.i === ET.i));
+    $('#etl-prev').disabled = ET.i <= 0; $('#etl-next').disabled = ET.i >= pts.length - 1;
+  }
+  $('#etl-pts').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) setElemPoint(+b.dataset.i); });
+  $('#etl-prev').addEventListener('click', () => setElemPoint(ET.i - 1));
+  $('#etl-next').addEventListener('click', () => setElemPoint(ET.i + 1));
   let miniMark = null;
   function placeMiniMarker(sc) {
     const svg = $('#minisvg');
     if (!miniMark) {
       miniMark = V.svg('g', { class: 'mm' }, svg);
-      V.svg('circle', { r: 4.2, style: 'fill:none;stroke:var(--gold2);stroke-width:.7' }, miniMark).animate && 0;
-      V.svg('circle', { r: 2.2, style: 'fill:var(--gold2);stroke:#0b0d12;stroke-width:.5' }, miniMark);
+      V.svg('circle', { r: 4.2, style: 'fill:none;stroke:var(--acc2);stroke-width:.7' }, miniMark).animate && 0;
+      V.svg('circle', { r: 2.2, style: 'fill:var(--acc2);stroke:#0b0d12;stroke-width:.5' }, miniMark);
     }
     const p = sc.plan; miniMark.style.display = p ? '' : 'none'; if (p) miniMark.setAttribute('transform', `translate(${p[0]} ${p[1]})`);
   }
@@ -151,20 +190,18 @@
     opts = opts || {};
     const sc = M.scenes[key]; if (!sc) return;
     const run = () => {
+      const cardOpen = card.classList.contains('on');
       st.scene = key; st.epoch = null; st.pin = null;
       if (!opts.keepFrom) st.from = sc.ext ? 'exterior' : (opts.from || (st.view === 'plan' ? 'hub' : 'exterior'));
-      setView('scene'); setMode(st.from === 'exterior' ? 'esterno' : 'interno');
-      buildScene(key); refreshSceneState(Clock.year);
+      setView('scene'); setMode(sc.ext ? 'esterno' : 'interno');
+      buildScene(key); refreshScene();
       mini.setLayer('v'); mini.select(sc.item || null);
-      if (sc.item) select(sc.item, { fly: false, noCard: !opts.card });
+      // la scheda aperta segue la vista: passa all'elemento della nuova scena (o si chiude se non ne ha)
+      if (sc.item) select(sc.item, { fly: false, noCard: !(opts.card || cardOpen) }); else if (cardOpen) closeCard();
       renderChrome();
       if (opts.zoomIn) { vw.look(.5, .5, 1.9, false); requestAnimationFrame(() => vw.look(.5, .5, 1, true, 1900, 'cubic-bezier(.2,.7,.2,1)')); }
-      $('#hint').textContent = 'Tocca i punti numerati per leggere le parti · trascina e ingrandisci per vedere le tessere';
-      flashHint();
+      else if (opts.dir === 'fwd') { vw.look(.5, .5, 1.35, false); requestAnimationFrame(() => vw.look(.5, .5, 1, true, 900, 'cubic-bezier(.2,.7,.2,1)')); }
     };
-    // se il mosaico non esiste ancora all'anno corrente, porta la barra all'anno in cui compare
-    const s = sceneItemState(sc, Clock.year);
-    if (!s.present && s.y0) { Clock.set(s.y0 + 1, { jump: true }); toast(`Barra del tempo portata al ${s.y0 + 1}: l’anno in cui compare`); }
     if (opts.iris) await iris(opts.iris[0], opts.iris[1], run); else if (opts.fade) await swapFade(run); else run();
   }
   function clearPin() { st.pin = null; hidePin(); $$('.vw-h', vwHost).forEach(g => g.classList.remove('sel')); }
@@ -207,7 +244,7 @@
   /* ——— ingresso nella basilica ——— */
   async function enterBasilica(h) {
     if (st.busy) return;
-    const target = (h && h.enter) || 'atrio-genesi';
+    const target = (h && h.enter) || 'ingresso';
     closeCard();
     let b = h && h._box;
     if (!b) { const ep = epochFor(Clock.year); const eh = (ep.hot || []).find(x => x.enter); b = eh ? eh._box : null; }
@@ -217,7 +254,6 @@
     const w = (b[2] - b[0]) * vw.S.bw, hgt = (b[3] - b[1]) * vw.S.bh;
     const k = clamp(Math.min(vw.S.fw * .55 / w, vw.S.fh * .6 / hgt), 1.8, vw.S.kmax);
     vw.look(c[0], c[1], k, true, 1600, 'cubic-bezier(.55,.05,.9,.45)');
-    $('#hint').textContent = 'Ci avviciniamo al portale…'; flashHint();
     await wait(950);
     st.busy = false;
     const sp = stagePoint(c[0], c[1]);
@@ -244,7 +280,7 @@
     const l = st.layer; let h = '';
     if (l === 'v' || l.startsWith('f')) h = st.color ? `<span style="color:var(--ink);font-weight:700">Colore = secolo dell’opera visibile nell’anno scelto:</span>` + Object.values(D.per).map(p => `<span><i style="background:${p.c}"></i>${p.n}</span>`).join('') : '<span>Colorazione per secolo spenta.</span>';
     else if (l === 't') h = `<span><i style="background:var(--panel2);border:2px solid var(--porf);border-radius:50%"></i>altari</span><span><i style="background:var(--panel2);border:2px solid var(--lapis);border-radius:50%"></i>porte e accessi</span><span><i style="background:var(--panel2);border:2px solid var(--ink);border-radius:50%"></i>arredi e luoghi</span><span><i style="background:transparent;border:1px dashed var(--mute);border-radius:50%"></i>cupole sopra</span>`;
-    else h = `<span><i style="background:var(--gold);border-radius:50%"></i>elementi esterni (numeri nell’indice)</span><span><i style="background:transparent;border:2px dashed var(--lapis)"></i>barriere di vetro</span>`;
+    else h = `<span><i style="background:var(--acc);border-radius:50%"></i>elementi esterni (numeri nell’indice)</span><span><i style="background:transparent;border:2px dashed var(--lapis)"></i>barriere di vetro</span>`;
     h += `<span><i style="background:transparent;border:2px solid var(--porf)"></i>nato negli ultimi 25 anni</span><span class="orient">${ORIENT[l]}</span>`;
     $('#legend').innerHTML = h;
   }
@@ -254,15 +290,22 @@
   function renderLayers() {
     $('#layers').innerHTML = layersFor(st.mode).map(([k, n]) => `<button data-l="${k}" aria-pressed="${k === st.layer}">${n}</button>`).join('');
   }
-  /* distintivo «macchina fotografica» sulle cupole che hanno un'immagine */
+  /* distintivo «macchina fotografica» sugli elementi dell'interno che hanno una vista */
   function addCamBadges() {
     const g = plan.el.querySelector('.layer-v'); if (!g) return;
+    const placed = [];
     for (const [id, sk] of Object.entries(M.itemScene)) {
-      const it = BY[id]; if (!it || !it.g || !it.g.v) continue;
-      const node = plan.el.querySelector(`.layer-v [data-id="${id}"]`); if (!node) continue;
-      const b = node.getBBox(); const x = b.x + b.width - 1.6, y = b.y + 1.6;
+      const it = BY[id], sc = M.scenes[sk]; if (!it || !sc || sc.ext) continue;
+      const node = it.g && it.g.v && plan.el.querySelector(`.layer-v [data-id="${id}"]`);
+      let x, y;
+      if (node) { const b = node.getBBox(); x = b.x + b.width - 1.6; y = b.y + 1.6; }
+      else if (sc.plan) { x = sc.plan[0]; y = sc.plan[1]; }
+      else continue;
+      // i distintivi vicini si scostano un poco, per non sovrapporsi
+      for (let n = 0; n < 8 && placed.some(q => Math.hypot(q[0] - x, q[1] - y) < 3.1); n++) y += 3.1;
+      placed.push([x, y]);
       const bg = V.svg('g', { class: 'cam-badge', transform: `translate(${x} ${y})` }, g);
-      V.svg('circle', { r: 1.5 }, bg);
+      V.svg('circle', { r: 1.35 }, bg);
       V.svg('path', { d: 'M-.8 -.35 h.45 l.3 -.45 h.7 l.3 .45 h.45 v1.1 h-2.2 z' }, bg);
       bg.dataset.item = id;
     }
@@ -293,6 +336,7 @@
     o = o || {};
     const it = BY[id]; if (!it) return;
     closeSheets();
+    if (o.onplan) return showOnPlan(it);
     const sk = M.itemScene[id];
     if (sk && (o.view || !M.scenes[sk].ext)) { await openScene(sk, { fade: st.view !== 'plan', from: st.view === 'plan' ? 'hub' : (st.from || 'exterior'), card: true }); select(id, { fly: false }); return; }
     const layers = Object.keys(it.g || {});
@@ -309,8 +353,19 @@
     // studio: scegli il livello che contiene l'elemento
     const l = layers.includes(st.layer) && st.mode === 'pianta' ? st.layer : ['v', 't', 'x', 'fo', 'fs', 'fn'].find(k => layers.includes(k));
     if (!V.present(it, Clock.year)) Clock.set(2026, { jump: true });
-    toPlan(o.onplan || !['v'].includes(l) ? 'pianta' : (st.mode === 'interno' ? 'interno' : 'pianta'), l);
+    toPlan(!['v'].includes(l) ? 'pianta' : (st.mode === 'interno' ? 'interno' : 'pianta'), l);
     select(id, {});
+  }
+  /* «Mostra sulla pianta»: porta sempre alla pianta, con l'elemento evidenziato e la scheda aperta */
+  async function showOnPlan(it) {
+    const layers = Object.keys(it.g || {}); if (!layers.length) return;
+    const inScene = st.view === 'scene' && !(M.scenes[st.scene] || {}).ext;
+    const hub = layers.includes('v') && (inScene || (st.view === 'plan' && st.mode === 'interno'));
+    const mode = hub ? 'interno' : 'pianta';
+    const l = hub ? 'v' : (st.view === 'plan' && st.mode === 'pianta' && layers.includes(st.layer) ? st.layer : ['v', 't', 'x', 'fo', 'fs', 'fn'].find(k => layers.includes(k)));
+    if (!V.present(it, Clock.year)) Clock.set(V.present(it, 2026) ? 2026 : V.y0(it) + 1, { jump: true });
+    const run = () => { toPlan(mode, l); select(it.id, {}); };
+    if (st.view === 'scene') { const r = stage.getBoundingClientRect(); await iris(r.width / 2, r.height / 2, run); } else run();
   }
   const y2 = y => Clock.set(y, { jump: true });
 
@@ -318,7 +373,7 @@
   async function toExterior() {
     if (st.view === 'exterior') { setMode('esterno'); return; }
     const was = st.view;
-    const run = () => { setMode('esterno'); setView('exterior'); st.epoch = null; applyEpoch(epochFor(Clock.year), Clock.year, true); vw.reset(false); $('#hint').textContent = 'Tocca una parte della facciata · il portale centrale porta dentro'; flashHint(); };
+    const run = () => { setMode('esterno'); setView('exterior'); st.epoch = null; applyEpoch(epochFor(Clock.year), Clock.year, true); vw.reset(false); };
     if (was === 'scene') { const r = stage.getBoundingClientRect(); await iris(r.width / 2, r.height / 2, run); } else run();
   }
   function toPlan(mode, layer) {
@@ -327,11 +382,7 @@
     renderLayers();
     setView('plan');
     showPlanView(layer || (mode === 'interno' ? 'v' : st.layer));
-    $('#hint').textContent = mode === 'interno' ? 'Tocca una cupola con il simbolo della fotocamera per guardare il mosaico · oppure apri «Vedute da vicino»' : 'Pianta di studio · cambia livello in alto, sposta l’anno in basso';
-    flashHint();
   }
-  let hintT = 0;
-  function flashHint() { const h = $('#hint'); h.classList.add('on'); clearTimeout(hintT); hintT = setTimeout(() => h.classList.remove('on'), 5200); }
 
   /* ——— briciole e azioni ——— */
   function renderChrome() {
@@ -347,7 +398,7 @@
       crumbs = [st.from === 'exterior' ? ['Piazza e facciata', 'exterior'] : ['Interno', 'hub']];
       if (sc.parent) crumbs.push([M.scenes[sc.parent].title, 'scene:' + sc.parent]);
       crumbs.push([sc.title, 'cur']);
-      acts = (sc.prev ? `<button class="btn" data-act="scene" data-to="${sc.prev}">‹ ${esc(M.scenes[sc.prev].title)}</button>` : '') + (sc.next ? `<button class="btn primary" data-act="scene" data-to="${sc.next}">${esc(M.scenes[sc.next].title)} ›</button>` : '') + (sc.parent ? `<button class="btn" data-act="scene" data-to="${sc.parent}">‹ Torna alla cupola</button>` : '') + (sc.item ? `<button class="btn" data-act="card" data-id="${sc.item}">Scheda</button>` : '') + `<button class="btn ghost" data-act="${st.from === 'exterior' ? 'out' : 'hub'}">${st.from === 'exterior' ? 'Esci in piazza' : 'Torna alla pianta'}</button>`;
+      acts = (!sc.nav && sc.prev ? `<button class="btn" data-act="scene" data-to="${sc.prev}">‹ ${esc(M.scenes[sc.prev].title)}</button>` : '') + (!sc.nav && sc.next ? `<button class="btn primary" data-act="scene" data-to="${sc.next}">${esc(M.scenes[sc.next].title)} ›</button>` : '') + (sc.parent ? `<button class="btn" data-act="scene" data-to="${sc.parent}">‹ ${esc(sc.parentLabel || 'Torna alla cupola')}</button>` : '') + (sc.item ? `<button class="btn" data-act="card" data-id="${sc.item}">Scheda</button>` : '') + `<button class="btn ghost" data-act="${st.from === 'exterior' ? 'out' : 'hub'}">${st.from === 'exterior' ? 'Esci in piazza' : 'Torna alla pianta'}</button>`;
     } else {
       crumbs = [[st.mode === 'interno' ? 'Interno' : 'Pianta di studio', 'cur']];
     }
@@ -388,7 +439,7 @@
   function planHover(e) {
     const h = e.target.closest('[data-id],.cam-badge'); if (!h || quiz) { tip.style.opacity = 0; return; }
     const it = BY[h.dataset.id || h.dataset.item]; const r = planFig.getBoundingClientRect();
-    tip.textContent = it.n + (st.mode === 'interno' && M.itemScene[it.id] ? ' · apri' : ''); tip.style.opacity = 1;
+    tip.textContent = it.n; tip.style.opacity = 1;
     tip.style.left = clamp(e.clientX - r.left + 14, 4, r.width - 250) + 'px'; tip.style.top = (e.clientY - r.top + 16) + 'px';
   }
   for (const el of [$('#plansvg'), elsvg]) { el.addEventListener('click', planClick); el.addEventListener('pointermove', planHover); el.addEventListener('pointerleave', () => (tip.style.opacity = 0)); }
@@ -416,7 +467,7 @@
   }
   function quizEnd() {
     if (!quiz) return; st.labels = quiz.lab; $('#c-lab').checked = st.labels; plan.setOpt('labels', st.labels);
-    const y = quiz.year; quiz = null; $('#qbar').classList.remove('on'); $('#sc-plan').classList.remove('quizzing'); $('#quiz').textContent = 'Mettiti alla prova'; plan.clearFlash(); Clock.set(y, { jump: true });
+    const y = quiz.year; quiz = null; $('#qbar').classList.remove('on'); $('#sc-plan').classList.remove('quizzing'); $('#quiz').textContent = 'Quiz'; plan.clearFlash(); Clock.set(y, { jump: true });
   }
   function flashNode(id, ok) {
     const root = isPlanLayer(st.layer) ? plan.el : elsvg;
@@ -436,7 +487,7 @@
   cardIn.addEventListener('click', e => {
     const s2 = e.target.closest('[data-sel]'); if (s2) { go(s2.dataset.sel); return; }
     const y = e.target.closest('[data-year]'); if (y) { Clock.pause(); Clock.set(+y.dataset.year, { jump: true }); return; }
-    const v = e.target.closest('[data-view]'); if (v) { go(v.dataset.view, { view: true }); return; }
+    const v = e.target.closest('button[data-view]'); if (v) { go(v.dataset.view, { view: true }); return; }
     const p = e.target.closest('[data-onplan]'); if (p) { const id = p.dataset.onplan; go(id, { onplan: true }); return; }
     const c = e.target.closest('[data-credit]'); if (c) { e.preventDefault(); openHelp('crediti', c.dataset.credit); }
   });
@@ -463,14 +514,13 @@
     $('#fill').style.width = pct + '%'; $('#dim').style.width = (100 - pct) + '%';
     const e = Clock.eventAt(y);
     const evt = $('#evt');
-    evt.innerHTML = y === 2026 ? '<b>Oggi.</b> Sposta la barra o premi «Riproduci» per vedere crescere la basilica dall’828.' : e ? `<b>${e[0]}</b>${e[0] === y ? '' : '(ultimo evento) '}— ${esc(e[1])}` : '<b>Prima dell’828</b> — nessuna chiesa di San Marco.';
+    evt.innerHTML = e ? `<b>${y}</b>${e[0] === y ? '' : `<span class="since">dal ${e[0]}</span>`}— ${esc(e[1])}` : '<b>Prima dell’828</b> — nessuna chiesa di San Marco.';
     if (o.event) { evt.classList.remove('flash'); void evt.offsetWidth; evt.classList.add('flash'); }
     $$('#ticks i').forEach(t => t.classList.toggle('cur', !!e && +t.dataset.y === e[0]));
     // pianta (grande e mini)
     plan.setYear(y); mini.setYear(y);
     if (st.view === 'plan' && !isPlanLayer(st.layer)) renderElev();
     if (st.view === 'exterior') { applyEpoch(epochFor(y), y); refreshExteriorState(y); if (st.epochTitleFor !== epochFor(y).id) { st.epochTitleFor = epochFor(y).id; renderChrome(); } }
-    if (st.view === 'scene') refreshSceneState(y);
   }
   $('#rng').addEventListener('input', e => { Clock.pause(); Clock.set(+e.target.value, { jump: true }); });
   $('#play').addEventListener('click', () => Clock.toggle());
@@ -505,11 +555,11 @@
   function openIndex() { $('#sheet-index').hidden = false; }
   function creditsHTML() {
     const t = im => `${im.kind} · ${im.author} · ${im.date}`;
-    return `<p class="lead">Tutte le ${Object.keys(M.images).length} immagini usate sono di pubblico dominio o CC0, scaricate da Wikimedia Commons e dall’Internet Archive, più due foto originali dell’autore del progetto (CC0). La licenza indicata è quella riportata dalla pagina d’origine: prima di un uso editoriale controlla quella pagina. Le tavole dell’Ongania non hanno didascalia: i soggetti li abbiamo identificati noi.</p>` + Object.values(M.images).map(im => `<div class="cred" id="cr-${im.id}"><img src="${imgUrl({ src: im.thumb })}" alt="" loading="lazy" decoding="async"><div><b>${esc(im.title)}</b><small>${esc(t(im))}</small><small>${esc(im.lic)}</small>${im.note ? `<small>${esc(im.note)}</small>` : ''}<a href="${esc(im.source)}" target="_blank" rel="noopener">${im.via === 'Internet Archive' ? 'Tavola sull’Internet Archive' : im.via === 'Foto originale' ? 'File nel repository' : 'Pagina del file su Wikimedia Commons'}</a></div></div>`).join('');
+    return `<p class="lead">Tutte le ${Object.keys(M.images).length} immagini usate sono di pubblico dominio o CC0, scaricate da Wikimedia Commons e dall’Internet Archive, più due fotografie originali dell’autore del sito (CC0). La licenza indicata è quella riportata dalla pagina d’origine di ogni immagine. Le tavole dell’Ongania non hanno didascalia: i soggetti li abbiamo identificati noi.</p>` + Object.values(M.images).map(im => `<div class="cred" id="cr-${im.id}"><img src="${imgUrl({ src: im.thumb })}" alt="" loading="lazy" decoding="async"><div><b>${esc(im.title)}</b><small>${esc(t(im))}</small><small>${esc(im.lic)}</small>${im.note ? `<small>${esc(im.note)}</small>` : ''}<a href="${esc(im.source)}" target="_blank" rel="noopener">${im.via === 'Internet Archive' ? 'Tavola sull’Internet Archive' : im.via === 'Foto originale' ? 'File nel repository' : 'Pagina del file su Wikimedia Commons'}</a></div></div>`).join('');
   }
   function openHelp(tab, focusId) {
     $('#sheet-help').hidden = false; helpTab(tab || 'howto');
-    if (focusId) { const el = $('#cr-' + focusId); if (el) { el.scrollIntoView({ block: 'center' }); el.style.background = 'color-mix(in srgb, var(--gold) 14%, transparent)'; } }
+    if (focusId) { const el = $('#cr-' + focusId); if (el) { el.scrollIntoView({ block: 'center' }); el.style.background = 'color-mix(in srgb, var(--acc) 14%, transparent)'; } }
   }
   function helpTab(t) { $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); $$('.tabp').forEach(p => (p.hidden = p.id !== 'tab-' + t)); }
   $('#sheet-help').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) helpTab(b.dataset.tab); });
@@ -529,6 +579,7 @@
   document.addEventListener('keydown', e => {
     if (e.target.matches('input,textarea,select')) return;
     if (e.key === 'Escape') { if ($$('.sheet').some(x => !x.hidden)) closeSheets(); else if (card.classList.contains('on')) closeCard(); else if (st.view === 'scene' && !st.busy) { if (st.pin) { clearPin(); vw.reset(true, 600); } else if (st.from === 'exterior') toExterior(); else { const r = stage.getBoundingClientRect(); iris(r.width / 2, r.height / 2, () => toPlan('interno', 'v')); } } }
+    else if (st.view === 'scene') return;
     else if (e.key === ' ' && !e.target.closest('button,[role=button],a')) { e.preventDefault(); Clock.toggle(); }
     else if (e.key === '[') { Clock.pause(); Clock.step(-1); } else if (e.key === ']') { Clock.pause(); Clock.step(1); }
   });
@@ -549,8 +600,7 @@
   setMode('esterno'); setView('exterior');
   Clock.set(2026, { force: true });
   applyEpoch(epochFor(2026), 2026, true);
-  renderChrome(); flashHint();
-  $('#hint').textContent = 'Tocca la basilica per entrare · sotto, la barra del tempo dall’828 a oggi';
+  renderChrome();
   const h0 = location.hash.slice(1); if (BY[h0]) go(h0);
   V.Gallery.init({
     onItem(id) { closeSheets(); go(id); },

@@ -60,7 +60,7 @@
 
     /* —— messaggi prima della fondazione —— */
     const msgs = [
-      [800, 829, ['Qui non c’è ancora nessuna chiesa di San Marco.', 'Sposta la barra all’828.']],
+      [800, 829, ['Qui non c’è ancora nessuna chiesa di San Marco.', 'La storia comincia nell’828.']],
       [829, 832, ['Il corpo di san Marco è custodito nel castrum ducale:', 'la chiesa sorgerà tra il castrum e San Teodoro, a nord.']]
     ];
     for (const [a, b, t] of msgs) {
@@ -138,7 +138,7 @@
           ghost.style.opacity = !pres && st.ghost && y >= 829 ? 1 : 0;
           grp.style.pointerEvents = pres ? '' : 'none';
           const col = p ? D.per[p[1]].c : null;
-          for (const e of els) { e.style.fill = st.color && col ? col : 'var(--gold)'; e.style.fillOpacity = col ? .8 : .3; }
+          for (const e of els) { e.style.fill = st.color && col ? col : 'var(--acc)'; e.style.fillOpacity = col ? .8 : .3; }
           grp.classList.toggle('nw', V.isNew(it, y));
           grp.classList.toggle('sel', st.sel === it.id);
         });

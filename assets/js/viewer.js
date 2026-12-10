@@ -19,11 +19,13 @@
       <div class="vw-ctl">
         <button class="vw-b" data-z="1" aria-label="Ingrandisci">+</button>
         <button class="vw-b" data-z="-1" aria-label="Riduci">−</button>
-        <button class="vw-b" data-z="0" aria-label="Vista intera"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <button class="vw-b" data-z="0" aria-label="Vista intera dell’immagine" title="Vista intera"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M13.2 8A5.2 5.2 0 1 1 11.6 4.3M13.4 2v3.2h-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="vw-b vw-fs" data-fs aria-label="Schermo intero" title="Schermo intero" aria-pressed="false"><svg viewBox="0 0 16 16" width="15" height="15"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
       </div>
     </div>`;
     const frame = $('.vw-frame', host), cam = $('.vw-cam', host), box = $('.vw-box', host);
     const layers = $('.vw-layers', host), hs = $('.vw-hs', host), tip = $('.vw-tip', host);
+    const PIN_R0 = 10; // raggio nominale (unità SVG) del pin prima della scala
     const S = { W: 1600, H: 1000, fit: 'contain', k: 1, tx: 0, ty: 0, bx: 0, by: 0, bw: 100, bh: 100, fw: 100, fh: 100, kmax: 6, hot: [], free: true, hint: true };
 
     function layout() {
@@ -54,6 +56,7 @@
       cam.style.transition = anim ? `transform ${ms || 900}ms ${ease || 'cubic-bezier(.65,0,.2,1)'}` : 'none';
       cam.style.transform = `translate3d(${S.tx}px,${S.ty}px,0) scale(${S.k})`;
       host.style.setProperty('--k', S.k);
+      placePins();
       host.classList.toggle('zoomed', S.k > 1.15);
       if (cb.onCamera) cb.onCamera(S.k);
     }
@@ -95,16 +98,25 @@
           mk('polygon', { points: pts, class: 'vw-poly' }, g);
           h._box = [Math.min(...h.poly.map(p => p[0])), Math.min(...h.poly.map(p => p[1])), Math.max(...h.poly.map(p => p[0])), Math.max(...h.poly.map(p => p[1]))];
         } else if (h.pin) {
-          const x = h.pin[0] * S.W, y = h.pin[1] * S.H, r = S.W * .009;
-          mk('circle', { class: 'vw-ring', cx: x, cy: y, r: r * 2.2 }, g);
-          mk('circle', { class: 'vw-dot', cx: x, cy: y, r }, g);
-          if (h.num) { const t = mk('text', { class: 'vw-num', x, y: y + r * .38, 'font-size': r * 1.3 }, g); t.textContent = h.num; }
+          // il pin ha dimensione costante a schermo: il gruppo è centrato in (0,0) e scalato da placePins()
+          const r = PIN_R0; g._pin = [h.pin[0] * S.W, h.pin[1] * S.H]; g.classList.add('pin');
+          mk('circle', { class: 'vw-hit', r: r * 1.9 }, g);
+          mk('circle', { class: 'vw-ring', r: r * 2 }, g);
+          mk('circle', { class: 'vw-dot', r }, g);
+          if (h.num) { const t = mk('text', { class: 'vw-num', y: r * .36, 'font-size': r * 1.2 }, g); t.textContent = h.num; }
           const rr = h.r || .03;
           h._box = [h.pin[0] - rr, h.pin[1] - rr * S.W / S.H, h.pin[0] + rr, h.pin[1] + rr * S.W / S.H];
         }
         if (h.box) h._box = h.box;
         g._h = h;
       }
+      placePins();
+    }
+    /* raggio dei pin a schermo (px): più grande su schermi a tocco */
+    function placePins() {
+      const px = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 17 : 15;
+      const s = (px * S.W / Math.max(S.bw, 1) / S.k) / PIN_R0;
+      for (const g of hs.children) if (g._pin) g.setAttribute('transform', `translate(${g._pin[0].toFixed(1)} ${g._pin[1].toFixed(1)}) scale(${s.toFixed(4)})`);
     }
     function setHotVisible(fn) {
       for (const g of hs.children) { const h = g._h, on = fn ? fn(h) : true; g.style.display = on ? '' : 'none'; g.classList.toggle('past', false); }
@@ -144,7 +156,20 @@
       zoomAt(e.clientX - r.left, e.clientY - r.top, clamp(S.k * Math.exp(-e.deltaY * .0016), 1, S.kmax));
     }, { passive: false });
     frame.addEventListener('dblclick', e => { const r = frame.getBoundingClientRect(); cam.style.transition = 'transform .35s'; zoomAt(e.clientX - r.left, e.clientY - r.top, S.k > 1.5 ? 1 : Math.min(S.kmax, 2.6)); });
+    /* schermo intero: l'intero documento, così restano visibili anche la barra del tempo e la scheda */
+    const fsBtn = $('.vw-fs', host);
+    const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+    const fsOk = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    if (!fsOk) fsBtn.hidden = true;
+    function fsSync() { const on = !!fsEl(); fsBtn.setAttribute('aria-pressed', on); fsBtn.title = fsBtn.ariaLabel = on ? 'Esci da schermo intero' : 'Schermo intero'; fsBtn.setAttribute('aria-label', fsBtn.title); }
+    function toggleFs() {
+      if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      const de = document.documentElement, r = (de.requestFullscreen || de.webkitRequestFullscreen).call(de);
+      if (r && r.catch) r.catch(() => { });
+    }
+    document.addEventListener('fullscreenchange', fsSync); document.addEventListener('webkitfullscreenchange', fsSync);
     $('.vw-ctl', host).addEventListener('click', e => {
+      if (e.target.closest('[data-fs]')) { toggleFs(); return; }
       const b = e.target.closest('[data-z]'); if (!b) return; const z = +b.dataset.z;
       if (z === 0) look(.5, .5, 1, true, 600); else { cam.style.transition = 'transform .3s'; zoomAt(S.fw / 2, S.fh / 2, clamp(S.k * (z > 0 ? 1.5 : 1 / 1.5), 1, S.kmax)); }
     });
@@ -153,6 +178,7 @@
       if (e.key === '+' || e.key === '=') { cam.style.transition = 'transform .3s'; zoomAt(S.fw / 2, S.fh / 2, clamp(S.k * 1.4, 1, S.kmax)); }
       else if (e.key === '-') { cam.style.transition = 'transform .3s'; zoomAt(S.fw / 2, S.fh / 2, clamp(S.k / 1.4, 1, S.kmax)); }
       else if (e.key === '0') look(.5, .5, 1, true, 600);
+      else if ((e.key === 'f' || e.key === 'F') && fsOk && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFs();
       else if (e.key.startsWith('Arrow')) { S.tx += e.key === 'ArrowLeft' ? st : e.key === 'ArrowRight' ? -st : 0; S.ty += e.key === 'ArrowUp' ? st : e.key === 'ArrowDown' ? -st : 0; apply(true, 200, 'ease-out'); e.preventDefault(); }
       else if (e.key === 'Enter' && document.activeElement && document.activeElement.closest('.vw-h')) fire(document.activeElement.closest('.vw-h')._h);
     });
