@@ -43,14 +43,14 @@
       title: 'Concerto di domenica in piazza San Marco', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', license: 'Pubblico dominio',
       holder: 'Library of Congress (LCCN 2001701002)', source: COMMONS('Concert in St. Mark\'s Place, Venice, Italy-LCCN2001701002.jpg'),
       note: 'Ritaglio dei bordi. Il campanile è quello poi crollato nel 1902.' },
-    facciata2026: { file: 'facciata-2026.jpg', w: 2000, h: 1333, year: 2026, kind: 'Fotografia', theme: 'fac',
+    facciata2026: { file: 'facciata-2026.jpg', w: 2000, h: 1146, year: 2026, kind: 'Fotografia', theme: 'fac',
       title: 'La facciata di San Marco oggi', author: 'Davide Tomio', date: '29 agosto 2026', license: 'CC0',
       holder: 'Foto originale del progetto', source: OWN,
-      note: 'Le persone riconoscibili in primo piano sono state sfocate. I cavalli sulla loggia sono le copie del 1982.' },
-    piazza2026: { file: 'piazza-2026.jpg', w: 2000, h: 1333, year: 2026, kind: 'Fotografia', theme: 'fac',
+      note: 'Ritaglio: tolta la fascia di piazza in primo piano. I cavalli sulla loggia sono le copie del 1982.' },
+    piazza2026: { file: 'piazza-2026.jpg', w: 2000, h: 1100, year: 2026, kind: 'Fotografia', theme: 'fac',
       title: 'La basilica e il campanile dalla piazza, oggi', author: 'Davide Tomio', date: '29 agosto 2026', license: 'CC0',
       holder: 'Foto originale del progetto', source: OWN,
-      note: 'Le persone riconoscibili in primo piano sono state sfocate.' },
+      note: 'Ritaglio: tolta la fascia di piazza in primo piano.' },
     genesi: { file: 'cupola-genesi.jpg', w: 850, h: 870, year: 1225, kind: 'Mosaico', theme: 'mos',
       title: 'Cupola della Creazione (Genesi), atrio', author: 'Maestranze musive veneziane (ignote)', date: 'ca. 1210–1230', license: 'Pubblico dominio',
       holder: 'Web Gallery of Art (WGA 16274)', source: COMMONS('Unknown artist - Cupola of Genesis - WGA16274.jpg') },
@@ -78,9 +78,6 @@
       title: 'Interno di San Marco, navata, lato sinistro', author: 'Editore ignoto', date: 'ca. 1900–1940', license: 'CC0',
       holder: 'Rijksmuseum (RP-F-F07332)', source: COMMONS('Interieur van de Basiliek van San Marco te Venetië Interior of St. Marco, Nave, left hand, Venice (titel op object), RP-F-F07332.jpg'),
       note: 'Metà sinistra della carta stereoscopica. Bassa risoluzione.' },
-    traslazione: { file: 'lunetta-traslazione.jpg', w: 850, h: 934, year: 1265, kind: 'Mosaico', theme: 'mos',
-      title: 'Traslazione del corpo di san Marco nella basilica (particolare)', author: MUSIVI, date: 'ca. 1260', license: 'Pubblico dominio',
-      holder: 'Web Gallery of Art (WGA 16273)', source: COMMONS('Unknown artist - Translation of the Body of St Mark to the Basilica (detail) - WGA16273.jpg') },
     campanile1902: { file: 'campanile-1902.jpg', w: 1772, h: 1306, year: 1902, kind: 'Fotografia', theme: 'fac',
       title: 'Le macerie del campanile di San Marco', author: 'Autore ignoto', date: '14 luglio 1902', license: 'Pubblico dominio',
       holder: '—', source: COMMONS('Ruins of St Mark\'s Campanile.jpg') },
@@ -108,6 +105,45 @@
     phcColonne: CM('Columns of St. Mark\'s Church, Venice, Italy-LCCN2001701001.jpg', { file: 'fotocromia-pilastri-tetrarchi.jpg', w: 1264, h: 935, year: 1895, kind: 'Fotocromia', theme: 'fac',
       title: 'I pilastri acritani e i Tetrarchi', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', holder: 'Library of Congress (LCCN 2001701001)',
       note: 'Titolo originale: «Columns of St. Mark’s Church». Al centro i pilastri acritani; in basso a destra, tagliati dal bordo, i Tetrarchi.' }),
+
+    /* — esterno: stampe, fotografie e fotocromie aggiunte per muoversi attorno alla basilica — */
+    facciata1831: CM('Quadri-Moretti, Piazza San Marco (1831), 04.jpg', { file: 'facciata-1831.jpg', w: 3200, h: 1662, year: 1831, kind: 'Incisione', theme: 'fac',
+      title: 'La basilica di San Marco, facciata ovest (tavola IV)', author: 'Dionisio Moretti', date: '1831', holder: 'da «Pianta, prospetti… di Piazza San Marco» (Quadri–Moretti)',
+      note: 'Le scritte in basso nominano ciò che sta attorno: Piazzetta dei Leoni, Patriarcato, chiesa di San Basso, Pietra del Bando, gruppo di porfido, colonne acritane.' }),
+    campanile1831: CM('Quadri-Moretti, Piazza San Marco (1831), 12.jpg', { file: 'campanile-1831.jpg', w: 1169, h: 1920, year: 1831, kind: 'Incisione', theme: 'fac',
+      title: 'Il campanile di San Marco: prospetto, sezione e piante (tavola XII)', author: 'Dionisio Moretti', date: '1831', holder: 'da «Pianta, prospetti… di Piazza San Marco» (Quadri–Moretti)',
+      note: 'Prospetto del lato della loggia, spaccato, pianta della cella delle campane e pianta a terra: la torre com’era prima del crollo del 1902.' }),
+    campanileFoto: CM('St. Mark\'s Place, with campanile, Venice, Italy-LCCN2001701007.jpg', { file: 'campanile-fotocromia.jpg', w: 1312, h: 1800, year: 1895, kind: 'Fotocromia', theme: 'fac',
+      title: 'Piazza San Marco con il campanile', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', holder: 'Library of Congress (LCCN 2001701007)',
+      note: 'Titolo originale: «St. Mark’s Place, with campanile». Il campanile è quello antico, crollato nel 1902. Ritaglio dei bordi.' }),
+    piazzetta1895: CM('St. Mark\'s Place with campanile, Venice, Italy-LCCN2001701008.jpg', { file: 'piazzetta-fotocromia.jpg', w: 1340, h: 1770, year: 1895, kind: 'Fotocromia', theme: 'fac',
+      title: 'La Piazzetta e il campanile dal bacino', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', holder: 'Library of Congress (LCCN 2001701008)',
+      note: 'Titolo su Commons: «St. Mark’s Place with campanile»; nella stampa: «Piazzetta di San Marco». A sinistra il campanile antico, a destra Palazzo Ducale, in fondo la basilica. Ritaglio dei bordi.' }),
+    angoloSud1895: CM('Clock tower, St. Mark\'s, and Doges\' Palace, Piazzetta di San Marco, Venice, Italy-LCCN2001701080.jpg', { file: 'angolo-sud-fotocromia.jpg', w: 1848, h: 1348, year: 1895, kind: 'Fotocromia', theme: 'fac',
+      title: 'La facciata dall’angolo sud-ovest della piazza', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', holder: 'Library of Congress (LCCN 2001701080)',
+      note: 'Titolo su Commons: «Clock tower, St. Mark’s, and Doges’ Palace, Piazzetta di San Marco». A sinistra la Torre dell’Orologio, a destra Palazzo Ducale. Ritaglio dei bordi.' }),
+    fiancoSud1876: CM('Venice. Southern Façade of St. Mark\'s Cathedral and the Doge\'s Palace (3611946110).jpg', { file: 'fianco-sud-1876.jpg', w: 1920, h: 1470, year: 1876, kind: 'Fotografia', theme: 'fac',
+      title: 'L’angolo sud-ovest e il fianco sud, con Palazzo Ducale', author: 'Autore ignoto', date: '1876', license: 'Pubblico dominio', holder: 'Cornell University Library (Flickr Commons: «nessuna restrizione»)',
+      note: 'Titolo originale: «Venice. Southern Façade of St. Mark’s Cathedral and the Doge’s Palace». Fotografia all’albumina; a destra l’angolo di Palazzo Ducale con la Porta della Carta.' }),
+    lunGiudizio2026: { file: 'lunetta-giudizio-2026.jpg', w: 1040, h: 580, year: 2026, kind: 'Fotografia', theme: 'mos',
+      title: 'Lunetta centrale: il Giudizio universale', author: 'Davide Tomio', date: '29 agosto 2026', license: 'CC0',
+      holder: 'Foto originale del progetto', source: OWN,
+      note: 'Particolare ingrandito dalla fotografia della facciata: la risoluzione è quella di una veduta d’insieme. Mosaico del 1836 su cartone di Lattanzio Querena.' },
+    lunGiudizio1880: CM('Fotografi av Basilica S. Marco i Venedig - Hallwylska museet - 103010.tif', { file: 'lunetta-giudizio-1880.jpg', w: 930, h: 480, year: 1880, kind: 'Fotografia', theme: 'mos',
+      title: 'Lunetta centrale: il Giudizio universale, come appariva nel 1880', author: 'Autore ignoto', date: '1880–1881', holder: 'Hallwylska museet, Stoccolma (inv. 103010)',
+      note: 'Particolare ingrandito dalla fotografia d’insieme della facciata; il palo di una bandiera attraversa l’immagine.' }),
+    lunTraslazione: CM('Transportation of the body of St Mark - St Mark\'s Basilica n01.jpg', { file: 'lunetta-traslazione.jpg', w: 1920, h: 1275, year: 1265, kind: 'Fotografia', theme: 'mos',
+      title: 'Lunetta di Sant’Alipio: la traslazione del corpo di san Marco nella basilica', author: 'Marie-Lan Nguyen (Jastrow)', date: 'mosaico ca. 1265–1270; foto 2013', holder: 'Wikimedia Commons',
+      note: 'Il solo mosaico medievale rimasto sulla facciata: dietro la processione la basilica com’era nel Duecento. L’iscrizione in latino corre lungo l’arco.' }),
+    lunVenerazione: CM('St Mark venerated by Venetian magistrates St Mark\'s Basilica n01.jpg', { file: 'lunetta-venerazione.jpg', w: 1920, h: 1275, year: 1728, kind: 'Fotografia', theme: 'mos',
+      title: 'Lunetta della Venerazione del corpo di san Marco', author: 'Marie-Lan Nguyen (Jastrow)', date: 'mosaico 1728; foto 2013', holder: 'Wikimedia Commons',
+      note: 'Cartone di Sebastiano Ricci, mosaico di Leopoldo dal Pozzo.' }),
+    lunArrivo: CM('0 Venise, mosaïque extérieure de la basilique Saint-Marc.JPG', { file: 'lunetta-arrivo.jpg', w: 1920, h: 1280, year: 1660, kind: 'Fotografia', theme: 'mos',
+      title: 'Lunetta dell’arrivo del corpo di san Marco a Venezia', author: 'Jean-Pol Grandmont', date: 'mosaico 1660; foto 2014', holder: 'Wikimedia Commons',
+      note: 'Il soggetto è identificato dalla posizione (quarto portale da sinistra), non dalla didascalia del file.' }),
+    lunTrafugamento: CM('Mosaic-St-Marks-20050527-003.jpg', { file: 'lunetta-trafugamento.jpg', w: 1920, h: 1271, year: 1660, kind: 'Fotografia', theme: 'mos',
+      title: 'Lunetta del trafugamento del corpo di san Marco da Alessandria', author: 'Gary Houston', date: 'mosaico 1660; foto 27 maggio 2005', license: 'CC0', holder: 'Wikimedia Commons',
+      note: 'Il corpo è nascosto sotto la carne di maiale: le guardie musulmane si ritraggono. Il soggetto è identificato da noi.' }),
 
     /* — scultura e dettagli esterni — */
     o_loggia: ONG('54', 42, 'ongania-loggia-cavalli.jpg', 1600, 1202, 'det', 'La loggia con due dei quattro cavalli', 'Nel 1881–93 sulla loggia c’erano ancora gli originali, oggi nel Museo di San Marco.'),
@@ -248,7 +284,7 @@
   }
 
   /* ——— helper di disegno delle aree ——— */
-  const px = (img, pts) => pts.map(p => [p[0] / img.w, p[1] / img.h]);
+  const px = (img, pts) => pts.map(p => [p[0] / img.w, Math.min(1, p[1] / img.h)]);
   const rect = (img, x0, y0, x1, y1) => px(img, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
   /* arco a tutto sesto: base yb, sommità yt */
   const arch = (img, x0, x1, yb, yt, n) => {
@@ -288,15 +324,61 @@
     { key: 'b-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'ingresso', poly: arch(B, 862, 1070, 935, 790) }
   ];
 
-  /* ——— piazza nel 1723 (Canaletto) e nel 1895 (fotocromia) ——— */
-  const C = images.piazza1723, P = images.piazza1895;
-  const canaletto = [
-    { key: 'c-bas', label: 'Basilica di San Marco · entra', enter: 'ingresso', poly: px(C, [[628, 1105], [740, 800], [960, 790], [980, 770], [1100, 790], [1260, 800], [1345, 1090], [1330, 1260], [660, 1260]]) },
-    { key: 'c-camp', item: 'campanile', label: 'Il campanile', poly: px(C, [[1330, 700], [1370, 280], [1400, 25], [1415, 25], [1470, 620], [1490, 1010], [1500, 1280], [1300, 1280]]) }
-  ];
+  /* ——— piazza nel 1895 (fotocromia) ——— */
+  const P = images.piazza1895;
   const photochrom = [
-    { key: 'p-bas', label: 'Basilica di San Marco · entra', enter: 'ingresso', poly: px(P, [[560, 1250], [700, 1090], [820, 1070], [1000, 1070], [1100, 1180], [1185, 1300], [1185, 1560], [565, 1560]]) },
-    { key: 'p-camp', item: 'campanile', label: 'Il campanile (crollato nel 1902)', poly: px(P, [[1160, 1600], [1200, 560], [1270, 520], [1330, 40], [1360, 40], [1390, 520], [1420, 560], [1440, 1600]]) }
+    { key: 'p-bas', label: 'Basilica di San Marco · entra', enter: 'ingresso', cls: 'soft', poly: px(P, [[560, 1250], [700, 1090], [820, 1070], [1000, 1070], [1100, 1180], [1185, 1300], [1185, 1560], [565, 1560]]) },
+    { key: 'p-camp', item: 'campanile', label: 'Il campanile (crollato nel 1902)', poly: px(P, [[1160, 1600], [1200, 560], [1270, 520], [1330, 40], [1360, 40], [1390, 520], [1420, 560], [1440, 1600]]) },
+    { key: 'p-cup1', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(P, 870, 1100, 1080, 1280), cls: 'soft' },
+    { key: 'p-cup2', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(P, 743, 1160, 840, 1287), cls: 'soft' },
+    { key: 'p-cup3', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(P, 1127, 1187, 1180, 1273), cls: 'soft' },
+    { key: 'p-fin', item: 'f-finestra', label: 'Il grande arco con il leone di san Marco', poly: arch(P, 813, 927, 1387, 1307) },
+    { key: 'p-loggia', item: 'f-loggia', label: 'La loggia (terrazza)', poly: rect(P, 567, 1393, 1177, 1425), cls: 'soft' },
+    { key: 'p-up1', item: 'f-up1', label: 'Lunetta superiore: Deposizione', poly: arch(P, 620, 687, 1375, 1330) },
+    { key: 'p-up2', item: 'f-up2', label: 'Lunetta superiore: Discesa al Limbo', poly: arch(P, 700, 757, 1375, 1330) },
+    { key: 'p-up3', item: 'f-up3', label: 'Lunetta superiore: Resurrezione', poly: arch(P, 973, 1033, 1375, 1330) },
+    { key: 'p-up4', item: 'f-up4', label: 'Lunetta superiore: Ascensione', poly: arch(P, 1047, 1120, 1375, 1330) },
+    { key: 'p-alipio', item: 'f-alipio', label: 'Lunetta di Sant’Alipio', poly: arch(P, 600, 680, 1487, 1423) },
+    { key: 'p-ricci', item: 'f-ricci', label: 'Lunetta della Venerazione del corpo', poly: arch(P, 697, 757, 1487, 1423) },
+    { key: 'p-giud', item: 'f-giudizio', label: 'Lunetta centrale: il Giudizio', poly: arch(P, 797, 920, 1467, 1393) },
+    { key: 'p-arrivo', item: 'f-arrivo', label: 'Lunetta dell’arrivo del corpo', poly: arch(P, 947, 1027, 1487, 1423) },
+    { key: 'p-traf', item: 'f-trafugamento', label: 'Lunetta del trafugamento', poly: arch(P, 1040, 1127, 1487, 1423) },
+    { key: 'p-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'ingresso', poly: arch(P, 830, 905, 1545, 1470) }
+  ];
+
+  /* ——— facciata nel 1831 (Quadri–Moretti, tavola IV): coordinate sull'immagine ridotta 1920×997 ——— */
+  const Q = { w: 1920, h: 997 };
+  const stampa1831 = [
+    { key: 'q-cup1', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(Q, 1022, 130, 1190, 300), cls: 'soft' },
+    { key: 'q-cup2', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(Q, 1208, 262, 1322, 340), cls: 'soft' },
+    { key: 'q-cup3', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(Q, 1625, 285, 1748, 415), cls: 'soft' },
+    { key: 'q-fin', item: 'f-finestra', label: 'Il grande arco con il leone di san Marco', poly: arch(Q, 852, 1085, 420, 215) },
+    { key: 'q-arconi', item: 'f-arco2', label: 'Portale maggiore: gli arconi', poly: arch(Q, 850, 1070, 560, 422) },
+    { key: 'q-alipio', item: 'f-alipio', label: 'Lunetta di Sant’Alipio', poly: arch(Q, 500, 650, 548, 470) },
+    { key: 'q-ricci', item: 'f-ricci', label: 'Lunetta della Venerazione del corpo', poly: arch(Q, 660, 810, 548, 470) },
+    { key: 'q-giud', item: 'f-giudizio', label: 'Lunetta centrale: il Giudizio (prima del rifacimento del 1836)', poly: arch(Q, 892, 1045, 550, 468) },
+    { key: 'q-arrivo', item: 'f-arrivo', label: 'Lunetta dell’arrivo del corpo', poly: arch(Q, 1100, 1250, 548, 472) },
+    { key: 'q-traf', item: 'f-trafugamento', label: 'Lunetta del trafugamento', poly: arch(Q, 1270, 1420, 548, 472) },
+    { key: 'q-cav1', item: 'f-cavalli', label: 'I cavalli di San Marco', poly: rect(Q, 853, 360, 932, 430) },
+    { key: 'q-cav2', item: 'f-cavalli', label: 'I cavalli di San Marco', poly: rect(Q, 1003, 360, 1080, 430) },
+    { key: 'q-loggia', item: 'f-loggia', label: 'La loggia', poly: rect(Q, 395, 436, 852, 458) },
+    { key: 'q-loggia2', item: 'f-loggia', label: 'La loggia', poly: rect(Q, 1082, 438, 1565, 462) },
+    { key: 'q-up1', item: 'f-up1', label: 'Lunetta superiore (sinistra)', poly: arch(Q, 515, 652, 400, 332) },
+    { key: 'q-up2', item: 'f-up2', label: 'Lunetta superiore', poly: arch(Q, 680, 820, 400, 335) },
+    { key: 'q-up3', item: 'f-up3', label: 'Lunetta superiore', poly: arch(Q, 1120, 1255, 400, 335) },
+    { key: 'q-up4', item: 'f-up4', label: 'Lunetta superiore (destra)', poly: arch(Q, 1295, 1425, 400, 335) },
+    { key: 'q-sm', item: 'f-sanmarco', label: 'Statua di san Marco', poly: rect(Q, 958, 98, 992, 160) },
+    { key: 'q-ed1', item: 'f-edicole', label: 'Edicole con statue', poly: rect(Q, 477, 205, 520, 400) },
+    { key: 'q-ed2', item: 'f-edicole', label: 'Edicole con statue', poly: rect(Q, 652, 208, 693, 345) },
+    { key: 'q-ed3', item: 'f-edicole', label: 'Edicole con statue', poly: rect(Q, 818, 208, 853, 345) },
+    { key: 'q-ed4', item: 'f-edicole', label: 'Edicole con statue', poly: rect(Q, 1260, 205, 1302, 345) },
+    { key: 'q-ed5', item: 'f-edicole', label: 'Edicole con statue', poly: rect(Q, 1435, 200, 1482, 345) },
+    { key: 'q-gue1', item: 'f-guerrieri', label: 'Statue sui colmi degli archi', poly: rect(Q, 575, 215, 620, 280) },
+    { key: 'q-gue2', item: 'f-guerrieri', label: 'Statue sui colmi degli archi', poly: rect(Q, 745, 210, 775, 278) },
+    { key: 'q-bando', item: 'pietra-bando', label: 'Pietra del Bando', poly: rect(Q, 1518, 660, 1558, 706) },
+    { key: 'q-pil', item: 'pilastri', label: 'Pilastri acritani', poly: rect(Q, 1692, 612, 1742, 702) },
+    { key: 'q-tetr', item: 'tetrarchi', label: 'I Tetrarchi', poly: rect(Q, 1748, 640, 1780, 692) },
+    { key: 'q-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'ingresso', poly: arch(Q, 937, 1003, 700, 592) }
   ];
 
   /* ——— facciata nel 1880–81 (fotografia Hallwyl): la lunetta centrale è il Giudizio del 1836 ——— */
@@ -377,7 +459,7 @@
   const exterior = [
     { id: 'recon', from: 800, to: 1495, kind: 'recon', title: 'Ricostruzione schematica', caption: 'Prima del 1496 non resta nessuna immagine della facciata: questo è un disegno schematico ricostruito sui dati dell’atlante.' },
     { id: 'e1496', from: 1496, to: 1722, kind: 'img', image: 'facciata1496', hot: bellini, caption: 'Gentile Bellini, 1496: la facciata con i mosaici medievali, i cavalli sulla loggia e il coronamento gotico.' },
-    { id: 'e1723', from: 1723, to: 1835, kind: 'img', image: 'piazza1723', hot: canaletto, caption: 'Canaletto, ca. 1723: la basilica vista dalla piazza, con il campanile e le Procuratie.' },
+    { id: 'e1723', from: 1723, to: 1835, kind: 'img', image: 'facciata1831', hot: stampa1831, caption: 'Quadri e Moretti, 1831: la facciata prima del rifacimento della lunetta centrale (1836), con i cavalli antichi tornati da Parigi nel 1815.' },
     { id: 'e1836', from: 1836, to: 1894, kind: 'img', image: 'hallwylBasilica', hot: hallwyl, caption: 'Fotografia, 1880–81: la facciata con la lunetta centrale rifatta nel 1836. È la più antica immagine fotografica d’insieme raccolta qui.' },
     { id: 'e1895', from: 1895, to: 1981, kind: 'img', image: 'piazza1895', hot: photochrom, view: [.5, .56, 2.1], caption: 'Fotocromia, 1890–1900: la piazza prima del crollo del campanile (1902), che qui è ancora quello antico.' },
     { id: 'e1982', from: 1982, to: 2026, kind: 'img', image: 'facciata2026', hot: oggi, caption: 'La facciata oggi. I cavalli sulla loggia sono le copie del 1982.' }
@@ -551,14 +633,82 @@
     /* — dettagli esterni — */
     cavalli: {
       title: 'I cavalli sulla loggia', sub: 'Facciata · eliotipia, 1881–93', item: 'f-cavalli', image: 'o_loggia', kmax: 5, plan: null, ext: true, next: 'angolo-tesoro',
+      nav: [{ dir: 'down', to: 'exterior', label: 'Facciata ovest' }, { dir: 'right', to: 'sud-ovest', label: 'Angolo sud-ovest e fianco sud' }],
       hot: [
         { key: 'k1', pin: [.37, .62], r: .1, label: 'Il cavallo di sinistra', t: 'Il cavallo con una zampa anteriore sollevata. Nel 1881–93 sulla loggia erano ancora gli originali: dal 1982 sono nel Museo di San Marco e qui stanno copie.' },
         { key: 'k2', pin: [.64, .50], r: .1, label: 'Il secondo cavallo', t: 'Un altro cavallo della quadriga (nella tavola se ne vedono due). Vengono da Costantinopoli e arrivarono a Venezia con il bottino del 1204.' },
         { key: 'k3', pin: [.80, .30], r: .12, label: 'La grande vetrata', t: 'Dietro i cavalli la vetrata a dischi di vetro legati a piombo: il finestrone centrale, aperto dopo l’incendio del 1419.' },
         { key: 'k4', pin: [.08, .66], r: .07, label: 'L’iscrizione', t: 'In basso a sinistra una fascia con un’iscrizione in maiuscole, qui leggibile solo in parte: due altre tavole la mostrano da vicino.' }
       ] },
+    /* — attorno alla basilica: fianco sud, angolo nord-ovest, campanile — */
+    'sud-ovest': {
+      title: 'Angolo sud-ovest e fianco sud', sub: 'Fotografia, 1876', item: 'tesoro', image: 'fiancoSud1876', kmax: 5, plan: null, ext: true,
+      nav: [{ dir: 'left', to: 'exterior', label: 'Facciata ovest' }, { dir: 'fwd', to: 'angolo-tesoro', label: 'Pilastri acritani e Tetrarchi' }],
+      hot: [
+        { key: 'a1', pin: [.20, .52], r: .08, label: 'I cavalli sulla loggia', t: 'Nel 1876 sulla loggia stavano ancora gli originali: dal 1982 sono nel Museo di San Marco e qui ci sono le copie.' },
+        { key: 'a2', pin: [.60, .30], r: .08, label: 'Le cupole sopraelevate', t: 'Calotte di legno rivestite di piombo, montate sopra le cupole in muratura: il profilo che rende la basilica riconoscibile da lontano.' },
+        { key: 'a3', pin: [.52, .62], r: .08, label: 'Porta da Mar (oggi Cappella Zen)', t: 'L’ampia arcata chiusa da una grata è l’antico ingresso solenne dal mare, murato nel 1504. Dentro, le arcate fanno da abside alla Cappella Zen.' },
+        { key: 'a4', pin: [.654, .77], r: .05, label: 'Il pilastro acritano', t: 'Pilastro scolpito a vasi e tralci, isolato davanti al battistero. Viene dalla chiesa di San Polieucto a Costantinopoli (VI sec.); il nome «acritani» nasce da una leggenda sulla vittoria di Acri (1258).' },
+        { key: 'a5', pin: [.724, .765], r: .05, label: 'Il secondo pilastro', t: 'L’altro dei due pilastri isolati, più vicino all’angolo del Tesoro.' },
+        { key: 'a6', pin: [.79, .60], r: .08, label: 'Il Tesoro e il suo muro di marmi', t: 'La parete sud del Tesoro, rivestita di marmi e rilievi «bizantini». Molte di queste presunte spoglie furono in realtà scolpite a Venezia: la città fabbricava il proprio passato orientale.' },
+        { key: 'a7', pin: [.80, .79], r: .05, label: 'I Tetrarchi', t: 'I quattro imperatori in porfido, abbracciati a coppie, murati all’angolo del Tesoro dopo il 1231. Arrivarono con il bottino del 1204.' },
+        { key: 'a8', pin: [.935, .62], r: .06, label: 'La Porta della Carta', t: 'La porta gotica di Palazzo Ducale (1438–1442), a ridosso del Tesoro.' }
+      ] },
+    'nord-ovest': {
+      title: 'Angolo nord-ovest', sub: 'Disegno di John Ruskin, metà Ottocento', item: 'f-loggia', image: 'ruskinAngolo', kmax: 4, plan: null, ext: true,
+      nav: [{ dir: 'right', to: 'exterior', label: 'Facciata ovest' }, { dir: 'fwd', to: 'portico-nord-ovest', label: 'Il portale di Sant’Alipio' }],
+      hot: [
+        { key: 'n1', pin: [.50, .22], r: .1, label: 'La balaustra della loggia', t: 'La terrazza che corre sopra l’ordine inferiore gira l’angolo e continua sul fianco nord, quello verso la Piazzetta dei Leoncini.' },
+        { key: 'n2', pin: [.64, .63], r: .1, label: 'Il cantonale', t: 'Qui la facciata gira sul fianco nord: l’angolo è un fascio di colonne con capitelli scolpiti che reggono la terrazza.' },
+        { key: 'n3', pin: [.19, .42], r: .08, label: 'Un rilievo murato', t: 'Tra gli archi sono murati rilievi di epoche diverse; presso gli angoli nord e sud si trovano quelli con le fatiche di Ercole.' },
+        { key: 'n4', pin: [.44, .47], r: .08, label: 'Tondi e formelle', t: 'Dischi di marmo e di porfido e piccole formelle scolpite sono incastrati nella muratura: il rivestimento mescola pezzi antichi e scultura nuova.' }
+      ] },
+    'portico-nord-ovest': {
+      title: 'Il portale di Sant’Alipio', sub: 'Disegno di John Ruskin, metà Ottocento', item: 'f-alipio', image: 'ruskinPorch', kmax: 4, plan: null, ext: true,
+      nav: [{ dir: 'back', to: 'nord-ovest', label: 'Angolo nord-ovest' }],
+      hot: [
+        { key: 'p1', pin: [.70, .24], r: .12, label: 'La lunetta di Sant’Alipio', t: 'Il mosaico duecentesco con la traslazione del corpo di san Marco: sullo sfondo la basilica com’era intorno al 1265, con le cupole e i cavalli già sulla loggia.' },
+        { key: 'p2', pin: [.20, .45], r: .1, label: 'Colonne e archi del portico', t: 'Gruppi di colonne con capitelli diversi reggono gli archi del portale più a nord della facciata.' }
+      ] },
+    campanile: {
+      title: 'Il campanile', sub: 'Fotocromia, 1890–1900', item: 'campanile', image: 'campanileFoto', kmax: 5, plan: null, ext: true,
+      nav: [{ dir: 'down', to: 'exterior', label: 'Facciata ovest' }, { dir: 'left', to: 'campanile-crollo', label: 'Il crollo del 1902' }, { dir: 'right', to: 'campanile-oggi', label: 'Il campanile oggi' }, { dir: 'up', to: 'campanile-disegno', label: 'Prospetto e sezione, 1831' }],
+      hot: [
+        { key: 'c1', pin: [.785, .04], r: .06, label: 'L’angelo in cima', t: 'In cima alla cuspide piramidale c’è l’arcangelo Gabriele, una statua dorata che gira come banderuola.' },
+        { key: 'c2', pin: [.785, .23], r: .07, label: 'Venezia tra i leoni', t: 'Il pannello sotto la cuspide mostra Venezia in veste di Giustizia, seduta tra due leoni.' },
+        { key: 'c3', pin: [.785, .31], r: .07, label: 'La cella campanaria', t: 'Quattro arcate per lato lasciano uscire il suono delle campane, che da qui si sentiva su tutta la città e sulla laguna.' },
+        { key: 'c4', pin: [.785, .60], r: .08, label: 'Il fusto di mattoni', t: 'Una canna di mattoni scandita da lesene e da piccole finestre, alta quasi cento metri: 98,6 m con l’angelo.' },
+        { key: 'c5', pin: [.42, .70], r: .08, label: 'La basilica sullo sfondo', t: 'La facciata ovest vista dall’altro capo della piazza, con le cupole sopraelevate e i pili con le bandiere.' }
+      ] },
+    'campanile-crollo': {
+      title: 'Il crollo del 1902', sub: 'Fotografia, 14 luglio 1902', item: 'campanile', image: 'campanile1902', kmax: 5, plan: null, ext: true,
+      nav: [{ dir: 'right', to: 'campanile', label: 'Prima del crollo' }],
+      hot: [
+        { key: 'r1', pin: [.62, .56], r: .12, label: 'Le macerie', t: 'Il campanile crollò il 14 luglio 1902, senza vittime umane. Le macerie spezzarono la Pietra del Bando e ricoprirono parte della piazza.' },
+        { key: 'r2', pin: [.90, .22], r: .08, label: 'La Loggetta', t: 'La Loggetta del Sansovino, ai piedi del campanile, fu sfondata dal crollo. Fu poi ricomposta con i frammenti recuperati.' },
+        { key: 'r3', pin: [.26, .34], r: .1, label: 'Palazzo Ducale', t: 'Sullo sfondo a sinistra l’angolo di Palazzo Ducale. Il campanile fu ricostruito «com’era e dov’era» e inaugurato il 25 aprile 1912.' }
+      ] },
+    'campanile-oggi': {
+      title: 'Il campanile oggi', sub: 'Fotografia, 29 agosto 2026', item: 'campanile', image: 'piazza2026', kmax: 5, plan: null, ext: true,
+      nav: [{ dir: 'left', to: 'campanile', label: 'Prima del crollo' }],
+      hot: [
+        { key: 'o1', pin: [.895, .38], r: .1, label: 'La torre ricostruita', t: 'Il campanile attuale è la ricostruzione del 1912: stesso fusto di mattoni con le lesene e le finestrelle, ripetuto «com’era e dov’era».' },
+        { key: 'o2', pin: [.56, .62], r: .1, label: 'Le cupole sopraelevate', t: 'Dalla piazza si vedono i profili delle cupole sopraelevate dietro la facciata.' }
+      ] },
+    'campanile-disegno': {
+      title: 'Prospetto e sezione del campanile', sub: 'Incisione, 1831', item: 'campanile', image: 'campanile1831', kmax: 5, plan: null, ext: true,
+      nav: [{ dir: 'down', to: 'campanile', label: 'La torre prima del crollo' }],
+      hot: [
+        { key: 'd1', pin: [.24, .035], r: .06, label: 'L’angelo', t: 'La statua dorata in cima alla cuspide.' },
+        { key: 'd2', pin: [.24, .42], r: .1, label: 'Il prospetto', t: 'Il lato della loggia, dal basamento con la Loggetta fino alla cuspide.' },
+        { key: 'd3', pin: [.83, .50], r: .1, label: 'La sezione', t: 'Lo spaccato mostra lo spessore dei muri e la struttura interna del fusto, con la cella campanaria e la cuspide in cima.' },
+        { key: 'd4', pin: [.49, .50], r: .08, label: 'Pianta della cella delle campane', t: 'Un quadrato con pilastri e colonne che reggono le arcate da cui esce il suono.' },
+        { key: 'd5', pin: [.49, .69], r: .08, label: 'Pianta a terra', t: 'I muri massicci del basamento attorno a un vano centrale; sotto, in tratteggio, l’ingombro della Loggetta.' },
+        { key: 'd6', pin: [.24, .88], r: .08, label: 'La Loggetta', t: 'La loggia alla base della torre, sul lato verso la basilica.' }
+      ] },
     'angolo-tesoro': {
       title: 'Pilastri acritani e Tetrarchi', sub: 'Fianco sud · fotocromia, 1890–1900', item: 'pilastri', image: 'phcColonne', kmax: 5, plan: null, ext: true, prev: 'cavalli',
+      nav: [{ dir: 'back', to: 'sud-ovest', label: 'Angolo sud-ovest e fianco sud' }],
       hot: [
         { key: 'z1', pin: [.40, .55], r: .1, label: 'Il primo pilastro acritano', t: 'Pilastro quadrato scolpito a vasi, tralci e palmette. Viene dalla chiesa di San Polieucto a Costantinopoli (VI sec.); il nome «acritani» nasce da una leggenda sulla vittoria di Acri (1258).' },
         { key: 'z2', pin: [.60, .50], r: .1, label: 'Il secondo pilastro', t: 'Il secondo pilastro, più vicino a chi guarda: sulla faccia in luce un vaso da cui escono i tralci.' },
@@ -572,17 +722,19 @@
     'atrio-genesi': 'atrio-genesi', 'atrio-noe1': 'atrio-noe1', 'atrio-noe2': 'atrio-noe2', 'atrio-abramo': 'atrio-abramo', 'atrio-giuseppe3': 'atrio-giuseppe3', 'atrio-mose': 'atrio-mose',
     'navata-nord': 'navata', pentecoste: 'pentecoste', ascensione: 'ascensione', pala: 'pala', altare: 'ciborio',
     'sp-navata': 'ingresso', 'sp-crocera': 'crociera-canaletto', 'ambone-nord': 'pulpito-navarrete', 'batt-fonte': 'battistero',
-    'f-cavalli': 'cavalli', tetrarchi: 'angolo-tesoro', pilastri: 'angolo-tesoro', 's-tetrarchi': 'angolo-tesoro', 's-pilastri': 'angolo-tesoro'
+    'f-cavalli': 'cavalli', tetrarchi: 'angolo-tesoro', pilastri: 'angolo-tesoro', 's-tetrarchi': 'angolo-tesoro', 's-pilastri': 'angolo-tesoro',
+    campanile: 'campanile', 's-tesoro': 'sud-ovest', 's-cartaporta': 'sud-ovest', 's-zen': 'sud-ovest', 'f-alipio': 'portico-nord-ovest'
   };
   /* immagini mostrate nella scheda (la prima è quella grande) */
   const itemImages = {
-    'f-alipio': ['traslazione'], 'f-giudizio': ['facciata2026', 'hallwylBasilica'], 'f-cavalli': ['o_loggia', 'o_cavallo', 'o_iscr1', 'o_iscr2', 'morettiCavallo'],
+    'f-alipio': ['lunTraslazione', 'ruskinPorch'], 'f-ricci': ['lunVenerazione'], 'f-giudizio': ['lunGiudizio2026', 'lunGiudizio1880', 'hallwylBasilica'], 'f-arrivo': ['lunArrivo'], 'f-trafugamento': ['lunTrafugamento'], 'f-cavalli': ['o_loggia', 'o_cavallo', 'o_iscr1', 'o_iscr2', 'morettiCavallo'],
     'f-up1': ['o_lun1'], 'f-up2': ['o_lun2'], 'f-up3': ['o_lun3'], 'f-up4': ['o_lun4'],
     'f-cupole': ['facciata2026', 'o_cupole1', 'o_cupole2', 'o_lanterna'], 'f-edicole': ['o_edicola'], 'f-finestra': ['o_cuspide'], 'f-sanmarco': ['o_cuspide'],
     'f-santi': ['o_rilievi'], 'f-annunc': ['o_orante', 'o_rilievi'],
     tetrarchi: ['o_tetrarchi', 'phcColonne'], 's-tetrarchi': ['o_tetrarchi', 'phcColonne'], pilastri: ['o_pilastri1', 'o_pilastri2', 'phcColonne'], 's-pilastri': ['o_pilastri1', 'o_pilastri2', 'phcColonne'],
-    'pietra-bando': ['o_pietra'], 's-bando': ['o_pietra'], 's-carmagnola': ['o_carmagnola'], 'n-trifora': ['o_trifora'], zen: ['o_tomba1'],
-    campanile: ['piazza2026', 'campanile1902', 'hallwylPiazza', 'brutailsPiazza'],
+    's-bando': ['o_pietra'], 's-carmagnola': ['o_carmagnola'], 'n-trifora': ['o_trifora'], zen: ['o_tomba1'],
+    campanile: ['campanileFoto', 'campanile1831', 'campanile1902', 'piazza2026', 'piazzetta1895', 'hallwylPiazza', 'brutailsPiazza', 'piazza1723'],
+    's-tesoro': ['fiancoSud1876'], 's-cartaporta': ['fiancoSud1876'], 's-zen': ['fiancoSud1876'], 'pietra-bando': ['o_pietra', 'fiancoSud1876'],
     'atrio-genesi': ['adamoEva'], 'atrio-noe1': ['noeVolta', 'noeArcobaleno', 'noeArca'], 'atrio-noe2': ['noeEbbrezza'], 'atrio-abramo': ['abramo'],
     'atrio-giuseppe3': ['giuseppe'], 'atrio-mose': ['esodo'],
     pentecoste: ['pentecosteDett'], ascensione: ['orante'], emmanuele: ['abacuc', 'osea', 'isaia', 'geremia'],
@@ -626,11 +778,19 @@
     { n: 'Navate e cupole', ids: ['ingresso', 'navata', 'pentecoste', 'ascensione'] },
     { n: 'Presbiterio', ids: ['ciborio', 'pala', 'pala-incisione'] },
     { n: 'Viste storiche dell’interno', ids: ['navata-canaletto', 'crociera-canaletto', 'galleria-fotocromia', 'pulpito-navarrete', 'battistero'] },
-    { n: 'Dettagli all’esterno', ids: ['cavalli', 'angolo-tesoro'] }
+    { n: 'Attorno alla basilica', ids: ['sud-ovest', 'angolo-tesoro', 'nord-ovest', 'portico-nord-ovest', 'cavalli'] },
+    { n: 'Il campanile', ids: ['campanile', 'campanile-crollo', 'campanile-oggi', 'campanile-disegno'] }
   ];
   /* le scene create dal generatore finiscono in un gruppo a parte */
   { const known = new Set(sceneGroups.flatMap(g => g.ids)), more = Object.keys(scenes).filter(k => !known.has(k) && !scenes[k].parent);
-    if (more.length) sceneGroups.splice(sceneGroups.length - 1, 0, { n: 'Altri mosaici e dettagli dell’interno', ids: more }); }
+    if (more.length) sceneGroups.splice(sceneGroups.length - 2, 0, { n: 'Altri mosaici e dettagli dell’interno', ids: more }); }
 
-  window.SM_MEDIA = { images, themes, exterior, scenes, sceneGroups, itemScene, itemImages, imageItems, imageScene, imageEpoch, home: 'e1982' };
+  /* frecce della veduta della facciata: verso i fianchi e il campanile */
+  const exteriorNav = [
+    { dir: 'left', to: 'nord-ovest', label: 'Angolo nord-ovest e fianco nord' },
+    { dir: 'right', to: 'sud-ovest', label: 'Angolo sud-ovest e fianco sud' },
+    { dir: 'up', to: 'campanile', label: 'Il campanile' }
+  ];
+
+  window.SM_MEDIA = { exteriorNav, images, themes, exterior, scenes, sceneGroups, itemScene, itemImages, imageItems, imageScene, imageEpoch, home: 'e1982' };
 })();

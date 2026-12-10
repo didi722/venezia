@@ -17,7 +17,7 @@
   function heroHTML(key) {
     const im = IM[key];
     return `<button class="cfig-b" data-lb="${esc(key)}" aria-label="Ingrandisci: ${esc(im.title)}"><img src="${esc(imgUrl(im))}" alt="${esc(im.title)}" loading="lazy" decoding="async"></button>`
-      + `<figcaption><span class="cap">${esc(credit(im))}</span> <a href="#" data-credit="${esc(key)}">crediti</a></figcaption>`;
+      + `<figcaption><a href="#" data-credit="${esc(key)}">Crediti</a></figcaption>`;
   }
   V.galleryHTML = function (it, keys) {
     keys = (keys || []).filter(k => IM[k]); if (!keys.length) return '';

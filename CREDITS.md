@@ -1,6 +1,6 @@
 # Crediti delle immagini
 
-Le 108 immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: 55 da Wikimedia Commons, 51 dall’Internet Archive, 2 foto originali dell’autore del progetto (CC0).
+Le 119 immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: 65 da Wikimedia Commons, 51 dall’Internet Archive, 3 foto originali dell’autore del progetto (CC0).
 Le pagine d’origine restano il riferimento: verifica la licenza prima di un uso editoriale.
 
 - **Tavole dell’Ongania** (eliotipie di C. Jacobi, 1881–1893, da «La Basilica di San Marco in Venezia», copia della Brigham Young University sull’Internet Archive): le tavole non hanno didascalia. Il soggetto di ogni tavola è stato identificato da noi e può essere impreciso: la nota dell’immagine lo segnala.
@@ -25,8 +25,24 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/piazza-1723.jpg`
 - Tipo: Dipinto · Canaletto (Giovanni Antonio Canal) · ca. 1723–24
 - Licenza: Pubblico dominio · Royal Collection (RCIN 405934)
-- Usata in: facciata 1723–1835
+- Usata in: scheda «Campanile di San Marco»
 - Fonte: https://commons.wikimedia.org/wiki/File:Canaletto_(Venice_1697-Venice_1768)_-_Piazza_San_Marco_looking_East_towards_the_Basilica_and_the_Campanile_-_RCIN_405934_-_Royal_Collection.jpg
+
+#### Il campanile di San Marco: prospetto, sezione e piante (tavola XII)
+- File: `assets/img/san-marco/campanile-1831.jpg`
+- Tipo: Incisione · Dionisio Moretti · 1831
+- Licenza: Pubblico dominio · da «Pianta, prospetti… di Piazza San Marco» (Quadri–Moretti)
+- Nota: Prospetto del lato della loggia, spaccato, pianta della cella delle campane e pianta a terra: la torre com’era prima del crollo del 1902.
+- Usata in: scheda «Campanile di San Marco»; scena «Prospetto e sezione del campanile»
+- Fonte: https://commons.wikimedia.org/wiki/File:Quadri-Moretti%2C_Piazza_San_Marco_(1831)%2C_12.jpg
+
+#### La basilica di San Marco, facciata ovest (tavola IV)
+- File: `assets/img/san-marco/facciata-1831.jpg`
+- Tipo: Incisione · Dionisio Moretti · 1831
+- Licenza: Pubblico dominio · da «Pianta, prospetti… di Piazza San Marco» (Quadri–Moretti)
+- Nota: Le scritte in basso nominano ciò che sta attorno: Piazzetta dei Leoni, Patriarcato, chiesa di San Basso, Pietra del Bando, gruppo di porfido, colonne acritane.
+- Usata in: facciata 1723–1835
+- Fonte: https://commons.wikimedia.org/wiki/File:Quadri-Moretti%2C_Piazza_San_Marco_(1831)%2C_04.jpg
 
 #### La Piazzetta e San Marco
 - File: `assets/img/san-marco/ruskin-1835.jpg`
@@ -41,7 +57,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Disegno · John Ruskin · metà XIX sec.
 - Licenza: Pubblico dominio
 - Nota: Titolo su Commons: «North West Porch of St Mark».
-- Usata in: solo in Fototeca
+- Usata in: scheda «Lunetta della Porta di Sant’Alipio»; scena «Il portale di Sant’Alipio»
 - Fonte: https://commons.wikimedia.org/wiki/File:North_West_Porch_of_St_Mark.jpg
 
 #### L’angolo nord-ovest della facciata
@@ -49,8 +65,16 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Disegno · John Ruskin · metà XIX sec.
 - Licenza: Pubblico dominio
 - Nota: Titolo su Commons: «North West Angle of the façade St Mark».
-- Usata in: solo in Fototeca
+- Usata in: scena «Angolo nord-ovest»
 - Fonte: https://commons.wikimedia.org/wiki/File:North_West_Angle_of_the_fa%C3%A7ade_St_Mark_Ruskin.jpg
+
+#### L’angolo sud-ovest e il fianco sud, con Palazzo Ducale
+- File: `assets/img/san-marco/fianco-sud-1876.jpg`
+- Tipo: Fotografia · Autore ignoto · 1876
+- Licenza: Pubblico dominio · Cornell University Library (Flickr Commons: «nessuna restrizione»)
+- Nota: Titolo originale: «Venice. Southern Façade of St. Mark’s Cathedral and the Doge’s Palace». Fotografia all’albumina; a destra l’angolo di Palazzo Ducale con la Porta della Carta.
+- Usata in: scheda «Il Tesoro e il suo «muro dei trofei»»; scheda «Porta della Carta»; scheda «Porta da Mar (oggi Cappella Zen)»; scheda «Pietra del Bando»; scena «Angolo sud-ovest e fianco sud»
+- Fonte: https://commons.wikimedia.org/wiki/File:Venice._Southern_Fa%C3%A7ade_of_St._Mark's_Cathedral_and_the_Doge's_Palace_(3611946110).jpg
 
 #### Il fianco sud
 - File: `assets/img/san-marco/ruskin-fianco-sud.jpg`
@@ -100,6 +124,30 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Usata in: scheda «Tetrarchi»; scheda «Tetrarchi»; scheda «Pilastri acritani»; scheda «Pilastri acritani»; scena «Pilastri acritani e Tetrarchi»
 - Fonte: https://commons.wikimedia.org/wiki/File:Columns_of_St._Mark's_Church%2C_Venice%2C_Italy-LCCN2001701001.jpg
 
+#### La facciata dall’angolo sud-ovest della piazza
+- File: `assets/img/san-marco/angolo-sud-fotocromia.jpg`
+- Tipo: Fotocromia · Photochrom Print Collection · tra il 1890 e il 1900
+- Licenza: Pubblico dominio · Library of Congress (LCCN 2001701080)
+- Nota: Titolo su Commons: «Clock tower, St. Mark’s, and Doges’ Palace, Piazzetta di San Marco». A sinistra la Torre dell’Orologio, a destra Palazzo Ducale. Ritaglio dei bordi.
+- Usata in: solo in Fototeca
+- Fonte: https://commons.wikimedia.org/wiki/File:Clock_tower%2C_St._Mark's%2C_and_Doges'_Palace%2C_Piazzetta_di_San_Marco%2C_Venice%2C_Italy-LCCN2001701080.jpg
+
+#### La Piazzetta e il campanile dal bacino
+- File: `assets/img/san-marco/piazzetta-fotocromia.jpg`
+- Tipo: Fotocromia · Photochrom Print Collection · tra il 1890 e il 1900
+- Licenza: Pubblico dominio · Library of Congress (LCCN 2001701008)
+- Nota: Titolo su Commons: «St. Mark’s Place with campanile»; nella stampa: «Piazzetta di San Marco». A sinistra il campanile antico, a destra Palazzo Ducale, in fondo la basilica. Ritaglio dei bordi.
+- Usata in: scheda «Campanile di San Marco»
+- Fonte: https://commons.wikimedia.org/wiki/File:St._Mark's_Place_with_campanile%2C_Venice%2C_Italy-LCCN2001701008.jpg
+
+#### Piazza San Marco con il campanile
+- File: `assets/img/san-marco/campanile-fotocromia.jpg`
+- Tipo: Fotocromia · Photochrom Print Collection · tra il 1890 e il 1900
+- Licenza: Pubblico dominio · Library of Congress (LCCN 2001701007)
+- Nota: Titolo originale: «St. Mark’s Place, with campanile». Il campanile è quello antico, crollato nel 1902. Ritaglio dei bordi.
+- Usata in: scheda «Campanile di San Marco»; scena «Il campanile»
+- Fonte: https://commons.wikimedia.org/wiki/File:St._Mark's_Place%2C_with_campanile%2C_Venice%2C_Italy-LCCN2001701007.jpg
+
 #### La piazza con il campanile e la basilica sullo sfondo
 - File: `assets/img/san-marco/brutails-piazza.jpg`
 - Tipo: Fotografia · Jean-Auguste Brutails · n. d. (prima del 1902)
@@ -112,23 +160,23 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - File: `assets/img/san-marco/campanile-1902.jpg`
 - Tipo: Fotografia · Autore ignoto · 14 luglio 1902
 - Licenza: Pubblico dominio
-- Usata in: scheda «Campanile di San Marco»
+- Usata in: scheda «Campanile di San Marco»; scena «Il crollo del 1902»
 - Fonte: https://commons.wikimedia.org/wiki/File:Ruins_of_St_Mark's_Campanile.jpg
 
 #### La basilica e il campanile dalla piazza, oggi
 - File: `assets/img/san-marco/piazza-2026.jpg`
 - Tipo: Fotografia · Davide Tomio · 29 agosto 2026
 - Licenza: CC0 · Foto originale del progetto
-- Nota: Le persone riconoscibili in primo piano sono state sfocate.
-- Usata in: scheda «Campanile di San Marco»
+- Nota: Ritaglio: tolta la fascia di piazza in primo piano.
+- Usata in: scheda «Campanile di San Marco»; scena «Il campanile oggi»
 - Fonte: https://github.com/didi722/venezia/tree/main/assets/img/san-marco
 
 #### La facciata di San Marco oggi
 - File: `assets/img/san-marco/facciata-2026.jpg`
 - Tipo: Fotografia · Davide Tomio · 29 agosto 2026
 - Licenza: CC0 · Foto originale del progetto
-- Nota: Le persone riconoscibili in primo piano sono state sfocate. I cavalli sulla loggia sono le copie del 1982.
-- Usata in: scheda «Lunetta centrale: Giudizio universale»; scheda «Cupole sopraelevate»; facciata 1982–2026
+- Nota: Ritaglio: tolta la fascia di piazza in primo piano. I cavalli sulla loggia sono le copie del 1982.
+- Usata in: scheda «Cupole sopraelevate»; facciata 1982–2026
 - Fonte: https://github.com/didi722/venezia/tree/main/assets/img/san-marco
 
 ### Scultura e dettagli esterni
@@ -501,12 +549,13 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Usata in: scheda «Cupolino di Mosè»; scena «Cupolino di Mosè»
 - Fonte: https://commons.wikimedia.org/wiki/File:Byzantinischer_Mosaizist_des_13._Jahrhunderts_001.jpg
 
-#### Traslazione del corpo di san Marco nella basilica (particolare)
+#### Lunetta di Sant’Alipio: la traslazione del corpo di san Marco nella basilica
 - File: `assets/img/san-marco/lunetta-traslazione.jpg`
-- Tipo: Mosaico · Maestranze musive (ignote) · ca. 1260
-- Licenza: Pubblico dominio · Web Gallery of Art (WGA 16273)
+- Tipo: Fotografia · Marie-Lan Nguyen (Jastrow) · mosaico ca. 1265–1270; foto 2013
+- Licenza: Pubblico dominio · Wikimedia Commons
+- Nota: Il solo mosaico medievale rimasto sulla facciata: dietro la processione la basilica com’era nel Duecento. L’iscrizione in latino corre lungo l’arco.
 - Usata in: scheda «Lunetta della Porta di Sant’Alipio»
-- Fonte: https://commons.wikimedia.org/wiki/File:Unknown_artist_-_Translation_of_the_Body_of_St_Mark_to_the_Basilica_(detail)_-_WGA16273.jpg
+- Fonte: https://commons.wikimedia.org/wiki/File:Transportation_of_the_body_of_St_Mark_-_St_Mark's_Basilica_n01.jpg
 
 #### Il banchetto di Erode e il martirio del Battista (battistero)
 - File: `assets/img/san-marco/battistero-erode-salome.jpg`
@@ -514,6 +563,46 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Licenza: Pubblico dominio · Web Gallery of Art (WGA 16286)
 - Usata in: scheda «Battistero: campata del fonte»
 - Fonte: https://commons.wikimedia.org/wiki/File:Unknown_artist_-_Martyrdom_of_St_John_the_Baptist_-_WGA16286.jpg
+
+#### Lunetta del trafugamento del corpo di san Marco da Alessandria
+- File: `assets/img/san-marco/lunetta-trafugamento.jpg`
+- Tipo: Fotografia · Gary Houston · mosaico 1660; foto 27 maggio 2005
+- Licenza: CC0 · Wikimedia Commons
+- Nota: Il corpo è nascosto sotto la carne di maiale: le guardie musulmane si ritraggono. Il soggetto è identificato da noi.
+- Usata in: scheda «Lunetta: il trafugamento da Alessandria»
+- Fonte: https://commons.wikimedia.org/wiki/File:Mosaic-St-Marks-20050527-003.jpg
+
+#### Lunetta dell’arrivo del corpo di san Marco a Venezia
+- File: `assets/img/san-marco/lunetta-arrivo.jpg`
+- Tipo: Fotografia · Jean-Pol Grandmont · mosaico 1660; foto 2014
+- Licenza: Pubblico dominio · Wikimedia Commons
+- Nota: Il soggetto è identificato dalla posizione (quarto portale da sinistra), non dalla didascalia del file.
+- Usata in: scheda «Lunetta: l’arrivo del corpo a Venezia»
+- Fonte: https://commons.wikimedia.org/wiki/File:0_Venise%2C_mosa%C3%AFque_ext%C3%A9rieure_de_la_basilique_Saint-Marc.JPG
+
+#### Lunetta della Venerazione del corpo di san Marco
+- File: `assets/img/san-marco/lunetta-venerazione.jpg`
+- Tipo: Fotografia · Marie-Lan Nguyen (Jastrow) · mosaico 1728; foto 2013
+- Licenza: Pubblico dominio · Wikimedia Commons
+- Nota: Cartone di Sebastiano Ricci, mosaico di Leopoldo dal Pozzo.
+- Usata in: scheda «Lunetta: la Venerazione del corpo»
+- Fonte: https://commons.wikimedia.org/wiki/File:St_Mark_venerated_by_Venetian_magistrates_St_Mark's_Basilica_n01.jpg
+
+#### Lunetta centrale: il Giudizio universale, come appariva nel 1880
+- File: `assets/img/san-marco/lunetta-giudizio-1880.jpg`
+- Tipo: Fotografia · Autore ignoto · 1880–1881
+- Licenza: Pubblico dominio · Hallwylska museet, Stoccolma (inv. 103010)
+- Nota: Particolare ingrandito dalla fotografia d’insieme della facciata; il palo di una bandiera attraversa l’immagine.
+- Usata in: scheda «Lunetta centrale: Giudizio universale»
+- Fonte: https://commons.wikimedia.org/wiki/File:Fotografi_av_Basilica_S._Marco_i_Venedig_-_Hallwylska_museet_-_103010.tif
+
+#### Lunetta centrale: il Giudizio universale
+- File: `assets/img/san-marco/lunetta-giudizio-2026.jpg`
+- Tipo: Fotografia · Davide Tomio · 29 agosto 2026
+- Licenza: CC0 · Foto originale del progetto
+- Nota: Particolare ingrandito dalla fotografia della facciata: la risoluzione è quella di una veduta d’insieme. Mosaico del 1836 su cartone di Lattanzio Querena.
+- Usata in: scheda «Lunetta centrale: Giudizio universale»
+- Fonte: https://github.com/didi722/venezia/tree/main/assets/img/san-marco
 
 ### Interni, arredi e vedute
 

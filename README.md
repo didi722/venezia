@@ -13,12 +13,12 @@ python3 -m http.server 8000
 
 ## Cosa c'è in San Marco
 
-- **Esterno**: la facciata come immagini d'epoca di pubblico dominio con aree cliccabili: Bellini 1496, Canaletto 1723, fotografia Hallwyl 1880–81 (con 37 aree: lunette, cavalli, edicole, statue, pili…), fotocromia 1895 e una fotografia del 29 agosto 2026 (la facciata di oggi, con 27 aree). Prima del 1496 resta uno schema ricostruttivo. Dal portale si **entra** con un'animazione.
-- **Interno**: 30 viste esplorabili (zoom, pan, punti numerati). Dal portale si entra nella veduta d'insieme dall'ingresso (fotografia Tupper, 1891–94) e ci si sposta con **frecce direzionali** etichettate: indietro nell'atrio, avanti verso la navata centrale, a sinistra e a destra nelle navate, su alla galleria. Da ogni veduta i punti numerati portano alle cupole, ai mosaici e agli altari: atrio (Creazione, Noè, Abramo, Giuseppe, Mosè), Pentecoste, Ascensione, Emmanuele, ciborio, Pala d'Oro (fotografia a colori del 2005 e incisione del 1831), viste storiche (Canaletto, fotocromia, Navarrete, il battistero di Stuart Smith). Ogni elemento dell'interno che ha un'immagine compare sulla pianta con la fotocamera.
-- **Dettagli all'esterno**: i cavalli sulla loggia, i pilastri acritani e i Tetrarchi come scene a parte.
-- **Fototeca**: tutte le **108 immagini**, per tema o per data, con filtro testuale. Ogni immagine si apre in un lightbox con zoom, scorrimento (frecce, trascinamento, swipe) e collegamenti alla scheda, alla scena o all'epoca della facciata in cui compare.
-- **Schede** con fonti e galleria di miniature (45 elementi hanno immagini), ricerca, indice, crediti per ogni immagine.
-- **Pianta**: la pianta di studio completa (volte, pianta a terra, esterno, tre prospetti), con quiz.
+- **Esterno**: la facciata come immagini d'epoca di pubblico dominio con aree cliccabili: Bellini 1496, la tavola di Quadri e Moretti del 1831 (30 aree), la fotografia Hallwyl 1880–81 (37 aree: lunette, cavalli, edicole, statue, pili…), la fotocromia 1895 (17 aree) e una fotografia del 29 agosto 2026 (la facciata di oggi, con 27 aree). Prima del 1496 resta uno schema ricostruttivo. Dal portale si **entra** con un'animazione. Dalla facciata si passa con **frecce** all'angolo nord-ovest e al portico di Sant'Alipio (disegni di Ruskin), all'angolo sud-ovest e al fianco sud (fotografia del 1876) e al campanile (fotocromia, crollo del 1902, oggi, tavola del 1831).
+- **Interno**: 28 viste esplorabili (zoom, pan, punti numerati). Dal portale si entra nella veduta d'insieme dall'ingresso (fotografia Tupper, 1891–94) e ci si sposta con **frecce direzionali** etichettate: indietro nell'atrio, avanti verso la navata centrale, a sinistra e a destra nelle navate, su alla galleria. Da ogni veduta i punti numerati portano alle cupole, ai mosaici e agli altari: atrio (Creazione, Noè, Abramo, Giuseppe, Mosè), Pentecoste, Ascensione, Emmanuele, ciborio, Pala d'Oro (fotografia a colori del 2005 e incisione del 1831), viste storiche (Canaletto, fotocromia, Navarrete, il battistero di Stuart Smith). Ogni elemento dell'interno che ha un'immagine compare sulla pianta con la fotocamera.
+- **Attorno alla basilica e il campanile**: 9 viste esterne a parte (angoli nord-ovest e sud-ovest, portico di Sant'Alipio, cavalli sulla loggia, pilastri acritani e Tetrarchi, quattro viste del campanile), con punti numerati e frecce.
+- **Fototeca**: tutte le **119 immagini**, per tema o per data, con filtro testuale. Ogni immagine si apre in un lightbox con zoom, scorrimento (frecce, trascinamento, swipe) e collegamenti alla scheda, alla scena o all'epoca della facciata in cui compare.
+- **Schede** con fonti e galleria di miniature (51 elementi hanno immagini; le cinque lunette della facciata mostrano la propria immagine), ricerca, indice, crediti per ogni immagine.
+- **Pianta**: la pianta di studio completa (volte, pianta a terra, esterno, tre prospetti).
 - **Barra del tempo** continua dall'828 a oggi: pianta e facciata cambiano in tempo reale; i muri si disegnano progressivamente. `Spazio` riproduce, `[` e `]` saltano tra gli eventi, `Esc` esce. Dentro una veduta la barra diventa quella dell'elemento mostrato, con le sue date (anche una sola).
 - **Schermo intero** dai comandi in basso a destra della veduta (anche con il tasto `F`).
 
@@ -26,8 +26,8 @@ python3 -m http.server 8000
 
 Tutte di pubblico dominio (o CC0), con autore, data, licenza e link alla pagina d'origine in [`CREDITS.md`](CREDITS.md) e nel pannello «Crediti» del sito.
 
-- **Foto originali** (2, CC0): la facciata e la piazza fotografate il 29 agosto 2026 da Davide Tomio; le persone riconoscibili sono sfocate.
-- **Wikimedia Commons** (55): dipinti (Bellini, Canaletto, Guardi, Navarrete, Stuart Smith…), fotografie d'epoca (Hallwyl, Tupper, fotocromie della Library of Congress, Brass), disegni di Ruskin, mosaici da Web Gallery of Art e Commons.
+- **Foto originali** (3, CC0): la facciata e la piazza fotografate il 29 agosto 2026 da Davide Tomio, ritagliate sopra la fascia di piazza in primo piano, e un ingrandimento della lunetta centrale da una di esse.
+- **Wikimedia Commons** (65): dipinti (Bellini, Canaletto, Guardi, Navarrete, Stuart Smith…), fotografie d'epoca (Hallwyl, Tupper, fotocromie della Library of Congress, Brass, il fianco sud del 1876 della Cornell University Library), disegni di Ruskin, la tavola di Quadri e Moretti (1831), mosaici da Web Gallery of Art e Commons, fotografie delle lunette della facciata.
 - **Internet Archive** (51): le eliotipie di C. Jacobi (1881–93) e le cromolitografie del pavimento da Ferdinando Ongania (a cura di), *La Basilica di San Marco in Venezia* (copia della Brigham Young University). Le tavole **non hanno didascalia**: il soggetto di ciascuna è identificato da noi e la nota dell'immagine lo dice.
 
 ## Struttura
@@ -69,5 +69,7 @@ Copia `san-marco/` e `data/san-marco/`, sostituisci i dati. `viewer.js`, `galler
 - Pianta e prospetti sono **schemi ricostruttivi**, non rilievi. Le aree e i punti sulle immagini sono posizionati a mano e approssimati. Le fotografie d'epoca dell'interno sono poche: la veduta d'insieme usa una fotografia del 1891–94, le altre viste sono dipinti, incisioni e tavole a stampa; la Pala d'Oro a colori è una veduta obliqua che non mostra tutta la pala.
 - Solo immagini di pubblico dominio o CC0. La fotografia di oggi vale per tutto il periodo dal 1982 (copie dei cavalli); tra il 1902 e il 1981 si vede ancora la fotocromia. Molte cupole e volte hanno solo la scheda.
 - Le date di alcuni dipinti e mosaici sono quelle della scheda d'origine, a volte approssimate al secolo. Per alcune immagini la licenza è «secondo Wikimedia Commons»: fa fede la pagina d'origine.
-- 18 immagini (disegni di Ruskin e dettagli scultorei dell'Ongania) non sono collegate a una scheda o a una scena: si trovano solo nella Fototeca.
+- 17 immagini (disegni di Ruskin, dettagli scultorei dell'Ongania, una fotocromia dell'angolo sud) non sono collegate a una scheda o a una scena: si trovano solo nella Fototeca.
+- Del fianco nord non ho trovato immagini libere adatte: l'angolo nord-ovest è mostrato con i disegni di Ruskin. Il fianco sud viene da una fotografia del 1876 (Cornell University Library, «no restrictions»).
+- Le fotografie delle lunette (Traslazione, Venerazione, arrivo, trafugamento) sono assegnate alle lunette per posizione; la lunetta centrale (Giudizio universale, rifatta nel 1836) ha solo ingrandimenti della foto del 2026 e della fotografia del 1880.
 - I contenuti testuali vengono dal prototipo iniziale (`data.js`) e vanno verificati sulle fonti citate prima di una pubblicazione.
