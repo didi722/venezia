@@ -6,6 +6,7 @@
 (function () {
   'use strict';
   const IMG = 'assets/img/san-marco/';
+  const OWN = 'https://github.com/didi722/venezia/tree/main/assets/img/san-marco';
   const COMMONS = t => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(t.replace(/ /g, '_'));
   /* Commons: licenza di default + pagina del file */
   const CM = (title, o) => Object.assign({ license: 'Pubblico dominio', source: COMMONS(title) }, o);
@@ -42,6 +43,14 @@
       title: 'Concerto di domenica in piazza San Marco', author: 'Photochrom Print Collection', date: 'tra il 1890 e il 1900', license: 'Pubblico dominio',
       holder: 'Library of Congress (LCCN 2001701002)', source: COMMONS('Concert in St. Mark\'s Place, Venice, Italy-LCCN2001701002.jpg'),
       note: 'Ritaglio dei bordi. Il campanile è quello poi crollato nel 1902.' },
+    facciata2026: { file: 'facciata-2026.jpg', w: 2000, h: 1333, year: 2026, kind: 'Fotografia', theme: 'fac',
+      title: 'La facciata di San Marco oggi', author: 'Davide Tomio', date: '29 agosto 2026', license: 'CC0',
+      holder: 'Foto originale del progetto', source: OWN,
+      note: 'Le persone riconoscibili in primo piano sono state sfocate. I cavalli sulla loggia sono le copie del 1982.' },
+    piazza2026: { file: 'piazza-2026.jpg', w: 2000, h: 1333, year: 2026, kind: 'Fotografia', theme: 'fac',
+      title: 'La basilica e il campanile dalla piazza, oggi', author: 'Davide Tomio', date: '29 agosto 2026', license: 'CC0',
+      holder: 'Foto originale del progetto', source: OWN,
+      note: 'Le persone riconoscibili in primo piano sono state sfocate.' },
     genesi: { file: 'cupola-genesi.jpg', w: 850, h: 870, year: 1225, kind: 'Mosaico', theme: 'mos',
       title: 'Cupola della Creazione (Genesi), atrio', author: 'Maestranze musive veneziane (ignote)', date: 'ca. 1210–1230', license: 'Pubblico dominio',
       holder: 'Web Gallery of Art (WGA 16274)', source: COMMONS('Unknown artist - Cupola of Genesis - WGA16274.jpg') },
@@ -229,7 +238,8 @@
   for (const k in images) {
     const im = images[k];
     im.id = k; im.src = IMG + im.file; im.thumb = IMG + 't/' + im.file;
-    im.via = /archive\.org/.test(im.source) ? 'Internet Archive' : 'Wikimedia Commons';
+    im.via = /archive\.org/.test(im.source) ? 'Internet Archive' : im.source === OWN ? 'Foto originale' : 'Wikimedia Commons';
+    im.srcLabel = { 'Internet Archive': 'Tavola su Internet Archive', 'Foto originale': 'File nel repository', 'Wikimedia Commons': 'Pagina su Commons' }[im.via];
     im.lic = [im.license, im.holder].filter(x => x && x !== '—').join(' · '); // licenza · detentore (senza trattini)
   }
 
@@ -327,13 +337,46 @@
     { key: 'h-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'atrio-genesi', poly: arch(H, 866, 960, 1162, 990) }
   ];
 
+  /* ——— facciata oggi (foto dell'autore, 29 agosto 2026) ——— */
+  const T = images.facciata2026;
+  const oggi = [
+    { key: 't-cup1', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(T, 1050, 385, 1435, 660), cls: 'soft' },
+    { key: 't-cup2', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(T, 720, 515, 965, 680), cls: 'soft' },
+    { key: 't-cup3', item: 'f-cupole', label: 'Le cupole sopraelevate', poly: rect(T, 1580, 490, 1835, 690), cls: 'soft' },
+    { key: 't-fin', item: 'f-finestra', label: 'Il grande arco con il leone di san Marco', poly: arch(T, 925, 1175, 812, 685) },
+    { key: 't-arconi', item: 'f-arco2', label: 'Portale maggiore: gli arconi', poly: arch(T, 905, 1180, 1040, 875) },
+    { key: 't-alipio', item: 'f-alipio', label: 'Lunetta di Sant’Alipio', poly: arch(T, 465, 625, 1035, 962) },
+    { key: 't-ricci', item: 'f-ricci', label: 'Lunetta della Venerazione del corpo', poly: arch(T, 655, 825, 1035, 962) },
+    { key: 't-giud', item: 'f-giudizio', label: 'Lunetta centrale: il Giudizio', poly: arch(T, 920, 1145, 1035, 915) },
+    { key: 't-arrivo', item: 'f-arrivo', label: 'Lunetta dell’arrivo del corpo', poly: arch(T, 1245, 1405, 1035, 962) },
+    { key: 't-traf', item: 'f-trafugamento', label: 'Lunetta del trafugamento', poly: arch(T, 1445, 1625, 1035, 962) },
+    { key: 't-cavalli', item: 'f-cavalli', label: 'I cavalli di San Marco (copie)', poly: rect(T, 900, 805, 1180, 870) },
+    { key: 't-loggia', item: 'f-loggia', label: 'La loggia', poly: rect(T, 330, 890, 900, 918) },
+    { key: 't-loggia2', item: 'f-loggia', label: 'La loggia', poly: rect(T, 1145, 890, 1800, 918) },
+    { key: 't-up1', item: 'f-up1', label: 'Lunetta superiore (sinistra)', poly: arch(T, 505, 645, 812, 742) },
+    { key: 't-up2', item: 'f-up2', label: 'Lunetta superiore', poly: arch(T, 695, 850, 812, 742) },
+    { key: 't-up3', item: 'f-up3', label: 'Lunetta superiore', poly: arch(T, 1240, 1405, 812, 735) },
+    { key: 't-up4', item: 'f-up4', label: 'Lunetta superiore (destra)', poly: arch(T, 1450, 1605, 812, 735) },
+    { key: 't-sm', item: 'f-sanmarco', label: 'Statua di san Marco', poly: rect(T, 1030, 405, 1068, 485) },
+    { key: 't-ed1', item: 'f-edicole', label: 'Edicole con statue', poly: rect(T, 438, 600, 500, 745) },
+    { key: 't-ed2', item: 'f-edicole', label: 'Edicole con statue', poly: rect(T, 628, 590, 692, 745) },
+    { key: 't-ed3', item: 'f-edicole', label: 'Edicole con statue', poly: rect(T, 1205, 630, 1252, 728) },
+    { key: 't-ed4', item: 'f-edicole', label: 'Edicole con statue', poly: rect(T, 1410, 632, 1462, 732) },
+    { key: 't-ed5', item: 'f-edicole', label: 'Edicole con statue', poly: rect(T, 1640, 625, 1700, 735) },
+    { key: 't-pili1', item: 'pili', label: 'Pili portastendardo', poly: rect(T, 398, 1090, 440, 1190) },
+    { key: 't-pili2', item: 'pili', label: 'Pili portastendardo', poly: rect(T, 858, 1090, 895, 1195) },
+    { key: 't-pili3', item: 'pili', label: 'Pili portastendardo', poly: rect(T, 1316, 1095, 1356, 1198) },
+    { key: 't-enter', item: 'f-porta', label: 'Entra nella basilica', enter: 'atrio-genesi', poly: arch(T, 985, 1095, 1190, 1045) }
+  ];
+
   /* ——— scene esterne in ordine di epoca: la prima valida per l'anno vince ——— */
   const exterior = [
     { id: 'recon', from: 800, to: 1495, kind: 'recon', title: 'Ricostruzione schematica', caption: 'Prima del 1496 non resta nessuna immagine della facciata: questo è un disegno schematico ricostruito sui dati dell’atlante.' },
     { id: 'e1496', from: 1496, to: 1722, kind: 'img', image: 'facciata1496', hot: bellini, caption: 'Gentile Bellini, 1496: la facciata con i mosaici medievali, i cavalli sulla loggia e il coronamento gotico.' },
     { id: 'e1723', from: 1723, to: 1835, kind: 'img', image: 'piazza1723', hot: canaletto, caption: 'Canaletto, ca. 1723: la basilica vista dalla piazza, con il campanile e le Procuratie.' },
     { id: 'e1836', from: 1836, to: 1894, kind: 'img', image: 'hallwylBasilica', hot: hallwyl, caption: 'Fotografia, 1880–81: la facciata con la lunetta centrale rifatta nel 1836. È la più antica immagine fotografica d’insieme raccolta qui.' },
-    { id: 'e1895', from: 1895, to: 2026, kind: 'img', image: 'piazza1895', hot: photochrom, view: [.5, .56, 2.1], caption: 'Fotocromia, 1890–1900: l’immagine fotografica libera più recente. Il campanile qui è ancora quello crollato nel 1902.' }
+    { id: 'e1895', from: 1895, to: 1981, kind: 'img', image: 'piazza1895', hot: photochrom, view: [.5, .56, 2.1], caption: 'Fotocromia, 1890–1900: la piazza prima del crollo del campanile (1902), che qui è ancora quello antico.' },
+    { id: 'e1982', from: 1982, to: 2026, kind: 'img', image: 'facciata2026', hot: oggi, caption: 'Fotografia di Davide Tomio, 29 agosto 2026: la facciata oggi. I cavalli sulla loggia sono le copie del 1982.' }
   ];
 
   /* ——— scene fotografiche ———
@@ -490,13 +533,13 @@
   };
   /* immagini mostrate nella scheda (la prima è quella grande) */
   const itemImages = {
-    'f-alipio': ['traslazione'], 'f-giudizio': ['hallwylBasilica'], 'f-cavalli': ['o_loggia', 'o_cavallo', 'o_iscr1', 'o_iscr2', 'morettiCavallo'],
+    'f-alipio': ['traslazione'], 'f-giudizio': ['facciata2026', 'hallwylBasilica'], 'f-cavalli': ['o_loggia', 'o_cavallo', 'o_iscr1', 'o_iscr2', 'morettiCavallo'],
     'f-up1': ['o_lun1'], 'f-up2': ['o_lun2'], 'f-up3': ['o_lun3'], 'f-up4': ['o_lun4'],
-    'f-cupole': ['o_cupole1', 'o_cupole2', 'o_lanterna'], 'f-edicole': ['o_edicola'], 'f-finestra': ['o_cuspide'], 'f-sanmarco': ['o_cuspide'],
+    'f-cupole': ['facciata2026', 'o_cupole1', 'o_cupole2', 'o_lanterna'], 'f-edicole': ['o_edicola'], 'f-finestra': ['o_cuspide'], 'f-sanmarco': ['o_cuspide'],
     'f-santi': ['o_rilievi'], 'f-annunc': ['o_orante', 'o_rilievi'],
     tetrarchi: ['o_tetrarchi', 'phcColonne'], 's-tetrarchi': ['o_tetrarchi', 'phcColonne'], pilastri: ['o_pilastri1', 'o_pilastri2', 'phcColonne'], 's-pilastri': ['o_pilastri1', 'o_pilastri2', 'phcColonne'],
     'pietra-bando': ['o_pietra'], 's-bando': ['o_pietra'], 's-carmagnola': ['o_carmagnola'], 'n-trifora': ['o_trifora'], zen: ['o_tomba1'],
-    campanile: ['campanile1902', 'hallwylPiazza', 'brutailsPiazza'],
+    campanile: ['piazza2026', 'campanile1902', 'hallwylPiazza', 'brutailsPiazza'],
     'atrio-genesi': ['adamoEva'], 'atrio-noe1': ['noeVolta', 'noeArcobaleno', 'noeArca'], 'atrio-noe2': ['noeEbbrezza'], 'atrio-abramo': ['abramo'],
     'atrio-giuseppe3': ['giuseppe'], 'atrio-mose': ['esodo'],
     pentecoste: ['pentecosteDett'], ascensione: ['orante'], emmanuele: ['abacuc', 'osea', 'isaia', 'geremia'],
@@ -522,5 +565,5 @@
     { n: 'Dettagli all’esterno', ids: ['cavalli', 'angolo-tesoro'] }
   ];
 
-  window.SM_MEDIA = { images, themes, exterior, scenes, sceneGroups, itemScene, itemImages, imageItems, imageScene, imageEpoch, home: 'e1895' };
+  window.SM_MEDIA = { images, themes, exterior, scenes, sceneGroups, itemScene, itemImages, imageItems, imageScene, imageEpoch, home: 'e1982' };
 })();

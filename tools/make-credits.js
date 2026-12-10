@@ -5,11 +5,11 @@ const ctx = { window: {} }; vm.createContext(ctx);
 for (const f of ['data.js', 'media.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '../data/san-marco', f), 'utf8'), ctx);
 const M = ctx.window.SM_MEDIA, BY = Object.fromEntries(ctx.window.SM.it.map(i => [i.id, i]));
 const ims = Object.values(M.images);
-const nIA = ims.filter(i => i.via === 'Internet Archive').length;
+const nIA = ims.filter(i => i.via === 'Internet Archive').length, nOwn = ims.filter(i => i.via === 'Foto originale').length;
 
 let out = `# Crediti delle immagini
 
-Le ${ims.length} immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: ${ims.length - nIA} da Wikimedia Commons, ${nIA} dall’Internet Archive.
+Le ${ims.length} immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: ${ims.length - nIA - nOwn} da Wikimedia Commons, ${nIA} dall’Internet Archive, ${nOwn} foto originali dell’autore del progetto (CC0).
 Le pagine d’origine restano il riferimento: verifica la licenza prima di un uso editoriale.
 
 - **Tavole dell’Ongania** (eliotipie di C. Jacobi, 1881–1893, da «La Basilica di San Marco in Venezia», copia della Brigham Young University sull’Internet Archive): le tavole non hanno didascalia. Il soggetto di ogni tavola è stato identificato da noi e può essere impreciso: la nota dell’immagine lo segnala.

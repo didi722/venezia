@@ -99,7 +99,7 @@
       ${im.note ? `<span class="lb-n">${esc(im.note)}</span>` : ''}</div>
       <div class="lb-act">${list.length > 1 ? `<span class="lb-count">${idx + 1} / ${list.length}</span>` : ''}${acts}
       <button class="btn sm ghost" data-lbcredit="${esc(key)}">Crediti</button>
-      <a class="btn sm ghost" href="${esc(im.source)}" target="_blank" rel="noopener">${im.via === 'Internet Archive' ? 'Tavola su Internet Archive' : 'Pagina su Commons'} ↗</a></div>`;
+      <a class="btn sm ghost" href="${esc(im.source)}" target="_blank" rel="noopener">${esc(im.srcLabel)} ↗</a></div>`;
   }
 
   /* ——— Fototeca ——— */

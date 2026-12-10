@@ -1,6 +1,6 @@
 # Crediti delle immagini
 
-Le 105 immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: 54 da Wikimedia Commons, 51 dall’Internet Archive.
+Le 107 immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: 54 da Wikimedia Commons, 51 dall’Internet Archive, 2 foto originali dell’autore del progetto (CC0).
 Le pagine d’origine restano il riferimento: verifica la licenza prima di un uso editoriale.
 
 - **Tavole dell’Ongania** (eliotipie di C. Jacobi, 1881–1893, da «La Basilica di San Marco in Venezia», copia della Brigham Young University sull’Internet Archive): le tavole non hanno didascalia. Il soggetto di ogni tavola è stato identificato da noi e può essere impreciso: la nota dell’immagine lo segnala.
@@ -89,7 +89,7 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Tipo: Fotocromia · Photochrom Print Collection · tra il 1890 e il 1900
 - Licenza: Pubblico dominio · Library of Congress (LCCN 2001701002)
 - Nota: Ritaglio dei bordi. Il campanile è quello poi crollato nel 1902.
-- Usata in: facciata 1895–2026
+- Usata in: facciata 1895–1981
 - Fonte: https://commons.wikimedia.org/wiki/File:Concert_in_St._Mark's_Place%2C_Venice%2C_Italy-LCCN2001701002.jpg
 
 #### I pilastri acritani e i Tetrarchi
@@ -114,6 +114,22 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Licenza: Pubblico dominio
 - Usata in: scheda «Campanile di San Marco»
 - Fonte: https://commons.wikimedia.org/wiki/File:Ruins_of_St_Mark's_Campanile.jpg
+
+#### La basilica e il campanile dalla piazza, oggi
+- File: `assets/img/san-marco/piazza-2026.jpg`
+- Tipo: Fotografia · Davide Tomio · 29 agosto 2026
+- Licenza: CC0 · Foto originale del progetto
+- Nota: Le persone riconoscibili in primo piano sono state sfocate.
+- Usata in: scheda «Campanile di San Marco»
+- Fonte: https://github.com/didi722/venezia/tree/main/assets/img/san-marco
+
+#### La facciata di San Marco oggi
+- File: `assets/img/san-marco/facciata-2026.jpg`
+- Tipo: Fotografia · Davide Tomio · 29 agosto 2026
+- Licenza: CC0 · Foto originale del progetto
+- Nota: Le persone riconoscibili in primo piano sono state sfocate. I cavalli sulla loggia sono le copie del 1982.
+- Usata in: scheda «Lunetta centrale: Giudizio universale»; scheda «Cupole sopraelevate»; facciata 1982–2026
+- Fonte: https://github.com/didi722/venezia/tree/main/assets/img/san-marco
 
 ### Scultura e dettagli esterni
 
