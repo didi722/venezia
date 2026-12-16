@@ -1,13 +1,17 @@
-/* Venezia · atlante di San Marco: regia dell'applicazione
-   Collega orologio storico, viewer fotografico, pianta di studio, schede e transizioni. */
+/* Venezia · regia dell’applicazione: orologio storico, viewer fotografico, pianta di studio, schede e transizioni.
+   Nulla di specifico del luogo: testi, fasce del tempo e livelli della pianta vengono da window.PLACE. */
 (function () {
   'use strict';
   const V = window.Venezia, { $, $$, esc, clamp } = V;
+  const P = window.PLACE;                 // configurazione del luogo (data/<luogo>/place.js)
   V.initData(window.SM);
   const D = V.data, IT = D.it, BY = V.byId, M = window.SM_MEDIA, Clock = V.Clock, Elev = V.Elev;
   const imgUrl = im => '../' + im.src;
   const wait = ms => new Promise(r => setTimeout(r, V.reducedMotion() ? 0 : ms));
-  const isPlanLayer = l => l === 'v' || l === 't' || l === 'x';
+  const isPlanLayer = P.plan.isPlan;
+  const HUB = P.plan.hub;
+  const INT = P.plan.interiorLayers || [HUB];   // livelli che appartengono all'«Interno» (più piani, per luoghi a più livelli)
+  const SCALE = P.plan.scale || 1;              // fattore per segni e distintivi sulla pianta (piante più grandi di quella di San Marco)
 
   const st = {
     mode: 'esterno',      // esterno | interno | pianta
@@ -15,7 +19,7 @@
     scene: null,          // chiave di M.scenes
     from: 'exterior',     // da dove si è entrati nella scena: exterior | hub
     epoch: null,          // id dell'epoca esterna mostrata
-    sel: null, layer: 'v', hints: true, labels: true, ghost: true, color: true, busy: false, pin: null
+    sel: null, layer: HUB, hints: true, labels: true, ghost: true, color: true, busy: false, pin: null
   };
 
   /* ——— elementi ——— */
@@ -83,6 +87,12 @@
     }
     return s;
   }
+  /* anni senza immagini: una nota tipografica al posto della veduta */
+  function noteHTML(ep) {
+    const n = ep.note || {}; let s = `<text class="nt-k" x="80" y="26">${esc(n.kicker || '')}</text><text class="nt-h" x="80" y="38">${esc(n.title || ep.title || '')}</text>`;
+    (n.lines || []).forEach((l, i) => { s += `<text class="nt-l" x="80" y="${52 + i * 7}">${esc(l)}</text>`; });
+    return s;
+  }
   function applyEpoch(ep, y, force) {
     const same = st.epoch === ep.id && !force;
     if (same) return;
@@ -90,6 +100,10 @@
     const build = () => {
       if (ep.kind === 'recon') {
         vw.setContent({ layers: [{ type: 'svg', viewBox: Elev.VB.fo, html: reconHTML('fo', y) }], W: 530, H: 470, fit: 'contain', pad: .1, kmax: 6, hot: [] });
+      } else if (ep.kind === 'note') {
+        vw.setContent({ layers: [{ type: 'svg', viewBox: '0 0 160 90', html: noteHTML(ep) }], W: 1600, H: 900, fit: 'contain', pad: .02, kmax: 1, hot: [] });
+        refreshExteriorState(y); renderChrome();
+        return;
       } else {
         const im = M.images[ep.image];
         vw.setContent({ layers: [{ type: 'img', src: imgUrl(im), alt: im.title }], W: im.w, H: im.h, fit: 'contain', pad: ep.pad || 0.02, kmax: 7, hot: ep.hot.map(h => Object.assign({}, h, { label: h.label || (h.item && BY[h.item].n) })) });
@@ -189,8 +203,8 @@
     const svg = $('#minisvg');
     if (!miniMark) {
       miniMark = V.svg('g', { class: 'mm' }, svg);
-      V.svg('circle', { r: 4.2, style: 'fill:none;stroke:var(--acc2);stroke-width:.7' }, miniMark).animate && 0;
-      V.svg('circle', { r: 2.2, style: 'fill:var(--acc2);stroke:#0b0d12;stroke-width:.5' }, miniMark);
+      V.svg('circle', { r: 4.2 * SCALE, style: `fill:none;stroke:var(--acc2);stroke-width:${.7 * SCALE}` }, miniMark);
+      V.svg('circle', { r: 2.2 * SCALE, style: `fill:var(--acc2);stroke:#0b0d12;stroke-width:${.5 * SCALE}` }, miniMark);
     }
     const p = sc.plan; miniMark.style.display = p ? '' : 'none'; if (p) miniMark.setAttribute('transform', `translate(${p[0]} ${p[1]})`);
   }
@@ -203,7 +217,7 @@
       if (sc.ext) st.from = 'exterior'; else if (!opts.keepFrom) st.from = opts.from || (st.view === 'plan' ? 'hub' : 'exterior');
       setView('scene'); setMode(sc.ext ? 'esterno' : 'interno');
       buildScene(key); refreshScene();
-      mini.setLayer('v'); mini.select(sc.item || null);
+      mini.setLayer(sc.layer || HUB); mini.select(sc.item || null);
       // la scheda aperta segue la vista: passa all'elemento della nuova scena (o si chiude se non ne ha)
       if (sc.item) select(sc.item, { fly: false, noCard: !(opts.card || cardOpen) }); else if (cardOpen) closeCard();
       renderChrome();
@@ -241,7 +255,7 @@
       flyToPin(h, sc); return;
     }
     // esterno
-    if (h.enter) { enterBasilica(h); return; }
+    if (h.enter) { enterPlace(h); return; }
     if (h.item) { select(h.item, { fly: true, hot: h }); }
   }
   function flyToHot(h) {
@@ -249,10 +263,10 @@
     vw.fitBox(b, .42, true, 1100);
   }
 
-  /* ——— ingresso nella basilica ——— */
-  async function enterBasilica(h) {
+  /* ——— ingresso nel luogo (dalla veduta esterna alla prima scena interna) ——— */
+  async function enterPlace(h) {
     if (st.busy) return;
-    const target = (h && h.enter) || 'ingresso';
+    const target = (h && h.enter) || P.ext.entry;
     closeCard();
     let b = h && h._box;
     if (!b) { const ep = epochFor(Clock.year); const eh = (ep.hot || []).find(x => x.enter); b = eh ? eh._box : null; }
@@ -277,42 +291,35 @@
     if (isPlan) plan.setLayer(st.layer); else renderElev();
     $$('#layers button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === st.layer));
     $('#w-ghost').style.display = isPlan ? '' : 'none'; $('#c-lab').parentElement.style.display = isPlan ? '' : 'none';
-    $('#w-col').style.display = st.layer === 't' || st.layer === 'x' ? 'none' : '';
+    $('#w-col').style.display = P.plan.noColor.includes(st.layer) ? 'none' : '';
     renderLegend();
   }
   function renderElev() {
     elsvg.setAttribute('viewBox', Elev.VB[st.layer]); elsvg.innerHTML = reconHTML(st.layer, Clock.year);
   }
-  const ORIENT = { v: 'Pianta riflessa delle volte · est (abside) in alto, nord a sinistra', t: 'Pianta a terra · est in alto, nord a sinistra', x: 'Esterno in pianta · est in alto, nord a sinistra', fo: 'Facciata ovest, vista dalla Piazza · nord a sinistra', fs: 'Fianco sud, visto dalla Piazzetta · ovest a sinistra', fn: 'Fianco nord, visto dalla Piazzetta dei Leoncini · est a sinistra' };
-  function renderLegend() {
-    const l = st.layer; let h = '';
-    if (l === 'v' || l.startsWith('f')) h = st.color ? `<span style="color:var(--ink);font-weight:700">Colore = secolo dell’opera visibile nell’anno scelto:</span>` + Object.values(D.per).map(p => `<span><i style="background:${p.c}"></i>${p.n}</span>`).join('') : '<span>Colorazione per secolo spenta.</span>';
-    else if (l === 't') h = `<span><i style="background:var(--panel2);border:2px solid var(--porf);border-radius:50%"></i>altari</span><span><i style="background:var(--panel2);border:2px solid var(--lapis);border-radius:50%"></i>porte e accessi</span><span><i style="background:var(--panel2);border:2px solid var(--ink);border-radius:50%"></i>arredi e luoghi</span><span><i style="background:transparent;border:1px dashed var(--mute);border-radius:50%"></i>cupole sopra</span>`;
-    else h = `<span><i style="background:var(--acc);border-radius:50%"></i>elementi esterni (numeri nell’indice)</span><span><i style="background:transparent;border:2px dashed var(--lapis)"></i>barriere di vetro</span>`;
-    h += `<span><i style="background:transparent;border:2px solid var(--porf)"></i>nato negli ultimi 25 anni</span><span class="orient">${ORIENT[l]}</span>`;
-    $('#legend').innerHTML = h;
-  }
-  function layersFor(mode) {
-    return mode === 'interno' ? [['v', 'Mosaici e volte']] : [['v', 'Mosaici e volte'], ['t', 'Pianta a terra'], ['x', 'Esterno in pianta'], ['fo', 'Facciata ovest'], ['fs', 'Fianco sud'], ['fn', 'Fianco nord']];
-  }
+  function renderLegend() { $('#legend').innerHTML = P.plan.legend(st.layer, { color: st.color, per: D.per }); }
   function renderLayers() {
-    $('#layers').innerHTML = layersFor(st.mode).map(([k, n]) => `<button data-l="${k}" aria-pressed="${k === st.layer}">${n}</button>`).join('');
+    const L = P.plan.layers(st.mode);
+    $('#layers').innerHTML = L.map(([k, n]) => `<button data-l="${k}" aria-pressed="${k === st.layer}">${n}</button>`).join('');
+    $('#layers').classList.toggle('single', L.length < 2);   // con un solo livello il selettore non serve
   }
   /* distintivo «macchina fotografica» sugli elementi dell'interno che hanno una vista */
   function addCamBadges() {
-    const g = plan.el.querySelector('.layer-v'); if (!g) return;
-    const placed = [];
+    const placed = {};
     for (const [id, sk] of Object.entries(M.itemScene)) {
       const it = BY[id], sc = M.scenes[sk]; if (!it || !sc || sc.ext) continue;
-      const node = it.g && it.g.v && plan.el.querySelector(`.layer-v [data-id="${id}"]`);
+      const layer = sc.layer || P.plan.badgeLayers.find(l => it.g && it.g[l]) || P.plan.badgeLayers[0];
+      const g = plan.el.querySelector('.layer-' + layer); if (!g) continue;
+      const node = it.g && it.g[layer] && plan.el.querySelector(`.layer-${layer} [data-id="${id}"]`);
       let x, y;
-      if (node) { const b = node.getBBox(); x = b.x + b.width - 1.6; y = b.y + 1.6; }
+      if (node) { const b = node.getBBox(); x = b.x + b.width - 1.6 * SCALE; y = b.y + 1.6 * SCALE; }
       else if (sc.plan) { x = sc.plan[0]; y = sc.plan[1]; }
       else continue;
       // i distintivi vicini si scostano un poco, per non sovrapporsi
-      for (let n = 0; n < 8 && placed.some(q => Math.hypot(q[0] - x, q[1] - y) < 3.1); n++) y += 3.1;
-      placed.push([x, y]);
-      const bg = V.svg('g', { class: 'cam-badge', transform: `translate(${x} ${y})` }, g);
+      const pl = placed[layer] || (placed[layer] = []);
+      for (let n = 0; n < 8 && pl.some(q => Math.hypot(q[0] - x, q[1] - y) < 3.1 * SCALE); n++) y += 3.1 * SCALE;
+      pl.push([x, y]);
+      const bg = V.svg('g', { class: 'cam-badge', transform: `translate(${x} ${y})${SCALE !== 1 ? ` scale(${SCALE})` : ''}` }, g);
       V.svg('circle', { r: 1.35 }, bg);
       V.svg('path', { d: 'M-.8 -.35 h.45 l.3 -.45 h.7 l.3 .45 h.45 v1.1 h-2.2 z' }, bg);
       bg.dataset.item = id;
@@ -325,7 +332,7 @@
   const mediaApi = {
     itemImages(id) { return (M.itemImages[id] || []).map(k => { const im = M.images[k]; return { id: k, src: imgUrl(im), alt: im.title, caption: `${im.kind} · ${im.author}, ${im.date}` }; }); },
     canView(id) { return !!M.itemScene[id]; },
-    viewLabel(id) { return /Cupola|Atrio/.test(BY[id].k) ? 'Guarda il mosaico' : 'Guarda l’immagine'; }
+    viewLabel(id) { return P.viewLabel(BY[id]); }
   };
   function select(id, o) {
     o = o || {};
@@ -349,9 +356,10 @@
     if (sk && (o.view || !M.scenes[sk].ext)) { await openScene(sk, { fade: st.view !== 'plan', from: st.view === 'plan' ? 'hub' : (st.from || 'exterior'), card: true }); select(id, { fly: false }); return; }
     const layers = Object.keys(it.g || {});
     // facciata: se un'epoca con immagini contiene un'area per questo elemento, vai lì
-    if (layers.includes('fo') && !o.onplan) {
+    const extCand = M.exterior.filter(e => e.kind === 'img' && e.hot.some(h => h.item === id));
+    if ((layers.some(l => P.plan.extLayers.includes(l)) || (P.plan.extByHot && extCand.length && !layers.some(l => isPlanLayer(l)))) && !o.onplan) {
       const y = V.present(it, Clock.year) ? Clock.year : 2026;
-      const cand = M.exterior.filter(e => e.kind === 'img' && e.hot.some(h => h.item === id));
+      const cand = extCand;
       let ep = epochFor(y);
       if (!(ep.hot || []).some(h => h.item === id)) { ep = cand.find(e => V.present(it, e.from)) || cand[0]; if (ep) y2(Math.max(ep.from, V.y0(it))); }
       else if (!V.present(it, Clock.year)) y2(2026);
@@ -359,18 +367,21 @@
       return;
     }
     // studio: scegli il livello che contiene l'elemento
-    const l = layers.includes(st.layer) && st.mode === 'pianta' ? st.layer : ['v', 't', 'x', 'fo', 'fs', 'fn'].find(k => layers.includes(k));
+    const l = layers.includes(st.layer) && st.mode === 'pianta' ? st.layer : P.plan.order.find(k => layers.includes(k));
+    if (!l) { select(id, {}); return; }
     if (!V.present(it, Clock.year)) Clock.set(2026, { jump: true });
-    toPlan(!['v'].includes(l) ? 'pianta' : (st.mode === 'interno' ? 'interno' : 'pianta'), l);
+    toPlan(!INT.includes(l) ? 'pianta' : (st.mode === 'interno' ? 'interno' : 'pianta'), l);
     select(id, {});
   }
   /* «Mostra sulla pianta»: porta sempre alla pianta, con l'elemento evidenziato e la scheda aperta */
   async function showOnPlan(it) {
     const layers = Object.keys(it.g || {}); if (!layers.length) return;
     const inScene = st.view === 'scene' && !(M.scenes[st.scene] || {}).ext;
-    const hub = layers.includes('v') && (inScene || (st.view === 'plan' && st.mode === 'interno'));
+    const intL = layers.filter(k => INT.includes(k));
+    const hub = intL.length > 0 && (inScene || (st.view === 'plan' && st.mode === 'interno'));
     const mode = hub ? 'interno' : 'pianta';
-    const l = hub ? 'v' : (st.view === 'plan' && st.mode === 'pianta' && layers.includes(st.layer) ? st.layer : ['v', 't', 'x', 'fo', 'fs', 'fn'].find(k => layers.includes(k)));
+    const pref = inScene ? (M.scenes[st.scene] || {}).layer : st.layer;
+    const l = hub ? (intL.includes(pref) ? pref : intL.includes(st.layer) ? st.layer : intL[0]) : (st.view === 'plan' && st.mode === 'pianta' && layers.includes(st.layer) ? st.layer : P.plan.order.find(k => layers.includes(k)));
     if (!V.present(it, Clock.year)) Clock.set(V.present(it, 2026) ? 2026 : V.y0(it) + 1, { jump: true });
     const run = () => { toPlan(mode, l); select(it.id, {}); };
     if (st.view === 'scene') { const r = stage.getBoundingClientRect(); await iris(r.width / 2, r.height / 2, run); } else run();
@@ -387,29 +398,33 @@
   }
   function toPlan(mode, layer) {
     setMode(mode);
-    if (mode === 'interno') layer = 'v';
+    if (mode === 'interno' && !INT.includes(layer)) layer = HUB;
     renderLayers();
     setView('plan');
-    showPlanView(layer || (mode === 'interno' ? 'v' : st.layer));
+    showPlanView(layer || (mode === 'interno' ? HUB : st.layer));
   }
+
+  /* livello della pianta a cui riporta la scena aperta («Torna alla pianta», mini-pianta, Esc) */
+  const hubLayer = () => { const l = (M.scenes[st.scene] || {}).layer; return INT.includes(l) ? l : HUB; };
+  const backToHub = () => { const l = hubLayer(), r = stage.getBoundingClientRect(); iris(r.width / 2, r.height / 2, () => toPlan('interno', l)); };
 
   /* ——— briciole e azioni ——— */
   function renderChrome() {
     const cr = $('#crumbs'), act = $('#actions'), title = $('#stitle');
     let crumbs = [], acts = '';
     if (st.view === 'exterior') {
-      crumbs = [['Piazza e facciata', 'exterior']];
+      crumbs = [[P.ext.crumb, 'exterior']];
       const ep = epochFor(Clock.year);
-      title.innerHTML = `<h2>Facciata ovest</h2><p>${esc(ep.caption || '')}${ep.image ? ` <a href="#" data-credit="${esc(ep.image)}">Crediti</a>` : ''}</p>`;
-      acts = `<button class="btn primary" data-act="enter">Entra nella basilica</button><button class="btn" data-act="hints" aria-pressed="${st.hints}">Mostra le aree</button>`;
+      title.innerHTML = `<h2>${esc(P.ext.title)}</h2><p>${esc(ep.caption || '')}${ep.image ? ` <a href="#" data-credit="${esc(ep.image)}">Crediti</a>` : ''}</p>`;
+      acts = `<button class="btn primary" data-act="enter">${esc(P.ext.enter)}</button><button class="btn" data-act="hints" aria-pressed="${st.hints}">Mostra le aree</button>`;
     } else if (st.view === 'scene') {
       const sc = M.scenes[st.scene];
-      crumbs = [st.from === 'exterior' ? ['Piazza e facciata', 'exterior'] : ['Interno', 'hub']];
+      crumbs = [st.from === 'exterior' ? [P.ext.crumb, 'exterior'] : [P.str.interno, 'hub']];
       if (sc.parent) crumbs.push([M.scenes[sc.parent].title, 'scene:' + sc.parent]);
       crumbs.push([sc.title, 'cur']);
-      acts = (!sc.nav && sc.prev ? `<button class="btn" data-act="scene" data-to="${sc.prev}">‹ ${esc(M.scenes[sc.prev].title)}</button>` : '') + (!sc.nav && sc.next ? `<button class="btn primary" data-act="scene" data-to="${sc.next}">${esc(M.scenes[sc.next].title)} ›</button>` : '') + (sc.parent ? `<button class="btn" data-act="scene" data-to="${sc.parent}">‹ ${esc(sc.parentLabel || 'Torna alla cupola')}</button>` : '') + (sc.item ? `<button class="btn" data-act="card" data-id="${sc.item}">Scheda</button>` : '') + `<button class="btn ghost" data-act="${st.from === 'exterior' ? 'out' : 'hub'}">${st.from === 'exterior' ? 'Esci in piazza' : 'Torna alla pianta'}</button>`;
+      acts = (!sc.nav && sc.prev ? `<button class="btn" data-act="scene" data-to="${sc.prev}">‹ ${esc(M.scenes[sc.prev].title)}</button>` : '') + (!sc.nav && sc.next ? `<button class="btn primary" data-act="scene" data-to="${sc.next}">${esc(M.scenes[sc.next].title)} ›</button>` : '') + (sc.parent ? `<button class="btn" data-act="scene" data-to="${sc.parent}">‹ ${esc(sc.parentLabel || P.str.parent)}</button>` : '') + (sc.item ? `<button class="btn" data-act="card" data-id="${sc.item}">Scheda</button>` : '') + `<button class="btn ghost" data-act="${st.from === 'exterior' ? 'out' : 'hub'}">${st.from === 'exterior' ? P.str.out : P.str.hub}</button>`;
     } else {
-      crumbs = [[st.mode === 'interno' ? 'Interno' : 'Pianta di studio', 'cur']];
+      crumbs = [[st.mode === 'interno' ? P.str.interno : P.str.pianta, 'cur']];
     }
     cr.innerHTML = crumbs.map(([t, k], i) => `${i ? '<span class="sep">›</span>' : ''}<button data-crumb="${k}" ${k === 'cur' ? 'aria-current="true"' : ''}>${esc(t)}</button>`).join('');
     act.innerHTML = acts;
@@ -418,19 +433,19 @@
   }
   $('#crumbs').addEventListener('click', e => {
     const b = e.target.closest('[data-crumb]'); if (!b) return; const k = b.dataset.crumb;
-    if (k === 'exterior') toExterior(); else if (k === 'hub') { const r = stage.getBoundingClientRect(); iris(r.width / 2, r.height / 2, () => toPlan('interno', 'v')); }
+    if (k === 'exterior') toExterior(); else if (k === 'hub') backToHub();
     else if (k.startsWith('scene:')) openScene(k.slice(6), { keepFrom: true, fade: true });
   });
   $('#actions').addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
-    if (a === 'enter') enterBasilica(null);
+    if (a === 'enter') enterPlace(null);
     else if (a === 'hints') { st.hints = !st.hints; vwHost.classList.toggle('hints', st.hints); b.setAttribute('aria-pressed', st.hints); }
     else if (a === 'scene') openScene(b.dataset.to, { keepFrom: true, fade: true });
     else if (a === 'card') select(b.dataset.id, {});
     else if (a === 'out') toExterior();
-    else if (a === 'hub') { const r = stage.getBoundingClientRect(); iris(r.width / 2, r.height / 2, () => toPlan('interno', 'v')); }
+    else if (a === 'hub') backToHub();
   });
-  $('#mm-open').addEventListener('click', () => { const r = stage.getBoundingClientRect(); iris(r.width - 80, 90, () => toPlan('interno', 'v')); });
+  $('#mm-open').addEventListener('click', () => { const l = hubLayer(), r = stage.getBoundingClientRect(); iris(r.width - 80, 90, () => toPlan('interno', l)); });
 
   /* ——— plan: interazioni ——— */
   const planFig = $('#planfig');
@@ -468,7 +483,7 @@
   document.addEventListener('click', e => { const c = e.target.closest('[data-credit]'); if (c && !cardIn.contains(c)) { e.preventDefault(); openHelp('crediti', c.dataset.credit); } });
 
   /* ——— barra del tempo ——— */
-  const ERAS = [[800, 829, 'Prima', '#3a404c'], [829, 1063, 'Primi edifici', '#8a5a43'], [1063, 1204, 'Basilica bizantina', '#b07a1f'], [1204, 1400, 'Dal bottino al gotico', '#c2502b'], [1400, 1617, 'Rinascimento', '#2c5aa6'], [1617, 1797, 'Repubblica', '#7b4fa3'], [1797, 2026, 'Età moderna', '#6f6a60']];
+  const ERAS = P.eras;
   function buildTime() {
     const span = Clock.MAX - Clock.MIN;
     $('#bands').innerHTML = ERAS.map(([a, b, n, c]) => `<div data-n="${n}" style="width:${((b - a) / span * 100).toFixed(3)}%;background:${c}"></div>`).join('') + '<div class="dim" id="dim"></div><div class="fill" id="fill"></div>';
@@ -487,7 +502,7 @@
     $('#fill').style.width = pct + '%'; $('#dim').style.width = (100 - pct) + '%';
     const e = Clock.eventAt(y);
     const evt = $('#evt');
-    evt.innerHTML = e ? `<b>${y}</b>${e[0] === y ? '' : `<span class="since">dal ${e[0]}</span>`}— ${esc(e[1])}` : '<b>Prima dell’828</b> — nessuna chiesa di San Marco.';
+    evt.innerHTML = e ? `<b>${y}</b>${e[0] === y ? '' : `<span class="since">dal ${e[0]}</span>`}— ${esc(e[1])}` : P.before;
     if (o.event) { evt.classList.remove('flash'); void evt.offsetWidth; evt.classList.add('flash'); }
     $$('#ticks i').forEach(t => t.classList.toggle('cur', !!e && +t.dataset.y === e[0]));
     // pianta (grande e mini)
@@ -528,7 +543,7 @@
   function openIndex() { $('#sheet-index').hidden = false; }
   function creditsHTML() {
     const t = im => `${im.kind} · ${im.author} · ${im.date}`;
-    return `<p class="lead">Tutte le ${Object.keys(M.images).length} immagini usate sono di pubblico dominio o CC0, scaricate da Wikimedia Commons e dall’Internet Archive, più due fotografie originali dell’autore del sito (CC0). La licenza indicata è quella riportata dalla pagina d’origine di ogni immagine. Le tavole dell’Ongania non hanno didascalia: i soggetti li abbiamo identificati noi.</p>` + Object.values(M.images).map(im => `<div class="cred" id="cr-${im.id}"><img src="${imgUrl({ src: im.thumb })}" alt="" loading="lazy" decoding="async"><div><b>${esc(im.title)}</b><small>${esc(t(im))}</small><small>${esc(im.lic)}</small>${im.note ? `<small>${esc(im.note)}</small>` : ''}<a href="${esc(im.source)}" target="_blank" rel="noopener">${im.via === 'Internet Archive' ? 'Tavola sull’Internet Archive' : im.via === 'Foto originale' ? 'File nel repository' : 'Pagina del file su Wikimedia Commons'}</a></div></div>`).join('');
+    return `<p class="lead">${esc(P.creditsLead(Object.keys(M.images).length))}</p>` + Object.values(M.images).map(im => `<div class="cred" id="cr-${im.id}"><img src="${imgUrl({ src: im.thumb })}" alt="" loading="lazy" decoding="async"><div><b>${esc(im.title)}</b><small>${esc(t(im))}</small><small>${esc(im.lic)}</small>${im.note ? `<small>${esc(im.note)}</small>` : ''}<a href="${esc(im.source)}" target="_blank" rel="noopener">${im.via === 'Internet Archive' ? 'Tavola sull’Internet Archive' : im.via === 'Foto originale' ? 'File nel repository' : 'Pagina del file su Wikimedia Commons'}</a></div></div>`).join('');
   }
   function openHelp(tab, focusId) {
     $('#sheet-help').hidden = false; helpTab(tab || 'howto');
@@ -545,23 +560,23 @@
     if (st.busy) return; const m = b.dataset.mode;
     if (m === 'esterno') { if (st.mode === 'esterno' && st.view === 'exterior') return; closeCard(); setMode('esterno'); toExterior(); return; }
     if (m === 'interno') {
-      // «Interno» porta dentro la basilica, come il portale visto dall'esterno
+      // «Interno» porta dentro, come il portale visto dall'esterno
       if (st.view === 'scene' && !(M.scenes[st.scene] || {}).ext) return;
       closeCard();
-      if (st.view === 'exterior') enterBasilica(null);
-      else { const r = stage.getBoundingClientRect(); openScene('ingresso', { iris: [r.width / 2, r.height / 2], from: 'exterior', zoomIn: true }); }
+      if (st.view === 'exterior') enterPlace(null);
+      else { const r = stage.getBoundingClientRect(); openScene(P.ext.entry, { iris: [r.width / 2, r.height / 2], from: 'exterior', zoomIn: true }); }
       return;
     }
     if (st.mode === 'pianta' && st.view === 'plan') return;
     closeCard();
-    const r = stage.getBoundingClientRect(), run = () => toPlan('pianta', isPlanLayer(st.layer) || st.layer.startsWith('f') ? st.layer : 'v');
+    const r = stage.getBoundingClientRect(), run = () => toPlan('pianta', P.plan.order.includes(st.layer) ? st.layer : HUB);
     if (st.view === 'scene') iris(r.width / 2, r.height / 2, run); else run();
   }));
 
   /* ——— tastiera ——— */
   document.addEventListener('keydown', e => {
-    if (e.target.matches('input,textarea,select')) return;
-    if (e.key === 'Escape') { if ($$('.sheet').some(x => !x.hidden)) closeSheets(); else if (card.classList.contains('on')) closeCard(); else if (st.view === 'scene' && !st.busy) { if (st.pin) { clearPin(); vw.reset(true, 600); } else if (st.from === 'exterior') toExterior(); else { const r = stage.getBoundingClientRect(); iris(r.width / 2, r.height / 2, () => toPlan('interno', 'v')); } } }
+    if (e.target.matches('input,textarea,select')) { if (e.key === 'Escape' && e.target.closest('.sheet')) { e.target.blur(); closeSheets(); } return; }   // Esc nel campo di ricerca di un pannello lo chiude
+    if (e.key === 'Escape') { if ($$('.sheet').some(x => !x.hidden)) closeSheets(); else if (card.classList.contains('on')) closeCard(); else if (st.view === 'scene' && !st.busy) { if (st.pin) { clearPin(); vw.reset(true, 600); } else if (st.from === 'exterior') toExterior(); else backToHub(); } }
     else if (st.view === 'scene') return;
     else if (e.key === ' ' && !e.target.closest('button,[role=button],a')) { e.preventDefault(); Clock.toggle(); }
     else if (e.key === '[') { Clock.pause(); Clock.step(-1); } else if (e.key === ']') { Clock.pause(); Clock.step(1); }
@@ -578,7 +593,7 @@
   $('#tab-cron').addEventListener('click', e => { const b = e.target.closest('[data-y]'); if (b) { closeSheets(); Clock.pause(); Clock.set(+b.dataset.y, { jump: true }); } });
   $('#tab-howto').addEventListener('click', e => { const b = e.target.closest('[data-sel]'); if (b) go(b.dataset.sel); });
   buildTime(); renderLayers(); addCamBadges();
-  mini.setLayer('v'); $('#c-ghost').checked = true;
+  mini.setLayer(HUB); $('#c-ghost').checked = true;
   V.emit('play', false);
   setMode('esterno'); setView('exterior');
   Clock.set(2026, { force: true });

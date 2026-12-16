@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Palazzo Ducale · Venezia, atlante interattivo</title>
+<meta name="description" content="Esplora il Palazzo Ducale di Venezia: le facciate sul Molo e sulla Piazzetta, la Porta della Carta, il cortile, le sale del governo e le prigioni, con una barra del tempo dall’811 a oggi che mostra il palazzo mentre cambia. Immagini di pubblico dominio e CC0.">
+<meta name="theme-color" content="#090b10">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/atlas.css">
+</head>
+<body class="atlas">
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Venezia, indice dei luoghi"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-t">Venezia</span></a>
+  <h1 class="top-title">Palazzo Ducale</h1>
+  <nav class="modes" role="tablist" aria-label="Modo di esplorazione">
+    <button role="tab" data-mode="esterno" aria-selected="true">Esterno</button>
+    <button role="tab" data-mode="interno" aria-selected="false">Interno</button>
+    <button role="tab" data-mode="pianta" aria-selected="false">Pianta</button>
+  </nav>
+  <div class="top-tools">
+    <div class="search">
+      <input id="q" type="search" placeholder="Cerca: Porta della Carta, Scala dei Giganti, Maggior Consiglio…" autocomplete="off" aria-label="Cerca un elemento" role="combobox" aria-expanded="false" aria-controls="qlist">
+      <ul id="qlist" role="listbox" hidden></ul>
+    </div>
+    <button class="btn sm" id="b-index" aria-haspopup="dialog">Indice</button>
+    <button class="btn sm" id="b-foto" aria-haspopup="dialog" aria-label="Fototeca: tutte le immagini"><span class="lg">Fototeca</span><span class="sh">Foto</span></button>
+    <button class="btn sm ghost" id="b-help" aria-haspopup="dialog" aria-label="Informazioni, fonti e crediti" title="Informazioni">i</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <!-- scena fotografica unica: facciate, cortile, sale, prigioni -->
+  <section class="scene on" id="sc-photo" aria-label="Vista fotografica"><div id="vw"></div><div class="nav" id="nav"></div></section>
+  <!-- pianta di studio -->
+  <section class="scene" id="sc-plan" aria-label="Pianta di studio">
+    <div class="plan-tools">
+      <div class="seg" id="layers" role="group" aria-label="Livello"></div>
+      <label class="chk"><input type="checkbox" id="c-lab" checked> Etichette</label>
+      <label class="chk" id="w-ghost"><input type="checkbox" id="c-ghost" checked> Anticipa ciò che verrà</label>
+      <label class="chk" id="w-col"><input type="checkbox" id="c-col" checked> Colora per fase</label>
+      <button class="btn sm primary" id="b-vedute">Vedute da vicino</button>
+    </div>
+    <div class="plan-fig" id="planfig"><svg id="plansvg" role="img" aria-label="Pianta del Palazzo Ducale"></svg><svg id="elsvg" class="el" role="img" aria-label="Prospetto" hidden></svg><div class="tip" id="tip"></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <!-- barra di navigazione della scena -->
+  <div class="crumbs" id="crumbs" aria-label="Dove sei"></div>
+  <div class="scene-title" id="stitle" aria-live="polite"></div>
+  <div class="actions" id="actions"></div>
+  <div class="minimap" id="minimap" hidden>
+    <svg id="minisvg" aria-label="Posizione sulla pianta"></svg>
+    <button class="mm-open" id="mm-open">Apri pianta</button>
+  </div>
+  <div class="pincap" id="pincap" aria-live="polite" hidden></div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <aside class="card" id="card" aria-live="polite" aria-label="Scheda">
+    <button class="card-x" id="card-x" aria-label="Chiudi la scheda">×</button>
+    <div class="card-in" id="card-in"></div>
+  </aside>
+</main>
+
+<!-- barra cronologica: globale, oppure quella dell'elemento mostrato nelle scene -->
+<footer class="time" id="time">
+  <div id="gtl">
+    <div class="time-row">
+      <div class="yr" id="yr" aria-live="off">2026</div>
+      <div class="time-main">
+        <div class="track" id="trackw">
+          <div class="bands" id="bands" aria-hidden="true"></div>
+          <input type="range" id="rng" min="800" max="2026" step="1" value="2026" aria-label="Anno">
+          <div class="ticks" id="ticks"></div>
+        </div>
+        <div class="cent" id="cent" aria-hidden="true"><span>800</span><span>1000</span><span>1200</span><span>1400</span><span>1600</span><span>1800</span><span>2026</span></div>
+      </div>
+      <div class="tnav">
+        <button class="btn sm" id="prev" aria-label="Evento precedente">‹<span class="bl"> Prima</span></button>
+        <button class="btn sm primary" id="play" aria-label="Riproduci"></button>
+        <button class="btn sm" id="next" aria-label="Evento successivo"><span class="bl">Dopo </span>›</button>
+        <button class="btn sm ghost" id="speed" aria-label="Velocità" title="Velocità di riproduzione">×1</button>
+        <button class="btn sm ghost" id="now">Oggi</button>
+      </div>
+    </div>
+    <p class="evt" id="evt"></p>
+  </div>
+  <div id="etl" hidden>
+    <div class="time-row">
+      <div class="yr" id="etl-yr" aria-live="polite"></div>
+      <div class="time-main">
+        <div class="track etl-track">
+          <div class="bands" id="etl-bands" aria-hidden="true"></div>
+          <div class="etl-pts" id="etl-pts"></div>
+        </div>
+        <div class="cent" aria-hidden="true"><span>800</span><span>1000</span><span>1200</span><span>1400</span><span>1600</span><span>1800</span><span>2026</span></div>
+      </div>
+      <div class="tnav" id="etl-nav">
+        <button class="btn sm" id="etl-prev" aria-label="Data precedente">‹<span class="bl"> Prima</span></button>
+        <button class="btn sm" id="etl-next" aria-label="Data successiva"><span class="bl">Dopo </span>›</button>
+      </div>
+    </div>
+    <p class="evt" id="etl-txt" aria-live="polite"></p>
+  </div>
+</footer>
+
+<!-- pannelli -->
+<div class="sheet" id="sheet-index" role="dialog" aria-modal="true" aria-label="Indice degli elementi" hidden>
+  <div class="sheet-in"><button class="sheet-x" data-close aria-label="Chiudi">×</button><h2>Indice degli elementi</h2><p class="lead">Tutte le parti, per zona. Il quadratino colorato indica la fase costruttiva visibile oggi.</p><div class="idx" id="idx"></div></div>
+</div>
+<div class="sheet" id="sheet-foto" role="dialog" aria-modal="true" aria-label="Fototeca" hidden>
+  <div class="sheet-in"><button class="sheet-x" data-close aria-label="Chiudi">×</button><h2>Fototeca</h2>
+    <p class="lead">Facciate, cortile, sale, prigioni e piante: immagini di pubblico dominio e CC0, per tema o per data.</p>
+    <div class="ft-bar">
+      <div class="ft-chips" id="ft-chips" role="group" aria-label="Tema"></div>
+      <input id="ft-q" type="search" placeholder="Soggetto, autore o anno" autocomplete="off" aria-label="Filtra le immagini">
+      <div class="seg" id="ft-sort" role="group" aria-label="Ordine"><button data-sort="tema" aria-pressed="true">Per tema</button><button data-sort="data" aria-pressed="false">Per data</button></div>
+    </div>
+    <p class="ft-count" id="ft-count" aria-live="polite"></p>
+    <div id="ft-grid"></div>
+  </div>
+</div>
+<div class="sheet" id="sheet-scene" role="dialog" aria-modal="true" aria-label="Vedute da vicino" hidden>
+  <div class="sheet-in"><button class="sheet-x" data-close aria-label="Chiudi">×</button><h2>Vedute da vicino</h2>
+    <p class="lead">Fotografie, incisioni e dipinti delle facciate, delle sale e delle prigioni, per zona.</p>
+    <div id="sc-list"></div>
+  </div>
+</div>
+<div class="sheet" id="sheet-help" role="dialog" aria-modal="true" aria-label="Fonti, crediti e limiti" hidden>
+  <div class="sheet-in narrow"><button class="sheet-x" data-close aria-label="Chiudi">×</button>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="howto" aria-selected="true">Panoramica</button><button role="tab" data-tab="fonti" aria-selected="false">Fonti e limiti</button><button role="tab" data-tab="crediti" aria-selected="false">Crediti immagini</button><button role="tab" data-tab="cron" aria-selected="false">Cronologia</button></div>
+    <div id="tab-howto" class="tabp"></div><div id="tab-fonti" class="tabp" hidden></div><div id="tab-crediti" class="tabp" hidden></div><div id="tab-cron" class="tabp" hidden></div>
+  </div>
+</div>
+
+<script src="../data/palazzo-ducale/data.js"></script>
+<script src="../data/palazzo-ducale/media.js"></script>
+<script src="../data/palazzo-ducale/place.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/plan-palazzo.js"></script>
+<script src="../assets/js/viewer.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/gallery.js"></script>
+<script src="../assets/js/atlas.js"></script>
+</body>
+</html>

@@ -7,20 +7,18 @@
     V.data = D;
     V.byId = Object.fromEntries(D.it.map(i => [i.id, i]));
     V.numbers = {};
-    for (const l of ['t', 'x']) { let n = 0; for (const it of D.it) if (it.g && it.g[l] && it.g[l].m) V.numbers[it.id] = ++n; }
+    for (const l of ((window.PLACE && window.PLACE.plan.numbered) || ['t', 'x'])) { let n = 0; for (const it of D.it) if (it.g && it.g[l] && it.g[l].m) V.numbers[it.id] = ++n; }
     V.Clock.events = D.ev;
   };
 
   /* ——— scheda ——— */
-  const ROUTE = [['f-trafugamento', 'in facciata, le lunette da destra a sinistra'], ['f-arco2', 'il portale maggiore e i suoi arconi'], ['atrio-genesi', 'l’Antico Testamento nell’atrio, fino a Mosè'], ['atrio-portale', 'la nicchia del portale e la Pace del 1177'], ['pentecoste', 'dentro: le tre cupole dell’asse, da ovest a est'], ['ascensione', 'il centro del programma'], ['emmanuele', 'la profezia sopra l’altare'], ['sanclemente', 'il furto del corpo, poi la Pala d’Oro'], ['inventio', 'transetto sud: il ritrovamento e il Tesoro'], ['nicopeia', 'transetto nord: Nicopeia, Mascoli, Sant’Isidoro'], ['batt-fonte', 'battistero e Cappella Zen, se aperti'], ['f-cavalli', 'Museo e loggia dei Cavalli']];
-  V.ROUTE = ROUTE;
-
   V.cardIntro = function () {
-    return `<p class="kicker">Basilica di San Marco</p><h2>Dall’828 a oggi, dentro e fuori</h2>
-<p>Nata nell’828 come cappella del palazzo ducale per custodire il corpo di san Marco, la basilica ha raggiunto la forma attuale attraverso incendi, ricostruzioni e secoli di mosaici. Questo atlante la segue per fasi: la facciata sulla piazza, l’atrio, le cupole e i mosaici dell’interno, la pianta.</p>
-<div class="facts"><div><b>76,5 × 62,6 m</b>lunghezza e larghezza</div><div><b>43 / 28 m</b>cupola centrale fuori e dentro</div><div><b>oltre 8.000 m²</b>di superficie a mosaico</div><div><b>circa 1/3</b>dei mosaici è originale</div></div>
-<h3>Un itinerario</h3><ol class="route">${ROUTE.map(([id, t]) => `<li><button class="lk" data-sel="${id}">${esc(V.byId[id].n)}</button> ${esc(t)}</li>`).join('')}</ol>
-<p class="fine">Pianta e prospetti sono schemi ricostruttivi, non rilievi (vedi «Fonti e limiti»).</p>`;
+    const I = window.PLACE.intro;
+    return `<p class="kicker">${esc(I.kicker)}</p><h2>${esc(I.title)}</h2>
+<p>${esc(I.lead)}</p>
+<div class="facts">${I.facts.map(([b, t]) => `<div><b>${esc(b)}</b>${esc(t)}</div>`).join('')}</div>
+<h3>${esc(I.routeTitle)}</h3><ol class="route">${I.route.map(([id, t]) => `<li><button class="lk" data-sel="${id}">${esc(V.byId[id].n)}</button> ${esc(t)}</li>`).join('')}</ol>
+<p class="fine">${esc(I.fine)}</p>`;
   };
 
   V.cardItem = function (id, media) {
@@ -38,7 +36,8 @@
     const yy = it.ph ? it.ph[it.ph.length > 1 ? 1 : 0][0] : V.y0(it);
     if (yy && yy > 800) h += `<button class="btn sm" data-year="${yy}">Porta la barra al ${yy}</button>`;
     if (media && media.canView && media.canView(id)) h += `<button class="btn sm primary" data-view="${esc(id)}">${esc(media.viewLabel(id))}</button>`;
-    h += `<button class="btn sm ghost" data-onplan="${esc(id)}">Mostra sulla pianta</button></div>`;
+    if (it.g && Object.keys(it.g).length) h += `<button class="btn sm ghost" data-onplan="${esc(id)}">Mostra sulla pianta</button>`;
+    h += `</div>`;
     h += `<p class="src">Fonti${(it.s || []).map(k => D.src[k] ? `<a href="${esc(D.src[k][1])}" target="_blank" rel="noopener">${esc(D.src[k][0])}</a>` : '').join('')}</p>`;
     return h;
   };
@@ -46,16 +45,7 @@
   /* ——— indice ——— */
   V.buildIndex = function (host, onPick) {
     const IT = V.data.it, D = V.data;
-    const groups = [
-      ['Cupole e volte', it => it.g.v && /Cupola|Volta|Abside|Parete|Navata/.test(it.k)],
-      ['Atrio', it => it.k === 'Atrio'],
-      ['Cappelle e battistero', it => /Cappella|Battistero|Ambiente/.test(it.k)],
-      ['Spazi, arredi, altari, porte', it => it.g.t && !/Cappella|Battistero|Ambiente|Atrio/.test(it.k)],
-      ['Esterno in pianta', it => it.g.x],
-      ['Facciata ovest', it => it.g.fo],
-      ['Fianco sud', it => it.g.fs],
-      ['Fianco nord', it => it.g.fn && it.k !== 'Cappella']
-    ];
+    const groups = window.PLACE.indexGroups;
     const used = new Set(); let h = '';
     for (const [t, f] of groups) {
       const li = IT.filter(it => it.g && !used.has(it.id) && f(it)); li.forEach(it => used.add(it.id));
@@ -67,11 +57,11 @@
   };
 
   V.buildSources = function (host, creditsHtml) {
-    const D = V.data;
+    const D = V.data, S = window.PLACE.sources;
     host.innerHTML = `<h2>Fonti e limiti</h2>
-<p class="warn">La pianta e i prospetti sono <b>schemi ricostruttivi</b> disegnati sulle proporzioni reali (76,5 × 62,6 m), non rilievi misurati: le posizioni relative sono verificate sulle fonti, gli ingombri sono indicativi. Gli elementi con la dicitura «posizione schematica» o «datazione discussa» vanno controllati sui testi di riferimento. Le aree cliccabili sulle fotografie sono tracciate a mano e approssimative.</p>
+<p class="warn">${S.warn}</p>
 <h3>Fonti dei testi</h3><ul>${Object.values(D.src).map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
-<p>Testi di riferimento: O. Demus, <i>The Mosaics of San Marco in Venice</i> (1984); E. Vio (a cura di), <i>San Marco. La basilica di Venezia</i> (Marsilio 2019); M. Andaloro et al., <i>San Marco. Basilica patriarcale in Venezia: i mosaici, le iscrizioni, la Pala d’Oro</i> (1991); F. Ongania, <i>La basilica di San Marco in Venezia</i> (1881–93).</p>
+<p>${S.refs}</p>
 ${creditsHtml || ''}`;
   };
 

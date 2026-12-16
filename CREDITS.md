@@ -1,15 +1,16 @@
 # Crediti delle immagini
 
-Le 119 immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine: 65 da Wikimedia Commons, 51 dall’Internet Archive, 3 foto originali dell’autore del progetto (CC0).
-Le pagine d’origine restano il riferimento: verifica la licenza prima di un uso editoriale.
+Le 173 immagini dell’atlante sono di pubblico dominio (o CC0) secondo la pagina d’origine. Le pagine d’origine restano il riferimento: verifica la licenza prima di un uso editoriale.
+
+Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
+
+## Basilica di San Marco
+
+Le 119 immagini di questo luogo: 65 da Wikimedia Commons, 51 dall’Internet Archive, 3 foto originali dell’autore del progetto (CC0).
 
 - **Tavole dell’Ongania** (eliotipie di C. Jacobi, 1881–1893, da «La Basilica di San Marco in Venezia», copia della Brigham Young University sull’Internet Archive): le tavole non hanno didascalia. Il soggetto di ogni tavola è stato identificato da noi e può essere impreciso: la nota dell’immagine lo segnala.
 - Le date di alcuni dipinti e mosaici sono quelle della scheda d’origine (a volte «secondo la scheda» o approssimate al secolo).
 - I file sono ridimensionati e ricompressi (JPEG); le miniature stanno in `assets/img/san-marco/t/`.
-
-Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
-
-## San Marco
 
 ### Facciata, piazza e campanile
 
@@ -946,3 +947,428 @@ Questo file è generato da `node tools/make-credits.js`: non modificarlo a mano.
 - Nota: Cromolitografia dal volume sui pavimenti. Tavola senza didascalia: il soggetto è identificato da noi e può essere impreciso.
 - Usata in: scheda «Pavimento musivo»
 - Fonte: https://archive.org/details/labasilicadisanm04onga/page/n10/mode/1up
+
+## Palazzo Ducale
+
+Le 54 immagini di questo luogo: 54 da Wikimedia Commons.
+
+- Le **piante** sono le tavole 11–14 di Francesco Zanotto, *Il Palazzo Ducale di Venezia illustrato* (Venezia 1841–1853), ridisegnate in vettoriale e caricate su Wikimedia Commons (versione senza scritte). Le sale cliccabili dell’atlante sono rettangoli tracciati da noi sopra le tavole.
+- Le **fotocromie** (1890–1900) hanno i colori aggiunti dalla stampa: non sono i colori reali.
+- Quando il file non dice quale sala o quale parte sia ritratta, il soggetto è identificato da noi e può essere impreciso: la nota dell’immagine lo segnala. Le date di alcuni dipinti e fotografie sono quelle della pagina d’origine, a volte approssimate.
+- I file sono ridimensionati e ricompressi (JPEG); le miniature stanno in `assets/img/palazzo-ducale/t/`.
+
+### Facciate e vedute
+
+#### Il Palazzo Ducale nella veduta di Venezia
+- File: `assets/img/palazzo-ducale/barbari-1500.jpg`
+- Tipo: Xilografia · Jacopo de’ Barbari · 1500
+- Licenza: Pubblico dominio · Minneapolis Institute of Art
+- Nota: Ritaglio del palazzo dalla grande veduta a volo d’uccello (prima edizione).
+- Usata in: scheda «Facciata sul Molo»; facciata 1340–1599
+- Fonte: https://commons.wikimedia.org/wiki/File:Jacopo_de'_Barbari_-_View_of_Venice_-_Google_Art_Project_(cropped).jpg
+
+#### Veduta del Palazzo Ducale («Palais de St Marc»)
+- File: `assets/img/palazzo-ducale/incisione-1700.jpg`
+- Tipo: Incisione · Anonimo · ca. 1670–1750
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-P-2018-3456)
+- Nota: Datazione larga: la facciata è quella tra Sei e Settecento.
+- Usata in: scheda «Facciata sul Molo»; facciata 1600–1732
+- Fonte: https://commons.wikimedia.org/wiki/File:Gezicht_op_het_dogepaleis_te_Veneti%C3%AB%2C_RP-P-2018-3456.jpg
+
+#### Il Palazzo Ducale
+- File: `assets/img/palazzo-ducale/marieschi-1735.jpg`
+- Tipo: Dipinto · Michele Marieschi · 1735
+- Licenza: Pubblico dominio
+- Nota: La pagina di Commons non indica la collezione.
+- Usata in: scheda «Facciata sul Molo»; facciata 1733–1769
+- Fonte: https://commons.wikimedia.org/wiki/File:Marieschi_The_Doge's_Palace.jpg
+
+#### Il Palazzo Ducale e la Libreria dalla laguna
+- File: `assets/img/palazzo-ducale/guardi-1785.jpg`
+- Tipo: Dipinto · Seguace di Francesco Guardi · ca. 1785–1790
+- Licenza: Pubblico dominio · Philadelphia Museum of Art (cat. 301)
+- Usata in: scheda «Facciata sul Molo»; facciata 1770–1859
+- Fonte: https://commons.wikimedia.org/wiki/File:Guardi_-_Follower_of_-_Doge's_Palace_and_Libreria_from_the_Laguna%2C_c._1785-1790%2C_Cat._301.jpg
+
+#### Esterno del Palazzo Ducale
+- File: `assets/img/palazzo-ducale/albumina-1870.jpg`
+- Tipo: Fotografia · Anonimo · ca. 1870–1875
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-F-F01215-AY)
+- Nota: Stampa all’albumina.
+- Usata in: scheda «Facciata sul Molo»; scheda «Facciata sulla Piazzetta»; facciata 1860–1889
+- Fonte: https://commons.wikimedia.org/wiki/File:Exterieur_van_het_Dogepaleis_in_Veneti%C3%AB%2C_RP-F-F01215-AY.jpg
+
+#### Il Palazzo Ducale
+- File: `assets/img/palazzo-ducale/fotocromia-molo.jpg`
+- Tipo: Fotocromia · Photochrom Print Collection · tra il 1890 e il 1900
+- Licenza: Pubblico dominio · Library of Congress (LCCN 2001700991)
+- Usata in: scheda «Facciata sul Molo»; scheda «Balcone sul Molo»; facciata 1890–1999
+- Fonte: https://commons.wikimedia.org/wiki/File:The_Doges'_Palace%2C_Venice%2C_Italy-LCCN2001700991.tif
+
+#### Il Palazzo Ducale e la Piazzetta
+- File: `assets/img/palazzo-ducale/fotocromia-piazzetta.jpg`
+- Tipo: Fotocromia · Photochrom Print Collection · tra il 1890 e il 1900
+- Licenza: Pubblico dominio · Library of Congress (LCCN 2001700990)
+- Usata in: scheda «Facciata sulla Piazzetta»; scheda «Il muro a losanghe»; scheda «Balcone sulla Piazzetta»; scheda «Loggia Foscara»; scena «La facciata sulla Piazzetta»
+- Fonte: https://commons.wikimedia.org/wiki/File:The_Doges'_Palace_and_the_Piazzetta%2C_Venice%2C_Italy-LCCN2001700990.tif
+
+#### La facciata sul Molo
+- File: `assets/img/palazzo-ducale/molo-2005.jpg`
+- Tipo: Fotografia · Gary Houston · 24 maggio 2005
+- Licenza: CC0
+- Usata in: scheda «Facciata sul Molo»; scheda «Il muro a losanghe»; scheda «Il coronamento»; scheda «Loggia con i quadrilobi»; scena «La facciata sul Molo»
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo-Ducale-Venice-20050524-036.jpg
+
+#### La facciata sulla Piazzetta
+- File: `assets/img/palazzo-ducale/piazzetta-2005.jpg`
+- Tipo: Fotografia · Gary Houston · 24 maggio 2005
+- Licenza: CC0
+- Usata in: scheda «Facciata sulla Piazzetta»; scheda «Il coronamento»; scheda «Balcone sulla Piazzetta»; scheda «Angolo del Giudizio di Salomone»; scheda «Loggia Foscara»; facciata 2000–2026
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo-Ducale-Venice-20050524-033.jpg
+
+#### Portico e loggia all’angolo sud-ovest
+- File: `assets/img/palazzo-ducale/portico-2005.jpg`
+- Tipo: Fotografia · Gary Houston · 24 maggio 2005
+- Licenza: CC0
+- Usata in: scheda «Portico a colonne»; scheda «Loggia con i quadrilobi»; scheda «I capitelli»; scena «Portico e loggia all’angolo sud-ovest»
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo-Ducale-Venice-20050524-038.jpg
+
+### Porta della Carta e dettagli
+
+#### Capitelli del portico verso la Piazzetta (tavola III)
+- File: `assets/img/palazzo-ducale/zanotto-capitelli-piazzetta.jpg`
+- Tipo: Incisione · Francesco Zanotto · 1853
+- Licenza: Pubblico dominio · «Il Palazzo Ducale di Venezia illustrato» (Internet Archive)
+- Usata in: scheda «I capitelli»; scheda «Museo dell’Opera»
+- Fonte: https://commons.wikimedia.org/wiki/File:Zanotto%2C_Francesco_-_Il_Palazzo_Ducale_di_Venezia_-_Capitals_Tavola_III.jpg
+
+#### Capitelli dell’angolo (tavola II bis)
+- File: `assets/img/palazzo-ducale/zanotto-capitelli-angolo.jpg`
+- Tipo: Incisione · Francesco Zanotto · 1853
+- Licenza: Pubblico dominio · «Il Palazzo Ducale di Venezia illustrato» (Internet Archive)
+- Usata in: scheda «Portico a colonne»; scheda «I capitelli»; scheda «Angolo di Adamo ed Eva»; scheda «Museo dell’Opera»
+- Fonte: https://commons.wikimedia.org/wiki/File:Ilpalazzoducaled01zano_orig_0222.jpg
+
+#### Il balcone sul Molo (tavola II)
+- File: `assets/img/palazzo-ducale/zanotto-balcone-molo.jpg`
+- Tipo: Incisione · Francesco Zanotto · 1853
+- Licenza: Pubblico dominio · «Il Palazzo Ducale di Venezia illustrato» (Internet Archive)
+- Usata in: scheda «Balcone sul Molo»
+- Fonte: https://commons.wikimedia.org/wiki/File:Zanotto%2C_Francesco_-_Il_Palazzo_Ducale_di_Venezia_-_Tavola_II.jpg
+
+#### La Porta della Carta
+- File: `assets/img/palazzo-ducale/porta-della-carta-3.jpg`
+- Tipo: Gouache · Christian Jank · 27 giugno 1856
+- Licenza: Pubblico dominio
+- Usata in: scheda «Porta della Carta»
+- Fonte: https://commons.wikimedia.org/wiki/File:Christian_Jank_Venezia_Porta_della_Carta.jpg
+
+#### L’angolo del portico con il Giudizio di Salomone
+- File: `assets/img/palazzo-ducale/angolo-giudizio.jpg`
+- Tipo: Fotografia · Carlo Naya · anni Sessanta dell’Ottocento
+- Licenza: Pubblico dominio · National Galleries of Scotland (via Flickr Commons)
+- Nota: Stampa all’albumina (PGP R 753). La pagina d’origine indica «nessuna restrizione nota sul copyright»; l’autore morì nel 1882.
+- Usata in: scheda «Angolo del Giudizio di Salomone»; scena «Angolo del Giudizio di Salomone»
+- Fonte: https://commons.wikimedia.org/wiki/File:Angle_of_the_Portico_of_the_Ducal_Palace%2C_Venice_-_with_carving_of_'The_Judgment_of_Solomon'.jpg
+
+#### La Porta della Carta
+- File: `assets/img/palazzo-ducale/porta-della-carta-1.jpg`
+- Tipo: Fotografia · Anonimo · 1851–1900
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-F-1917-34)
+- Usata in: scheda «Porta della Carta»
+- Fonte: https://commons.wikimedia.org/wiki/File:Porta_della_Carta%2C_Palazzo_Ducale%2C_Veneti%C3%AB%2C_RP-F-1917-34.jpg
+
+#### La Porta della Carta e l’angolo del palazzo
+- File: `assets/img/palazzo-ducale/porta-della-carta-2.jpg`
+- Tipo: Incisione · Incisore ignoto · 1902
+- Licenza: Pubblico dominio · Da G. Strafforello, «La patria» (UTET, 1902)
+- Usata in: scheda «Porta della Carta»; scena «La Porta della Carta»
+- Fonte: https://commons.wikimedia.org/wiki/File:Venezia_porta_della_Carta_e_angolo_del_palazzo_Ducale.jpg
+
+#### Il balcone sul Molo, con la Giustizia in cima
+- File: `assets/img/palazzo-ducale/balcone-molo-2005.jpg`
+- Tipo: Fotografia · Gary Houston · 24 maggio 2005
+- Licenza: CC0
+- Usata in: scheda «Balcone sul Molo»; scena «Il balcone sul Molo»
+- Fonte: https://commons.wikimedia.org/wiki/File:Justice-Palazzo-Ducale-Venice-20050524-041.jpg
+
+#### L’angolo sud-ovest con l’arcangelo Michele
+- File: `assets/img/palazzo-ducale/angolo-2005.jpg`
+- Tipo: Fotografia · Gary Houston · 24 maggio 2005
+- Licenza: CC0
+- Usata in: scheda «Angolo di Adamo ed Eva»; scena «Angolo di Adamo ed Eva»
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo-Ducale-Venice-20050524-037.jpg
+
+### Cortile e scale
+
+#### L’incoronazione del doge sulla Scala dei Giganti
+- File: `assets/img/palazzo-ducale/incoronazione-doge.jpg`
+- Tipo: Disegno · Canaletto (Giovanni Antonio Canal) · senza data (Canaletto morì nel 1768)
+- Licenza: Pubblico dominio · Fotografia di Sotheby’s
+- Nota: Penna e inchiostro bruno con acquerello, 389 × 554 mm.
+- Usata in: scheda «Scala dei Giganti»; scena «L’incoronazione del doge»
+- Fonte: https://commons.wikimedia.org/wiki/File:The_Coronation_of_the_Doge_on_the_Scala_dei_Giganti_by_Canaletto%2C_drawing.jpg
+
+#### La Scala dei Giganti
+- File: `assets/img/palazzo-ducale/scala-giganti-canaletto.jpg`
+- Tipo: Veduta · Canaletto (Giovanni Antonio Canal) · 1765
+- Licenza: Pubblico dominio · Collezione privata (WGA 03967)
+- Usata in: scheda «Scala dei Giganti»
+- Fonte: https://commons.wikimedia.org/wiki/File:Giovanni_Antonio_Canal%2C_il_Canaletto_-_Scala_dei_Giganti_-_WGA03967.jpg
+
+#### La Scala dei Giganti («Palace Steps»)
+- File: `assets/img/palazzo-ducale/scala-giganti-guardi.jpg`
+- Tipo: Dipinto · Francesco Guardi · anni Settanta del Settecento
+- Licenza: Pubblico dominio · Muzeum Narodowe, Varsavia (M.Ob.2764)
+- Usata in: scheda «Arco Foscari»; scheda «Scala dei Giganti»
+- Fonte: https://commons.wikimedia.org/wiki/File:Guardi_Palace_Steps.JPG
+
+#### La Scala dei Giganti
+- File: `assets/img/palazzo-ducale/scala-giganti-wright.jpg`
+- Tipo: Incisione · George Newenham Wright · 1842
+- Licenza: Pubblico dominio · travelogues.gr
+- Nota: Titolo originale: «The Giants’ Stairs, Ducal Palace, Venice».
+- Usata in: scheda «Scala dei Giganti»
+- Fonte: https://commons.wikimedia.org/wiki/File:The_Giants'_Stairs%2C_Ducal_Palace%2C_Venice_-_Wright_George_Newenham_-_1842.jpg
+
+#### Il cortile del Palazzo Ducale
+- File: `assets/img/palazzo-ducale/cortile-naya.jpg`
+- Tipo: Fotografia · Carlo Naya · ca. 1860–1875
+- Licenza: Pubblico dominio
+- Nota: N. 68 del catalogo di Naya (attivo a Venezia fino al 1882).
+- Usata in: scheda «Il cortile»; scheda «Le vere da pozzo»; scheda «Scala dei Giganti»
+- Fonte: https://commons.wikimedia.org/wiki/File:Naya%2C_Carlo_(1816-1882)_-_n._068_-_Cortile_del_Palazzo_Ducale.jpg
+
+#### La Scala dei Giganti
+- File: `assets/img/palazzo-ducale/scala-giganti-naya-1.jpg`
+- Tipo: Fotografia · Carlo Naya · prima del 1882
+- Licenza: Pubblico dominio
+- Nota: N. 54A del catalogo di Naya (attivo a Venezia fino al 1882).
+- Usata in: scheda «Scala dei Giganti»
+- Fonte: https://commons.wikimedia.org/wiki/File:Naya%2C_Carlo_(1816-1882)_-_n._054A_-_Venezia_-_Scala_dei_giganti.jpg
+
+#### La Scala dei Giganti
+- File: `assets/img/palazzo-ducale/scala-giganti-naya-2.jpg`
+- Tipo: Fotografia · Carlo Naya · prima del 1882
+- Licenza: Pubblico dominio
+- Nota: N. 6 del catalogo di Naya (attivo a Venezia fino al 1882).
+- Usata in: scheda «Scala dei Giganti»; scena «La Scala dei Giganti»
+- Fonte: https://commons.wikimedia.org/wiki/File:Naya%2C_Carlo_(1816-1882)_-_n._06_-_Venezia_-_Scala_dei_giganti.jpg
+
+#### Una vera da pozzo del cortile
+- File: `assets/img/palazzo-ducale/pozzo-naya.jpg`
+- Tipo: Fotografia · Carlo Naya · prima del 1882
+- Licenza: Pubblico dominio
+- Nota: N. 586 del catalogo di Naya (attivo a Venezia fino al 1882).
+- Usata in: scheda «Il cortile»; scheda «Le vere da pozzo»; scena «Una vera da pozzo»
+- Fonte: https://commons.wikimedia.org/wiki/File:Naya%2C_Carlo_(1816-1882)_-_n._586_-_Venezia_-_Pozzo_di_palazzo_Ducale.jpg
+
+#### La Scala dei Giganti
+- File: `assets/img/palazzo-ducale/scala-giganti-foto.jpg`
+- Tipo: Fotografia · Anonimo · 1851–1900
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-F-F02126)
+- Nota: Il titolo sull’opera è «Venezia – Scale dei Giganti – Statue da Jac. Sansovino 1554-66 – Ornamenti da Rizzo».
+- Usata in: scheda «Scala dei Giganti»
+- Fonte: https://commons.wikimedia.org/wiki/File:Venezia-Scale_dei_Giganti-Statue_da_Jac._Sansovino_1554-66-_Ornamenti_daRizzo%2C_RP-F-F02126.jpg
+
+#### Un cortile del Palazzo Ducale
+- File: `assets/img/palazzo-ducale/cortile-fotocromia.jpg`
+- Tipo: Fotocromia · Photochrom Print Collection · tra il 1890 e il 1900
+- Licenza: Pubblico dominio · Library of Congress (LCCN 2001700995)
+- Usata in: scheda «Il cortile»; scena «Il cortile»
+- Fonte: https://commons.wikimedia.org/wiki/File:A_court_in_the_Doges'_Palace%2C_Venice%2C_Italy-LCCN2001700995.jpg
+
+#### Il fondo del cortile: l’Arco Foscari e la facciata dell’orologio
+- File: `assets/img/palazzo-ducale/cortile-2005.jpg`
+- Tipo: Fotografia · Gary Houston · 27 maggio 2005
+- Licenza: CC0
+- Usata in: scheda «Arco Foscari»; scheda «Il cortile»; scena «L’Arco Foscari e la facciata dell’orologio»
+- Fonte: https://commons.wikimedia.org/wiki/File:Courtyard-Palazzo-Ducale-20050527-007.jpg
+
+### Sale e dipinti
+
+#### Il Ratto d’Europa (particolare)
+- File: `assets/img/palazzo-ducale/ratto-europa.jpg`
+- Tipo: Dipinto · Paolo Veronese · ca. 1578–1580
+- Licenza: Pubblico dominio · Web Gallery of Art (WGA 24933)
+- Nota: Datato 1578 o 1580, secondo le fonti.
+- Usata in: scheda «Sala dell’Anticollegio»; scheda «Il Ratto d’Europa di Veronese»; scena «Il Ratto d’Europa»
+- Fonte: https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_The_Rape_of_Europa_(detail)_-_WGA24933.jpg
+
+#### Il Trionfo di Venezia
+- File: `assets/img/palazzo-ducale/trionfo-di-venezia.jpg`
+- Tipo: Dipinto · Paolo Veronese · ca. 1585
+- Licenza: Pubblico dominio · Palazzo Ducale, sala del Maggior Consiglio
+- Nota: Ritaglio di Beao (2023) dalla fotografia del soffitto.
+- Usata in: scheda «Il Trionfo di Venezia di Veronese»; scena «Il Trionfo di Venezia»
+- Fonte: https://commons.wikimedia.org/wiki/File:Veronese-Triomphe_de_Venise.jpg
+
+#### Prospettiva della sala del Consiglio dei Dieci
+- File: `assets/img/palazzo-ducale/consiglio-dieci.jpg`
+- Tipo: Incisione · Francesco Zanotto · 1841
+- Licenza: Pubblico dominio · «Il Palazzo Ducale di Venezia illustrato» (Internet Archive)
+- Usata in: scheda «Sala del Consiglio dei Dieci»; scena «Sala del Consiglio dei Dieci»
+- Fonte: https://commons.wikimedia.org/wiki/File:Zanotto%2C_Francesco_-_Il_Palazzo_Ducale_di_Venezia_-_Sala_del_Consiglio_dei_Dieci.jpg
+
+#### La sala del Consiglio
+- File: `assets/img/palazzo-ducale/sala-consiglio-wright.jpg`
+- Tipo: Incisione · George Newenham Wright · 1842
+- Licenza: Pubblico dominio · travelogues.gr
+- Nota: Titolo originale: «Hall of the Council, Doge’s Palace, Venice». L’identificazione con la sala del Maggior Consiglio è nostra.
+- Usata in: scheda «Sala del Maggior Consiglio»
+- Fonte: https://commons.wikimedia.org/wiki/File:Hall_of_the_Council%2C_Doge's_Palace%2C_Venice_-_Wright_George_Newenham_-_1842.jpg
+
+#### Lo spoglio dei voti del plebiscito nel Palazzo Ducale
+- File: `assets/img/palazzo-ducale/scrutinio-1866.jpg`
+- Tipo: Incisione · The Illustrated London News · 17 novembre 1866
+- Licenza: Pubblico dominio
+- Nota: Dall’Illustrated London News, p. 476.
+- Usata in: scheda «Sala dello Scrutinio»; scena «Sala dello Scrutinio»
+- Fonte: https://commons.wikimedia.org/wiki/File:Scrutiny_of_Votes_at_the_Doge's_Palace%2C_Venice%2C_for_the_Annexation_of_Venice_to_Kingdom_of_Italy_-_ILN_1866.jpg
+
+#### La sala dell’Anticollegio
+- File: `assets/img/palazzo-ducale/anticollegio-hansen.jpg`
+- Tipo: Dipinto · Heinrich Hansen · 1869
+- Licenza: Pubblico dominio
+- Usata in: scheda «Sala dell’Anticollegio»; scena «Sala dell’Anticollegio»
+- Fonte: https://commons.wikimedia.org/wiki/File:Heinrich_Hansen_-_Sala_del_Anticollegio_i_Dogepaladset_i_Venedig.jpg
+
+#### La sala del Collegio
+- File: `assets/img/palazzo-ducale/collegio-naya.jpg`
+- Tipo: Fotografia · Carlo Naya · prima del 1882
+- Licenza: Pubblico dominio
+- Nota: N. 225 del catalogo di Naya (attivo a Venezia fino al 1882).
+- Usata in: scheda «Sala del Collegio»; scena «Sala del Collegio»
+- Fonte: https://commons.wikimedia.org/wiki/File:Naya%2C_Carlo_(1816-1882)_-_n._225_-_Venezia_-_Sala_del_Collegio.jpg
+
+#### La sala del Maggior Consiglio
+- File: `assets/img/palazzo-ducale/sala-maggior-consiglio-2.jpg`
+- Tipo: Fotografia · Carlo Ponti · 1860–1881
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-F-F01002-G)
+- Usata in: scheda «Sala del Maggior Consiglio»; scheda «Il Paradiso di Tintoretto»; scena «Sala del Maggior Consiglio»
+- Fonte: https://commons.wikimedia.org/wiki/File:Zaal_van_de_Grote_Raad_in_het_Dogepaleis_in_Veneti%C3%AB_Salle_du_Grand_Conseil_au_Palais_Ducal_(titel_op_object)%2C_RP-F-F01002-G.jpg
+
+#### La sala del Senato
+- File: `assets/img/palazzo-ducale/senato-naya.jpg`
+- Tipo: Fotografia · Carlo Naya · prima del 1882
+- Licenza: Pubblico dominio
+- Nota: N. 238 del catalogo di Naya (attivo a Venezia fino al 1882).
+- Usata in: scheda «Sala del Senato»; scena «Sala del Senato»
+- Fonte: https://commons.wikimedia.org/wiki/File:Naya%2C_Carlo_(1816-1882)_-_n._238_-_Venezia_-_Sala_del_Senato.jpg
+
+#### La sala del Maggior Consiglio
+- File: `assets/img/palazzo-ducale/sala-maggior-consiglio-1.jpg`
+- Tipo: Fotografia · Anonimo · 1851–1900
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-F-F18122)
+- Usata in: scheda «Sala del Maggior Consiglio»
+- Fonte: https://commons.wikimedia.org/wiki/File:Venezia%2C_Salle_del_maggior_consiglio%2C_RP-F-F18122.jpg
+
+#### La sala del Maggior Consiglio
+- File: `assets/img/palazzo-ducale/sala-maggior-consiglio-3.jpg`
+- Tipo: Fotografia · Anonimo · 1851–1900
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-F-00-5384)
+- Nota: Il titolo sull’opera è «Venetië (Dogenpaleis)»: la sala è identificata da noi e può essere imprecisa.
+- Usata in: scheda «Sala del Maggior Consiglio»
+- Fonte: https://commons.wikimedia.org/wiki/File:Veneti%C3%AB_(Dogenpaleis)%2C_RP-F-00-5384.jpg
+
+#### Sala del Collegio: il quadro votivo della battaglia di Lepanto
+- File: `assets/img/palazzo-ducale/collegio-lepanto.jpg`
+- Tipo: Incisione · C. E. Clement, «The Queen of the Adriatic» · 1894
+- Licenza: Pubblico dominio · British Library (HMNTS 10132.bb.28)
+- Nota: Tavola a p. 431.
+- Usata in: scheda «Sala del Collegio»; scena «Il quadro votivo di Lepanto»
+- Fonte: https://commons.wikimedia.org/wiki/File:(CLEMENT1894Venice)_pg431_Sala_del_Collegio._Votive_Picture_of_tbe_Battle_of_Lepanto.jpg
+
+### Prigioni e Ponte dei Sospiri
+
+#### Venezia, il Ponte dei Sospiri
+- File: `assets/img/palazzo-ducale/ponte-sospiri-turner.jpg`
+- Tipo: Dipinto · J. M. W. Turner · 1840
+- Licenza: CC0 · Tate (N00527)
+- Nota: Fotografia dell’opera di Wuselig (2019), CC0; il dipinto è di pubblico dominio.
+- Usata in: scheda «Ponte dei Sospiri»; scena «Il Ponte dei Sospiri secondo Turner»
+- Fonte: https://commons.wikimedia.org/wiki/File:Horror_und_Delight-Turner-Venice%2C_the_Bridge_of_Sighs_DSC2139.jpg
+
+#### Il Ponte dei Sospiri
+- File: `assets/img/palazzo-ducale/ponte-sospiri-salviati.jpg`
+- Tipo: Fotografia · Paolo Salviati · ca. 1860–1870
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-F-F17181)
+- Usata in: scheda «Ponte dei Sospiri»
+- Fonte: https://commons.wikimedia.org/wiki/File:Ponte_dei_Sospiri%2C_RP-F-F17181.jpg
+
+#### Il Ponte dei Sospiri
+- File: `assets/img/palazzo-ducale/ponte-sospiri-1.jpg`
+- Tipo: Fotografia · Anonimo · 1851–1900
+- Licenza: CC0 · Rijksmuseum, Amsterdam (RP-F-F18111)
+- Usata in: scheda «Ponte dei Sospiri»
+- Fonte: https://commons.wikimedia.org/wiki/File:Venezia%2C_ponte_dei_sospiri%2C_RP-F-F18111.jpg
+
+#### Il Ponte dei Sospiri
+- File: `assets/img/palazzo-ducale/ponte-sospiri-ponti.jpg`
+- Tipo: Fotografia · Carlo Ponti · ca. 1890
+- Licenza: Pubblico dominio · Library of Congress (LCCN 2013650408)
+- Usata in: scheda «Ponte dei Sospiri»; scena «Il Ponte dei Sospiri»
+- Fonte: https://commons.wikimedia.org/wiki/File:Ponte_dei_Sospiri_-_Carlo_Ponti._LCCN2013650408.jpg
+
+#### Il Ponte dei Sospiri
+- File: `assets/img/palazzo-ducale/ponte-sospiri-1902.jpg`
+- Tipo: Incisione · Franz Robert Richard Brendámour · 1902
+- Licenza: Pubblico dominio · Da G. Strafforello, «La patria» (UTET, 1902)
+- Usata in: scheda «Ponte dei Sospiri»
+- Fonte: https://commons.wikimedia.org/wiki/File:Venezia_palazzo_Ducale_il_Ponte_dei_Sospiri.jpg
+
+#### Interno dei Piombi
+- File: `assets/img/palazzo-ducale/piombi.jpg`
+- Tipo: Fotografia · Viktor Omsky · 2012
+- Licenza: Pubblico dominio · vseturisty.ru
+- Nota: L’autore l’ha dedicata al pubblico dominio «per qualsiasi scopo e senza condizioni» (dichiarazione riportata da Commons).
+- Usata in: scheda «I Piombi»; scena «I Piombi»
+- Fonte: https://commons.wikimedia.org/wiki/File:Piombi_Prison.jpg
+
+#### Una cella del Palazzo delle Prigioni
+- File: `assets/img/palazzo-ducale/cella.jpg`
+- Tipo: Fotografia · Van Der Meulen Christofle · 8 marzo 2025
+- Licenza: CC0
+- Usata in: scheda «Prigioni Nuove»; scena «Una cella delle Prigioni Nuove»
+- Fonte: https://commons.wikimedia.org/wiki/File:Cellule_du_Palais_des_prisons_(Venice).jpg
+
+### Disegni e piante
+
+#### Prospetto del Palazzo Ducale (tavola I)
+- File: `assets/img/palazzo-ducale/zanotto-prospetto.jpg`
+- Tipo: Disegno · Francesco Zanotto · 1841
+- Licenza: Pubblico dominio · «Il Palazzo Ducale di Venezia illustrato» (Internet Archive)
+- Usata in: scheda «Facciata sul Molo»
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_Venezia_Tavola_1%2C_Francesco_Zanotto.png
+
+#### Tavola 11 · Pianta del piano terra
+- File: `assets/img/palazzo-ducale/plan-p0.png`
+- Tipo: Pianta · Francesco Zanotto · 1841 (ridisegno vettoriale del 2014)
+- Licenza: Pubblico dominio · Wikimedia Commons
+- Nota: Versione senza scritte, usata come fondo della pianta di studio.
+- Usata in: solo in Fototeca
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_Venezia_Tavola_11%2C_Francesco_Zanotto-notxt.svg
+
+#### Tavola 12 · Pianta del piano delle logge
+- File: `assets/img/palazzo-ducale/plan-p1.png`
+- Tipo: Pianta · Francesco Zanotto · 1841 (ridisegno vettoriale del 2014)
+- Licenza: Pubblico dominio · Wikimedia Commons
+- Nota: Versione senza scritte, usata come fondo della pianta di studio.
+- Usata in: solo in Fototeca
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_Venezia_Tavola_12%2C_Francesco_Zanotto-notxt.svg
+
+#### Tavola 13 · Pianta del primo piano nobile
+- File: `assets/img/palazzo-ducale/plan-p2.png`
+- Tipo: Pianta · Francesco Zanotto · 1841 (ridisegno vettoriale del 2014)
+- Licenza: Pubblico dominio · Wikimedia Commons
+- Nota: Versione senza scritte, usata come fondo della pianta di studio.
+- Usata in: solo in Fototeca
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_Venezia_Tavola_13%2C_Francesco_Zanotto-notxt.svg
+
+#### Tavola 14 · Pianta del secondo piano nobile
+- File: `assets/img/palazzo-ducale/plan-p3.png`
+- Tipo: Pianta · Francesco Zanotto · 1841 (ridisegno vettoriale del 2014)
+- Licenza: Pubblico dominio · Wikimedia Commons
+- Nota: Versione senza scritte, usata come fondo della pianta di studio.
+- Usata in: solo in Fototeca
+- Fonte: https://commons.wikimedia.org/wiki/File:Palazzo_Ducale_Venezia_Tavola_14%2C_Francesco_Zanotto-notxt.svg
