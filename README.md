@@ -31,6 +31,10 @@ python3 -m http.server 8000
 - **Schede**: 49 elementi (30 con immagini) con fonti e galleria; indice, ricerca, crediti per ogni immagine.
 - **Barra del tempo** continua dall'811 a oggi, con 44 eventi; dentro una vista diventa quella dell'elemento mostrato.
 
+## I dogi
+
+Su ogni atlante il pulsante **Dogi** apre l'elenco dei 120 dogi, dal 697 al 1797: anni di dogado, famiglia (con il numero d'ordine nella famiglia), eventi principali di ogni dogado, come finì, e un salto alla data sulla barra del tempo; dove c'è una scheda collegata (la Pala d'Oro, la Porta della Carta, il Ponte dei Sospiri…) un pulsante la apre. Si può cercare per nome, famiglia, evento o anno e filtrare per periodo. Sotto l'anno della barra del tempo compare il **doge in carica** (nelle reggenze, la reggenza), e un clic apre l'elenco sulla sua voce. Le righe senza numero sono i magistri militum (738–742) e la reggenza degli Orseolo (1030–32).
+
 ## Da dove vengono le immagini
 
 Tutte di pubblico dominio (o CC0), con autore, data, licenza e link alla pagina d'origine in [`CREDITS.md`](CREDITS.md) e nel pannello «Crediti» del sito.
@@ -62,7 +66,9 @@ assets/js/plan-palazzo.js   pianta a più piani sulle tavole di Zanotto (Palazzo
 assets/js/viewer.js         viewer con camera, aree e puntatori (riusabile)
 assets/js/ui.js             schede, indice, ricerca, fonti
 assets/js/gallery.js        galleria nelle schede, lightbox con zoom, Fototeca
+assets/js/dogi.js           elenco dei dogi e doge in carica sotto l'anno
 assets/js/atlas.js          regia: modi, transizioni, barra del tempo
+data/dogi.js                120 dogi: anni, eventi, fine del dogado, schede collegate (comune ai luoghi)
 data/<luogo>/data.js        contenuti (elementi, eventi, fonti, geometrie)
 data/<luogo>/media.js       immagini, epoche della facciata, scene interne, aree cliccabili
 data/<luogo>/place.js       presentazione: testi, fasce del tempo, piani della pianta, itinerario
@@ -71,7 +77,7 @@ CREDITS.md                  crediti di ogni immagine, per luogo (generato)
 tools/                      fetch-fonts.sh, make-credits.js, optimize-image.py
 ```
 
-Gli script sono classici (niente moduli ES) e condividono `window.Venezia`. `gallery.js` non conosce l'atlante: gli spostamenti (scheda, scena, facciata, crediti) arrivano dai callback passati a `V.Gallery.init()`.
+Gli script sono classici (niente moduli ES) e condividono `window.Venezia`. `gallery.js` e `dogi.js` non conoscono l'atlante: gli spostamenti (scheda, scena, facciata, anno, crediti) arrivano dai callback passati a `V.Gallery.init()` e `V.Dogi.init()`. Il pulsante, il foglio `#sheet-dogi` e il file `data/dogi.js` bastano ad attivare i dogi su un luogo.
 
 ## Aggiungere un'immagine o una scena
 
@@ -93,6 +99,7 @@ Copia `palazzo-ducale/` e `data/palazzo-ducale/` (o i due di San Marco) e sostit
 - 17 immagini (disegni di Ruskin, dettagli scultorei dell'Ongania, una fotocromia dell'angolo sud) non sono collegate a una scheda o a una scena: si trovano solo nella Fototeca.
 - Del fianco nord non ho trovato immagini libere adatte: l'angolo nord-ovest è mostrato con i disegni di Ruskin. Il fianco sud viene da una fotografia del 1876 (Cornell University Library, «no restrictions»).
 - Le fotografie delle lunette (Traslazione, Venerazione, arrivo, trafugamento) sono assegnate alle lunette per posizione; la lunetta centrale (Giudizio universale, rifatta nel 1836) ha solo ingrandimenti della foto del 2026 e della fotografia del 1880.
+- I dogi: elenco e date seguono Wikipedia (it, en); per i primi secoli le fonti divergono di qualche anno (Maurizio Galbaio, Giovanni Galbaio, Obelerio, Flabanico, Vitale Faliero), la storicità di Anafesto e Tegalliano è discussa e molti cognomi sono attribuzioni tarde. Gli eventi sono sintesi in forma originale, in parte da controllare sulla letteratura (per esempio il Dizionario biografico degli Italiani): quelli del Settecento sono i meno verificati. Quando due dogi si danno il cambio nello stesso anno, la barra mostra l'ultimo.
 - I contenuti testuali di San Marco vengono dal prototipo iniziale (`data.js`) e vanno verificati sulle fonti citate prima di una pubblicazione.
 
 ### Palazzo Ducale

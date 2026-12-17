@@ -110,6 +110,6 @@ window.PLACE = {
   /* «Fonti e limiti» */
   sources: {
     warn: 'La pianta usa le <b>tavole di Francesco Zanotto (1841)</b>, ridisegnate in vettoriale, come fondo; le sale cliccabili sono rettangoli tracciati sopra la tavola, non rilievi misurati. Le fasi costruttive (1340, 1424, 1438, 1483) sono semplificate: il palazzo fu rifatto per parti, in tempi che si sovrappongono. Il livello «Prigioni e Ponte» è uno schema senza scala. Gli elementi con la dicitura «posizione schematica» o «datazione discussa» vanno controllati sui testi di riferimento. Le aree cliccabili sulle immagini sono tracciate a mano e approssimative.',
-    refs: 'Le schede sintetizzano le voci di Wikipedia (it, en) sul Palazzo Ducale, sul Ponte dei Sospiri e sul Consiglio dei Dieci; le tavole e i disegni sono di F. Zanotto, <i>Il Palazzo Ducale di Venezia illustrato</i> (Venezia 1841–1853). Per lo studio date e attribuzioni vanno controllate sulla letteratura specialistica e sulle schede della Fondazione Musei Civici di Venezia.'
+    refs: 'Le schede sintetizzano le voci di Wikipedia (it, en) sul Palazzo Ducale, sul Ponte dei Sospiri e sul Consiglio dei Dieci; le tavole e i disegni sono di F. Zanotto, <i>Il Palazzo Ducale di Venezia illustrato</i> (Venezia 1841–1853). Per lo studio date e attribuzioni vanno controllate sulla letteratura specialistica e sulle schede della Fondazione Musei Civici di Venezia. L’elenco dei dogi, le date e le sintesi degli eventi derivano dalle voci di Wikipedia (it, en) sui singoli dogi, da controllare per lo studio.'
   }
 };

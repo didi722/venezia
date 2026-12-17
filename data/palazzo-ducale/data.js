@@ -19,7 +19,7 @@ src: {
   zan: ["F. Zanotto, Il Palazzo Ducale di Venezia illustrato (Internet Archive)", "https://archive.org/details/ilpalazzoducaled01zano"]
 },
 ev: [
-  [811, "Il doge Angelo Partecipazio porta la sede del governo a Rivoaltus: sull’area dell’attuale palazzo sorge un edificio fortificato, con l’aspetto di un castello."],
+  [811, "Il doge Agnello Partecipazio porta la sede del governo a Rivoaltus: sull’area dell’attuale palazzo sorge un edificio fortificato, con l’aspetto di un castello."],
   [976, "Rivolta popolare contro il doge Pietro IV Candiano: il palazzo, completato sotto il suo dogado, resiste."],
   [998, "L’imperatore Ottone III, venuto a Venezia a incontrare il doge Pietro II Orseolo, è ospitato nella torre orientale del palazzo."],
   [1173, "Sotto il doge Sebastiano Ziani il palazzo è ristrutturato in forme bizantine, nel riordino dell’area di San Marco (1173–77): probabilmente nasce ora l’ala sul Rio di Palazzo."],

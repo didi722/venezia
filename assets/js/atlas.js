@@ -498,6 +498,7 @@
   function onYear(y, o) {
     o = o || {};
     $('#rng').value = y; $('#yr').textContent = y;
+    if (V.Dogi) V.Dogi.setYear(y);
     const pct = ((y - Clock.MIN) / (Clock.MAX - Clock.MIN)) * 100;
     $('#fill').style.width = pct + '%'; $('#dim').style.width = (100 - pct) + '%';
     const e = Clock.eventAt(y);
@@ -611,5 +612,18 @@
     },
     onCredit(id) { closeSheets(); openHelp('crediti', id); }
   });
+  if (V.Dogi) {
+    /* i dogi: da un anno o da una scheda si torna alla barra del tempo e all'atlante */
+    V.Dogi.init({
+      min: Clock.MIN,
+      onYear(y) {
+        closeSheets(); Clock.pause();
+        if (st.view === 'scene') toExterior(true);
+        Clock.set(y, { jump: true });
+      },
+      onItem(id) { closeSheets(); go(id); }
+    });
+    V.Dogi.setYear(Clock.year);
+  }
   window.Atlas = { st, go, select, openScene, Clock, vw, plan, toExterior, closeSheets, openHelp };
 })();

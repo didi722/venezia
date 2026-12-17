@@ -26,6 +26,7 @@
       <ul id="qlist" role="listbox" hidden></ul>
     </div>
     <button class="btn sm" id="b-index" aria-haspopup="dialog">Indice</button>
+    <button class="btn sm" id="b-dogi" aria-haspopup="dialog" aria-label="I dogi di Venezia: elenco e cronologia">Dogi</button>
     <button class="btn sm" id="b-foto" aria-haspopup="dialog" aria-label="Fototeca: tutte le immagini"><span class="lg">Fototeca</span><span class="sh">Foto</span></button>
     <button class="btn sm ghost" id="b-help" aria-haspopup="dialog" aria-label="Informazioni, fonti e crediti" title="Informazioni">i</button>
   </div>
@@ -67,7 +68,7 @@
 <footer class="time" id="time">
   <div id="gtl">
     <div class="time-row">
-      <div class="yr" id="yr" aria-live="off">2026</div>
+      <div class="yrw"><div class="yr" id="yr" aria-live="off">2026</div><button class="dg-now" id="dg-now" hidden></button></div>
       <div class="time-main">
         <div class="track" id="trackw">
           <div class="bands" id="bands" aria-hidden="true"></div>
@@ -109,6 +110,11 @@
 <div class="sheet" id="sheet-index" role="dialog" aria-modal="true" aria-label="Indice degli elementi" hidden>
   <div class="sheet-in"><button class="sheet-x" data-close aria-label="Chiudi">×</button><h2>Indice degli elementi</h2><p class="lead">Tutte le parti, per zona. Il quadratino colorato indica la fase costruttiva visibile oggi.</p><div class="idx" id="idx"></div></div>
 </div>
+<div class="sheet" id="sheet-dogi" role="dialog" aria-modal="true" aria-label="I dogi di Venezia" hidden>
+  <div class="sheet-in narrow"><button class="sheet-x" data-close aria-label="Chiudi">×</button>
+    <div id="dg-root"></div>
+  </div>
+</div>
 <div class="sheet" id="sheet-foto" role="dialog" aria-modal="true" aria-label="Fototeca" hidden>
   <div class="sheet-in"><button class="sheet-x" data-close aria-label="Chiudi">×</button><h2>Fototeca</h2>
     <p class="lead">Facciate, cortile, sale, prigioni e piante: immagini di pubblico dominio e CC0, per tema o per data.</p>
@@ -137,11 +143,13 @@
 <script src="../data/palazzo-ducale/data.js"></script>
 <script src="../data/palazzo-ducale/media.js"></script>
 <script src="../data/palazzo-ducale/place.js"></script>
+<script src="../data/dogi.js"></script>
 <script src="../assets/js/core.js"></script>
 <script src="../assets/js/plan-palazzo.js"></script>
 <script src="../assets/js/viewer.js"></script>
 <script src="../assets/js/ui.js"></script>
 <script src="../assets/js/gallery.js"></script>
+<script src="../assets/js/dogi.js"></script>
 <script src="../assets/js/atlas.js"></script>
 </body>
 </html>

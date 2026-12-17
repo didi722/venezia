@@ -63,6 +63,6 @@ window.PLACE = {
   /* «Fonti e limiti» */
   sources: {
     warn: 'La pianta e i prospetti sono <b>schemi ricostruttivi</b> disegnati sulle proporzioni reali (76,5 × 62,6 m), non rilievi misurati: le posizioni relative sono verificate sulle fonti, gli ingombri sono indicativi. Gli elementi con la dicitura «posizione schematica» o «datazione discussa» vanno controllati sui testi di riferimento. Le aree cliccabili sulle fotografie sono tracciate a mano e approssimative.',
-    refs: 'Testi di riferimento: O. Demus, <i>The Mosaics of San Marco in Venice</i> (1984); E. Vio (a cura di), <i>San Marco. La basilica di Venezia</i> (Marsilio 2019); M. Andaloro et al., <i>San Marco. Basilica patriarcale in Venezia: i mosaici, le iscrizioni, la Pala d’Oro</i> (1991); F. Ongania, <i>La basilica di San Marco in Venezia</i> (1881–93).'
+    refs: 'Testi di riferimento: O. Demus, <i>The Mosaics of San Marco in Venice</i> (1984); E. Vio (a cura di), <i>San Marco. La basilica di Venezia</i> (Marsilio 2019); M. Andaloro et al., <i>San Marco. Basilica patriarcale in Venezia: i mosaici, le iscrizioni, la Pala d’Oro</i> (1991); F. Ongania, <i>La basilica di San Marco in Venezia</i> (1881–93). L’elenco dei dogi, le date e le sintesi degli eventi derivano dalle voci di Wikipedia (it, en) sui singoli dogi, da controllare per lo studio.'
   }
 };
